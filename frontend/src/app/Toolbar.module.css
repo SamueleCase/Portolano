@@ -1,22 +1,26 @@
 /* The bar of inventario §5.1 (DEC-050): glass of the panels, wrapping when narrow. */
 .bar {
   /* The native traffic lights, as AppKit draws them (measured, DEC-050): three
-     buttons of 14 pt, 23 pt apart, 60 pt from the first to the last edge. */
-  --traffic-lights-width: calc(var(--space-8) + var(--space-3));
-  /* The room above and below them on the bar, 56 pt tall (the 34 of
-     "Connetti", the padding and the border): (56 − 14) / 2 = 21 pt. The same
-     room is left on their left and on their right, before the logo. The
-     `trafficLightPosition` of `tauri.conf.json` follows: x = 14 (the padding
-     of the window) + 21 = 35; y = 14 + 21 + 9 = 44, since AppKit draws a
-     button 9 pt above the bottom of a title bar `14 + y` tall. The e2e of
-     the main window checks the sums against the bar as drawn. */
-  --traffic-lights-margin: calc(var(--space-5) + var(--space-fine-1));
+     buttons of 14 pt, 23 pt apart, 60 pt from the first to the last edge.
+     These are measures of AppKit, not spacing: they come from their own
+     tokens, so a change of the spacing scale cannot move the bar off them. */
+  --traffic-lights-width: var(--size-traffic-lights);
+  /* The room above and below them on the bar, 56 pt tall: (56 − 14) / 2 =
+     21 pt. The same room is left on their left and on their right, before
+     the logo. The `trafficLightPosition` of `tauri.conf.json` follows: x = 14
+     (the padding of the window) + 21 = 35; y = 14 + 21 + 9 = 44, since AppKit
+     draws a button 9 pt above the bottom of a title bar `14 + y` tall. The
+     e2e of the main window checks the sums against the bar as drawn. */
+  --traffic-lights-margin: var(--size-traffic-lights-margin);
 
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-fine-10);
-  padding: var(--space-fine-10) var(--space-fine-14);
+  /* The bar is 56 pt tall on one line: its padding and "Connetti" stay
+     under that height, and the bar grows only when it wraps. */
+  min-height: var(--size-window-bar);
+  padding: var(--space-2) var(--space-fine-14);
 }
 
 /* The native traffic lights sit here (`titleBarStyle: Overlay`): from the

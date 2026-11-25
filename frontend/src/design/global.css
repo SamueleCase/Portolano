@@ -29,10 +29,10 @@ textarea {
   color: inherit;
 }
 
-/* The mock draws focus only on fields: every other interactive element gets
-   this ring (inventario §4, SPEC-UI §1.6). */
+/* The keyboard focus of Organic: a 2 px accent ring, 2 px away (restyle
+   handoff, «Forme, spazi, ombre»; SPEC-UI §1.6). */
 :focus-visible {
-  outline: var(--border-width-focus) solid var(--color-accent-text);
+  outline: var(--border-width-focus) solid var(--color-accent);
   outline-offset: var(--space-fine-2);
 }
 
