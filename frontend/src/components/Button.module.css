@@ -50,8 +50,9 @@
   color: var(--color-accent-text);
 }
 
+/* Organic's `.btn-ghost:hover`: the accent at 10%. */
 .ghost:hover {
-  background: var(--color-hover);
+  background: var(--color-accent-wash);
 }
 
 /* "+ Proprietà" of «2a Editor»: a dashed outline on neutral-500. */

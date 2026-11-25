@@ -66,6 +66,9 @@ export const tokens = {
   "--color-hover": "#534E45",
   // The selected entry of the menu: neutral-700, with `--color-text-selected`.
   "--color-active": "#645C50",
+  // `color-mix(in srgb, var(--color-accent) 10%, transparent)`: the hover of
+  // Organic's ghost button.
+  "--color-accent-wash": "rgba(246,160,107,.1)",
   "--color-overlay-panel": "rgba(46,43,37,.4)",
   // `color-mix(in srgb, #2e2b25 50%, transparent)`, Organic's backdrop.
   "--color-overlay-dialog": "rgba(46,43,37,.5)",
