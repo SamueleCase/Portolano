@@ -6,7 +6,7 @@ import styles from "./StatusBadge.module.css";
 export type BadgeStatus = "connected" | "connecting" | "error" | "warning" | "info";
 
 /**
- * A pill with a colored border and a marker: dot when connected, hollow
+ * A tag in the color of the state, with a marker: dot when connected, hollow
  * circle while connecting, diamond on error (inventario §4.10).
  */
 export function StatusBadge({ status, label }: { status: BadgeStatus; label?: string }) {
