@@ -3,7 +3,9 @@
 Piano del PM per il restyle descritto in `design_handoff_portolano_restyle/README.md` (d'ora in poi **handoff**). Il
 prompt di lavoro è `design_handoff_portolano_restyle/PROMPT_CLAUDE_CODE.md`. Ramo: `restyle`, da `main` a `16e114d`.
 
-Stato: **fase 0 fatta, in attesa del via libera dell'utente sul piano e delle risposte al §6.**
+Stato: **piano approvato il 2026-11-25; tutte le proposte del §6 accettate (DEC-051). Fase 1 in corso.** Regole
+comuni dei mandati: `docs/ui/restyle/brief-comune.md`. Le stringhe del §5 restano da confermare: si portano
+all'utente quando un mandato ne ha bisogno.
 
 ---
 
@@ -205,5 +207,6 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 
 | Fase | Stato | Note |
 |---|---|---|
-| 0 Ricognizione | fatta | controlli verdi (§1), mappa (§2), domande (§6) |
-| 1–9 | ferme | in attesa del via libera e delle risposte |
+| 0 Ricognizione | fatta | controlli verdi (§1), mappa (§2), domande (§6) approvate: DEC-051 |
+| 1a Token e font | in corso | |
+| 1b–9 | ferme | 1b dopo 1a; il resto dopo la fase 2 |

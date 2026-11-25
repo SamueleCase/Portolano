@@ -950,6 +950,44 @@ L'utente, provando l'app installata, chiede queste modifiche, che prevalgono sul
      raggiungibili con Tab.
 5. **Verifica**: screenshot nuovi per l'utente; il controllo finale dell'aspetto lo fa l'utente sull'app installata.
 
+### DEC-051 – Restyle dell'interfaccia: fonte dell'aspetto e decisioni aperte (decisione dell'utente, 2026-11-25)
+Il restyle è descritto in `design_handoff_portolano_restyle/README.md` (il **handoff**) e pianificato in
+`docs/ui/restyle/PIANO.md`. L'utente ha approvato tutte le proposte del piano (§6).
+1. **Fonte dell'aspetto**: il handoff supera DEC-027 («mock definitivo»), `docs/ui/inventario.md` §2–4 e
+   SPEC-UI §5.2 per token, font, componenti e movimento. L'inventario resta la fonte di testi e comportamento. Il
+   comportamento, il backend, i comandi, il formato del documento e il vault non cambiano.
+2. **Monospace**: IBM Plex Mono resta per terminale, comando e XML; host e utenti in Figtree 600.
+3. **Font**: si aggiungono `@fontsource/caprasimo` e `@fontsource/figtree` (OFL), inclusi nel bundle; Hanken
+   Grotesk si toglie (deroga a SPEC-UI §2.1).
+4. **Cartelle piatte grandi**: fino a 16 elementi diretti la carta li mette sull'orbita interna; oltre, mostra solo il
+   centro con il conteggio e rimanda all'indice, finché non c'è un disegno approvato.
+5. **Colori di stato**: salvia per connesso e nessun problema, terracotta per gli avvisi, neutro per le note; un solo
+   rosso per errori e azioni distruttive, ricalcolato su AA. Blu e ambra di stato si tolgono.
+6. **Colori dei nodi**: i sei campioni delle tavole; i colori salvati non si toccano e, se non sono fra i campioni,
+   compaiono come «Personalizzato».
+7. **Caricamento**: il contatore segue i passi reali del frontend (stato → documento → albero); la schermata compare
+   all'avvio e all'apertura di un documento solo se il caricamento dura più di ~300 ms; nessuna durata minima finta,
+   nessun avanzamento nuovo dal backend.
+8. **Prestazioni**: misura nell'app vera (`npm run tauri dev`) con una sonda dei frame solo in sviluppo; soglia
+   50 fps; se non regge, si toglie per prima la sfocatura del menu.
+9. **Finestre strette** (minima 900 × 560): sotto 1180 px la scheda di dettaglio scende a 320 px; sotto 1040 px la
+   carta sparisce e il centro mostra il dettaglio.
+10. **Barra e indice** (supera DEC-050.2 e in parte DEC-050.3): ricerca e «+» (con il menu di DEC-050.3) tornano
+    nella barra; «Connetti» va nella scheda di dettaglio; Valida e Preferenze restano bottoni icona nel piè
+    dell'indice, accanto al vault. DEC-050.1 (semafori) e DEC-050.4 (menu nativo, punti d'aggancio, tastiera)
+    restano.
+11. **Movimento** (supera SPEC-UI §6 ambiguità 5 e 19): «Riduci movimento» e `prefers-reduced-motion` → livello
+    «Fermo» (nessun ingresso, linee già disegnate, orbite e costellazione ferme); altrimenti «Scenografico».
+    «Sfondo animato: Acceso / Ridotto / Spento» → costellazione a velocità 1 / 0.4 / nascosta. «Sobrio» non si
+    implementa: richiederebbe una preferenza nuova nel backend.
+12. **Preferenze e import**: le preferenze diventano una pagina (S4) con «Chiudi» nella barra; l'import usa il
+    pannello dell'editor (S2), che copre barra e indice come in «2a Editor». Esc e ⌘, si comportano come oggi.
+13. **Documenti recenti**: restano nel primo avvio, in un elenco sotto il sottotitolo.
+14. **Schede delle sessioni**: la fila di schede compare solo quando c'è almeno una sessione o la validazione; la
+    prima è «dettaglio».
+15. **Contrasto**: l'interruttore spento usa neutral-500 (`#a19786`, 3.5:1 sulla scheda) invece di neutral-600
+    (2.3:1); vale sempre SPEC-UI §1.6 con il test automatico.
+
 ### DEC-006 – Conflitti fra documenti già risolti dalla SPEC (nessuna domanda)
 - `CredentialMode` assente → `Inherit` (SPEC §8.3), non `none` come in `royal-format.md` §5.1.
 - Service Keychain `dev.portolano` (SPEC §5.2), non `portolano`.
