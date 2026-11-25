@@ -203,7 +203,20 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 
 ---
 
-## 7. Registro
+## 7. Punti passati alle fasi successive
+
+- **Fase 1b**: commenti superati in `components/Bars.module.css:123` (Hanken Grotesk) e `components/Card.tsx:9`
+  (raggi 14/12).
+- **Fase 3**: le coppie sotto AA dei componenti di oggi (testo attenuato e colori di stato su selezione n700 e su
+  hover, icona «non supportato») sono nel test del contrasto come difetti noti (`test.fails`): sul selezionato
+  indice e schede usano n200 o accent-200; quando passano, le coppie vanno spostate fra quelle normali.
+- **Fasi 3 e 7**: il rosso d'errore e la salvia si confondono per i deuteranopi (ΔE ≈ 1.7 in simulazione). Lo
+  stato non deve mai stare nel solo colore: testo o icona accanto a pallini, bordi dei campi, toast (SPEC-UI §1.6).
+- **Fase 6**: campioni dei nodi (`--color-swatch-*`), `ColorPicker.test` e nomi dei campioni (stringhe nuove).
+- **Fase 9**: SPEC-UI cita ancora Hanken Grotesk (§2.1, §5.2, §6 ambiguità 22).
+- **Stringhe da portare all'utente**: didascalia «Raggi e ombre» nella sezione Fondamenti della galleria.
+
+## 8. Registro
 
 | Fase | Stato | Note |
 |---|---|---|

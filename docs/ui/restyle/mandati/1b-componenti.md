@@ -27,6 +27,8 @@ scheda di dettaglio), `2a Editor` (campi, interruttore 42 × 24, segmentato, pas
   `Dialog`, `Toast`, `Tooltip`, `Stepper`, `StatusBadge`, `SeverityMarker`, `Spinner` (`.tsx`, `.module.css`, test);
 - nuovi in `frontend/src/components/`: `CornerFrame` e, se serve un componente distinto da `GroupHeader`,
   `SectionLabel` (con test);
+- `frontend/src/components/Bars.module.css`: solo il commento superato alla riga ~123 (cita Hanken Grotesk); in
+  `Card.tsx` correggi anche il commento sui raggi «14 instead of 12»;
 - `frontend/src/design/tokens.ts`: **solo aggiunte** di token di misura per questi componenti;
 - `frontend/src/gallery/sections/*` e `frontend/src/gallery/fixtures.ts` per mostrarli in tutti gli stati;
 - `frontend/e2e/gallery*.spec.ts` e `frontend/e2e/galleryPage.ts`, solo se un selettore dipende dalla struttura
