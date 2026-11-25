@@ -81,7 +81,10 @@ function Swatches({ names }: { names: readonly TokenName[] }) {
   );
 }
 
-/** Chips of the surface color, each with one radius or one shadow. */
+/**
+ * Chips of the surface color, each with one radius or one shadow. The radius
+ * chips are three tiles tall: on a tile, 28 px and the frame are both pills.
+ */
 function Shapes({ names, look }: { names: readonly TokenName[]; look: "radius" | "shadow" }) {
   return (
     <div className={styles.swatches}>
@@ -90,7 +93,9 @@ function Shapes({ names, look }: { names: readonly TokenName[]; look: "radius" |
           <span
             className={styles.chip}
             style={
-              look === "radius" ? { borderRadius: `var(${name})` } : { boxShadow: `var(${name})` }
+              look === "radius"
+                ? { borderRadius: `var(${name})`, height: "calc(var(--size-tile) * 3)" }
+                : { boxShadow: `var(${name})` }
             }
           />
           {name.replace("--", "")}

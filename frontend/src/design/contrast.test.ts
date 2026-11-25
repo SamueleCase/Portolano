@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { composite, contrastRatio, parseColor } from "./contrast";
-import { contrastMinimum, contrastPairs } from "./contrastPairs";
+import { contrastMinimum, contrastPairs, knownContrastDefects } from "./contrastPairs";
 import { type TokenName, tokens } from "./tokens";
 
 function ratioOf(foreground: readonly TokenName[], surface: readonly TokenName[]): number {
@@ -32,6 +32,18 @@ describe("contrast", () => {
   it.each(contrastPairs.map((pair) => [pair.usage, pair] as const))(
     "%s reaches the WCAG minimum",
     (_usage, pair) => {
+      expect(ratioOf(pair.foreground, pair.surface)).toBeGreaterThanOrEqual(
+        contrastMinimum[pair.kind],
+      );
+    },
+  );
+
+  // The known defects are expected to stay under the minimum until their
+  // phase fixes the component: `fails` makes this test red the day one of
+  // them reaches it, so that it moves among the pairs instead of hiding here.
+  it.fails.each(knownContrastDefects.map((pair) => [pair.usage, pair.fixedBy, pair] as const))(
+    "%s is under the WCAG minimum until %s",
+    (_usage, _fixedBy, pair) => {
       expect(ratioOf(pair.foreground, pair.surface)).toBeGreaterThanOrEqual(
         contrastMinimum[pair.kind],
       );

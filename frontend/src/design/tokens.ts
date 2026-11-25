@@ -104,7 +104,10 @@ export const tokens = {
   // States (DEC-051.5): sage for connected and no problem, terracotta for
   // warnings, a neutral for notes. Organic has no red: the one red of errors
   // and destructive actions is light enough for 4.7:1 on the surface and
-  // the ground, and to carry the ground color as its text (6.7:1).
+  // the ground, and to carry the ground color as its text (6.7:1). Its hover
+  // is outside any ramp too, for the same reason: a darker shade of the same
+  // red, as the accent darkens from 400 to 500 on hover, chosen to keep
+  // 5.4:1 with the ground color on it.
   "--color-ok": "#AEBF92",
   "--color-warn": "#F6A06B",
   "--color-error": "#FF9494",

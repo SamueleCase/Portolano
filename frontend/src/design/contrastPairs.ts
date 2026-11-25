@@ -118,3 +118,47 @@ export const contrastPairs: readonly ContrastPair[] = [
   ]),
   ...on("icona non supportato", "control", "--color-node-unsupported", ["menu", "field"]),
 ];
+
+/** A pair under the WCAG minimum, drawn by a component not restyled yet. */
+export interface KnownContrastDefect extends ContrastPair {
+  /** The phase of the restyle (`docs/ui/restyle/PIANO.md`) that removes it. */
+  fixedBy: string;
+}
+
+const INDEX_AND_TABS = "fase 3: indice e schede";
+
+function defect(
+  usage: string,
+  kind: ContrastKind,
+  foreground: TokenName,
+  surfaceNames: readonly SurfaceName[],
+): KnownContrastDefect[] {
+  return on(usage, kind, foreground, surfaceNames).map((pair) => ({
+    ...pair,
+    fixedBy: INDEX_AND_TABS,
+  }));
+}
+
+/**
+ * The pairs today's rows and tabs still draw on the hover and the selection
+ * of the «notte» theme, under AA (SPEC-UI §1.6): the theme writes only the
+ * neutral texts and accent-200 there, and the components that put the muted
+ * text, the states and the unsupported icon on them are redone in phase 3.
+ * They are tracked, not dropped: `contrast.test.ts` expects them to fail, so
+ * the test turns red as soon as one is fixed and has to move among the pairs.
+ */
+export const knownContrastDefects: readonly KnownContrastDefect[] = [
+  ...defect(
+    "testo attenuato (TreeRow .meta, Tabs .kind/.close selezionate)",
+    "text",
+    "--color-text-muted",
+    ["selection"],
+  ),
+  ...defect("successo (TreeRow .metaOk)", "text", "--color-ok", ["selection", "hover"]),
+  ...defect("avviso (TreeRow .metaWarn)", "text", "--color-warn", ["selection", "hover"]),
+  ...defect("testo d'errore nelle righe", "text", "--color-error-text", ["selection", "hover"]),
+  ...defect("icona non supportato nelle righe", "control", "--color-node-unsupported", [
+    "selection",
+    "hover",
+  ]),
+];
