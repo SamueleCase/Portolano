@@ -1,5 +1,7 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 
+import { useComposedRef } from "../design/motion/refs";
+import { spotlightClass, useSpotlight } from "../design/motion/spotlight";
 import styles from "./Card.module.css";
 import { classNames } from "./classNames";
 import { CornerFrame, type FrameTone } from "./CornerFrame";
@@ -13,6 +15,9 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   tone?: "plain" | "warning" | "error";
   /** The corner frame of the important cards, in its color. */
   frame?: FrameTone | undefined;
+  /** The light of the cursor (handoff, «Scheda con luce del cursore»). */
+  spotlight?: boolean;
+  ref?: Ref<HTMLDivElement>;
   children: ReactNode;
 }
 
@@ -25,18 +30,23 @@ export function Card({
   large = false,
   tone = "plain",
   frame,
+  spotlight = false,
   className,
   children,
+  ref,
   ...rest
 }: CardProps) {
+  const composedRef = useComposedRef(ref, useSpotlight<HTMLDivElement>(spotlight));
   return (
     <div
       {...rest}
+      ref={composedRef}
       className={classNames(
         styles.card,
         tinted && styles.tinted,
         large && styles.large,
         styles[tone],
+        spotlight && spotlightClass(),
         className,
       )}
     >
