@@ -13,6 +13,7 @@ import {
   systemPrefersReducedMotion,
 } from "../design/motion/motionLevel";
 import { gallery } from "../i18n/gallery";
+import { texts } from "../i18n/it";
 import styles from "./Gallery.module.css";
 import { GALLERY_SEED, type GalleryOptions } from "./galleryOptions";
 import { BadgesSection } from "./sections/BadgesSection";
@@ -23,6 +24,7 @@ import { FieldsSection } from "./sections/FieldsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { ImportValidationSection } from "./sections/ImportValidationSection";
 import { ListsSection } from "./sections/ListsSection";
+import { MotionSection } from "./sections/MotionSection";
 import { NavigationSection } from "./sections/NavigationSection";
 import { OverlaysSection } from "./sections/OverlaysSection";
 import { SelectorsSection } from "./sections/SelectorsSection";
@@ -125,6 +127,10 @@ export function Gallery({ options }: { options: GalleryOptions }) {
                   <a href={`#${id}`}>{gallery.section[id]}</a>
                 </li>
               ))}
+              <li>
+                {/* The motion section has no title of its own yet (a new string). */}
+                <a href="#motion">{texts.preferences.groups.appearance}</a>
+              </li>
             </ul>
           </nav>
         </GlassPanel>
@@ -132,6 +138,7 @@ export function Gallery({ options }: { options: GalleryOptions }) {
           {sections.map(([id, Section]) => (
             <Section key={id} />
           ))}
+          <MotionSection />
         </main>
       </div>
     </>

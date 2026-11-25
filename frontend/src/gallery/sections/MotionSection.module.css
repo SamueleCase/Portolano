@@ -1,0 +1,79 @@
+.figure {
+  width: var(--size-picker-column);
+  overflow: visible;
+}
+
+.route,
+.inherit,
+.trace,
+.traced {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route {
+  stroke: var(--color-accent);
+  stroke-width: var(--size-route-line);
+}
+
+.inherit {
+  stroke: var(--color-accent-2);
+  stroke-width: var(--size-route-line);
+}
+
+/* The orbits of the map: dotted, neutral-600 (handoff, «La carta a orbite»). */
+.orbit {
+  fill: none;
+  stroke: var(--color-neutral-600);
+  stroke-width: var(--size-stroke);
+  stroke-dasharray: var(--space-fine-1) var(--space-fine-10);
+  stroke-linecap: round;
+}
+
+.centre {
+  fill: var(--color-surface);
+}
+
+.nodeSsh {
+  fill: var(--color-node-ssh);
+}
+
+.nodeRdp {
+  fill: var(--color-node-rdp);
+}
+
+.loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mark {
+  width: calc(var(--size-tile) * 2);
+  height: calc(var(--size-tile) * 2);
+  overflow: visible;
+}
+
+/* The trace of the P in neutral-700, the stroke in accent over it
+   (handoff, «Caricamento»). */
+.trace {
+  stroke: var(--color-neutral-700);
+  stroke-width: var(--stroke-logo);
+}
+
+.traced {
+  stroke: var(--color-accent);
+  stroke-width: var(--stroke-logo);
+}
+
+.counter {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-hero);
+  line-height: var(--line-height-tight);
+}
+
+.card {
+  width: 100%;
+}
