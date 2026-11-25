@@ -1,33 +1,55 @@
+/* Organic's `.tag` on the rounded frame: a pill of 11 px, 3 × 10 px. The
+   fills keep the light steps of the ramps on the «notte» theme, as the tables
+   draw them; every one has a border, transparent but for the outline, so all
+   tones have the same size. */
 .tag {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-fine-3) var(--space-fine-9);
+  padding: var(--space-fine-3) var(--space-fine-10);
+  border: var(--border-width) solid transparent;
   border-radius: var(--radius-pill);
-  background: var(--color-surface-chip);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-label);
+  font-size: var(--font-size-small);
+  letter-spacing: var(--tracking-tag);
   white-space: nowrap;
 }
 
-.detail {
-  background: var(--color-surface-raised);
+.accent {
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
 }
 
-.editor {
-  font-size: var(--font-size-secondary);
+.accent2 {
+  background: var(--color-accent-2-100);
+  color: var(--color-accent-2-800);
 }
 
+.neutral {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-800);
+}
+
+.outline {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* The "×" makes its own room on the right. */
+.removable {
+  padding-right: var(--space-fine-3);
+}
+
+/* The remove button takes the color of its tag. */
 .remove {
   padding: 0 var(--space-fine-2);
   border: 0;
-  border-radius: var(--radius-tiny);
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-text-muted);
+  color: inherit;
   cursor: pointer;
 }
 
 .remove:hover {
-  color: var(--color-text-primary);
+  background: var(--color-surface-chip);
 }

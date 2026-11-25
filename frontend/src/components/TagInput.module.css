@@ -9,12 +9,15 @@
   font-size: var(--font-size-label);
 }
 
+/* A field of the restyle (`field.module.css`): a pill on the ground color
+   with the accent ring of «2a Editor» while one writes in it. */
 .box {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-fine-6);
-  padding: var(--space-fine-7) var(--space-2);
+  min-height: var(--size-control);
+  padding: var(--space-fine-5) var(--space-fine-14);
   border: var(--border-width) solid var(--color-border-control);
   border-radius: var(--radius-control);
   background: var(--color-field);
@@ -22,16 +25,18 @@
 }
 
 .box:focus-within {
-  border-color: var(--color-accent-text);
+  border-color: var(--color-accent);
+  outline: var(--border-width-focus) solid var(--color-accent);
+  outline-offset: var(--space-fine-2);
 }
 
 .input {
   flex: 1;
   min-width: var(--size-tag-input);
-  padding: var(--space-fine-3) var(--space-fine-6);
+  padding: var(--space-fine-3) 0;
   border: 0;
   background: transparent;
-  font-size: var(--font-size-secondary);
+  font-size: var(--font-size-base);
   outline: none;
 }
 
