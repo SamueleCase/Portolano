@@ -32,7 +32,9 @@ export function Stepper({ steps, onSelect, variant = "wizard" }: StepperProps) {
       {steps.map((step, index) => {
         const content = (
           <>
-            {String(index + 1).padStart(2, "0")} {step.label}
+            {/* `01` only to the eye: the name keeps the number of today, `1`. */}
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <VisuallyHidden>{index + 1}</VisuallyHidden> {step.label}
             {step.state !== "current" && step.state !== "upcoming" && (
               <VisuallyHidden> ({texts.components.stepper.states[step.state]})</VisuallyHidden>
             )}
