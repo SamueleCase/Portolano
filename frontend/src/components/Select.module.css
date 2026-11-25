@@ -19,7 +19,7 @@
 }
 
 .trigger[aria-expanded="true"] {
-  border-color: var(--color-accent-text);
+  border-color: var(--color-accent);
 }
 
 .chevron {
@@ -36,7 +36,8 @@
   padding: var(--space-1);
   list-style: none;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-control);
+  /* A list of several lines: the radius of menus, not the pill. */
+  border-radius: var(--radius-card);
   background: var(--color-popover);
   box-shadow: var(--shadow-drag);
   transform-origin: top;
