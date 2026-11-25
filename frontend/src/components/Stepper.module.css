@@ -55,6 +55,11 @@ button.done:hover {
   font-weight: var(--font-weight-bold);
 }
 
+/* «02 Connessione» of «2a Editor»: plain text at the 13 px of the row. */
+.editor .upcoming {
+  font-size: var(--font-size-body);
+}
+
 .skipped {
   text-decoration: line-through;
 }
