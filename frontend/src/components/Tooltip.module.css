@@ -1,11 +1,12 @@
-/* Placed by `Tooltip` from its trigger and its own size (`tooltipPlacement.ts`). */
+/* Placed by `Tooltip` from its trigger and its own size (`tooltipPlacement.ts`).
+   A pill on the terminal color, as the strip of the command. */
 .tooltip {
   position: fixed;
   z-index: var(--z-popover);
   margin-top: var(--space-fine-6);
-  padding: var(--space-fine-6) var(--space-fine-10);
+  padding: var(--space-fine-6) var(--space-fine-12);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-pill);
   background: var(--color-terminal);
   box-shadow: var(--shadow-drag);
   color: var(--color-text-primary);
@@ -25,9 +26,11 @@
   display: none;
 }
 
+/* On more lines a pill would cut the text: the radius of menus. */
 .multiline {
   max-width: var(--width-tooltip);
-  padding: var(--space-2) var(--space-fine-11);
+  padding: var(--space-2) var(--space-fine-12);
+  border-radius: var(--radius-card);
   line-height: var(--line-height-message);
   white-space: normal;
 }
