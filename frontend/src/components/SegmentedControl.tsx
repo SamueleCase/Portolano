@@ -31,7 +31,7 @@ interface Indicator {
 
 /**
  * A segmented control (inventario §4.6) with the semantics of a radio group:
- * one tab stop, the arrows choose the next option. The green fill slides to
+ * one tab stop, the arrows choose the next option. The accent fill slides to
  * the chosen option.
  */
 export function SegmentedControl<T extends string>({

@@ -1,12 +1,18 @@
+/* States and counters are tags of Organic («S1», «S13», «S3 Validazione»):
+   sage for connected, terracotta for what is under way and for warnings,
+   neutral for notes, the one red for errors (DEC-051.5). The marker keeps
+   its shape, in the color of the text, so the state is never the fill
+   alone. */
 .badge {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: var(--space-fine-6);
-  padding: var(--space-1) var(--space-fine-10);
-  border: var(--border-width) solid currentColor;
+  padding: var(--space-fine-3) var(--space-fine-10);
   border-radius: var(--radius-pill);
-  font-size: var(--font-size-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--tracking-tag);
   white-space: nowrap;
 }
 
@@ -17,7 +23,8 @@
 }
 
 .connected {
-  color: var(--color-ok);
+  background: var(--color-accent-2-100);
+  color: var(--color-accent-2-800);
 }
 
 .connected .marker {
@@ -25,8 +32,10 @@
   background: currentColor;
 }
 
-.connecting {
-  color: var(--color-accent-text);
+.connecting,
+.warning {
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
 }
 
 .connecting .marker {
@@ -35,21 +44,18 @@
 }
 
 .error {
-  border-color: var(--color-error);
-  color: var(--color-error-text);
+  background: var(--color-error);
+  color: var(--color-text-on-error);
 }
 
 .error .marker {
-  background: var(--color-error);
+  background: currentColor;
   transform: rotate(45deg);
 }
 
-.warning {
-  color: var(--color-warn);
-}
-
 .info {
-  color: var(--color-info);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-800);
 }
 
 .warning .marker,
@@ -57,7 +63,7 @@
   display: none;
 }
 
+/* The counters «1 avviso», «1 nota» of «S3» are the same tags, at 600. */
 .count {
-  padding: var(--space-fine-3) var(--space-fine-10);
-  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
 }

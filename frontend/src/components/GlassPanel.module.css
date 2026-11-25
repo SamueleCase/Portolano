@@ -13,3 +13,16 @@
 .inner {
   border-radius: var(--radius-panel);
 }
+
+/* Organic's card at 84% over the constellation, blurred by 10 px: no border,
+   as the cards of the tables. */
+.menu {
+  padding: var(--space-fine-16) var(--space-fine-12) var(--space-fine-14);
+  border: 0;
+  border-radius: var(--radius-surface);
+}
+
+/* The corner frame is placed over the panel. */
+.framed {
+  position: relative;
+}

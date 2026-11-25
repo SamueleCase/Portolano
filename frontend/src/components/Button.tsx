@@ -1,8 +1,10 @@
+import { ArrowRight } from "lucide-react";
 import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 
 import { texts } from "../i18n/it";
 import styles from "./Button.module.css";
 import { classNames } from "./classNames";
+import iconStyles from "./icons/Icon.module.css";
 import { Spinner } from "./Spinner";
 import { VisuallyHidden } from "./VisuallyHidden";
 
@@ -12,8 +14,13 @@ export type ButtonVariant =
 
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
   variant?: ButtonVariant;
-  /** `wide`: primary of the toolbar and the editor; `large`: the empty state. */
-  size?: "normal" | "wide" | "large";
+  /**
+   * `wide`: primary of the toolbar and the editor; `large`: the empty state;
+   * `hero`: «Connetti» of the detail card, the whole width at 17 px.
+   */
+  size?: "normal" | "wide" | "large" | "hero";
+  /** An arrow after the label, as «Connetti →» of the detail card. */
+  arrow?: boolean;
   /**
    * Shown as in the DS and announced with `aria-disabled` (ambiguity 7): the
    * button stays focusable, so its label can still be read.
@@ -39,6 +46,7 @@ const variantClass: Record<ButtonVariant, string | undefined> = {
 export function Button({
   variant = "secondary",
   size = "normal",
+  arrow = false,
   disabled = false,
   loading = false,
   type = "button",
@@ -72,6 +80,9 @@ export function Button({
     >
       {loading && <Spinner />}
       {children}
+      {arrow && (
+        <ArrowRight aria-hidden="true" className={classNames(iconStyles.icon, styles.arrow)} />
+      )}
       {loading && (
         <>
           {" "}

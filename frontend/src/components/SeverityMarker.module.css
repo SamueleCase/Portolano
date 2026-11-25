@@ -10,8 +10,15 @@
   height: var(--size-marker);
 }
 
-.label {
-  font-weight: var(--font-weight-strong);
+/* With its word the level is a tag («S3 Validazione»): terracotta warnings,
+   neutral notes (DEC-051.5), the one red for errors; the shape stays, in the
+   color of the word. */
+.tagged {
+  gap: var(--space-fine-6);
+  padding: var(--space-fine-3) var(--space-fine-10);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-small);
+  letter-spacing: var(--tracking-tag);
 }
 
 .error .marker {
@@ -19,23 +26,39 @@
   transform: rotate(45deg);
 }
 
-.error .label {
-  color: var(--color-error-text);
-}
-
 .warning .marker {
   border-radius: var(--radius-round);
   background: var(--color-warn);
-}
-
-.warning .label {
-  color: var(--color-warn);
 }
 
 .info .marker {
   border: var(--border-width-strong) solid var(--color-info);
 }
 
-.info .label {
-  color: var(--color-info);
+.tagged.error {
+  background: var(--color-error);
+  color: var(--color-text-on-error);
+}
+
+.tagged.warning {
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
+}
+
+.tagged.info {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-800);
+}
+
+.tagged.error .marker,
+.tagged.warning .marker {
+  background: currentColor;
+}
+
+.tagged.info .marker {
+  border-color: currentColor;
+}
+
+.label {
+  font-weight: var(--font-weight-strong);
 }

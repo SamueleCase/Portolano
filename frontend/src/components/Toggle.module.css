@@ -1,14 +1,27 @@
+/* The switch of the tables: on in accent, off in neutral-500 (DEC-051.15),
+   the knob 3 px from the edge. The size lives in local properties, so the
+   compact one only changes them. */
 .toggle {
+  --toggle-width: var(--size-switch-width);
+  --toggle-height: var(--size-switch-height);
+  --toggle-knob: var(--size-switch-knob);
+
   position: relative;
   flex: none;
-  width: var(--size-toggle-width);
-  height: var(--size-toggle-height);
+  width: var(--toggle-width);
+  height: var(--toggle-height);
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-toggle-track-off);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
+}
+
+.compact {
+  --toggle-width: var(--size-switch-width-compact);
+  --toggle-height: var(--size-switch-height-compact);
+  --toggle-knob: var(--size-switch-knob-compact);
 }
 
 .toggle[aria-checked="true"] {
@@ -22,10 +35,10 @@
 
 .knob {
   position: absolute;
-  top: var(--space-fine-2);
-  left: var(--space-fine-2);
-  width: var(--size-toggle-knob);
-  height: var(--size-toggle-knob);
+  top: calc((var(--toggle-height) - var(--toggle-knob)) / 2);
+  left: calc((var(--toggle-height) - var(--toggle-knob)) / 2);
+  width: var(--toggle-knob);
+  height: var(--toggle-knob);
   border-radius: var(--radius-round);
   background: var(--color-toggle-knob-off);
   transition:
@@ -35,7 +48,5 @@
 
 .toggle[aria-checked="true"] .knob {
   background: var(--color-toggle-knob-on);
-  transform: translateX(
-    calc(var(--size-toggle-width) - var(--size-toggle-knob) - 2 * var(--space-fine-2))
-  );
+  transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
 }

@@ -1,5 +1,8 @@
+/* A pill would cut the corners of the lines: the area keeps the radius of
+   «Note» in «2a Editor», Organic's `--radius-md`. */
 .area {
   min-height: var(--size-text-area);
+  border-radius: var(--radius-card);
   line-height: var(--line-height-body);
   resize: vertical;
 }

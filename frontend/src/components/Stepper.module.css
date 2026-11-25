@@ -1,3 +1,6 @@
+/* The steps of «2a Editor», «S2» and «S6»: the current one full accent, the
+   done ones sage tags, the next ones plain text; a line of 2.5 px between
+   them, sage once passed. */
 .stepper {
   display: flex;
   align-items: center;
@@ -8,9 +11,13 @@
   list-style: none;
 }
 
+.editor {
+  gap: var(--space-fine-10);
+}
+
 .step {
   display: inline-block;
-  padding: var(--space-1) var(--space-fine-11);
+  padding: var(--space-fine-5) var(--space-fine-12);
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -22,28 +29,35 @@
     color var(--duration-base) var(--ease-out);
 }
 
+.editor .step {
+  padding-inline: var(--space-fine-13);
+}
+
 button.step {
   cursor: pointer;
 }
 
 button.step:hover {
-  background: var(--color-active);
+  background: var(--color-hover);
 }
 
 .current,
 button.current:hover {
   background: var(--color-accent);
   color: var(--color-text-on-accent);
-  font-weight: var(--font-weight-strong);
+  font-weight: var(--font-weight-bold);
 }
 
-.done {
-  background: var(--color-active);
-  color: var(--color-text-secondary);
+.done,
+button.done:hover {
+  background: var(--color-accent-2-100);
+  color: var(--color-accent-2-800);
+  font-weight: var(--font-weight-bold);
 }
 
-.editor .done {
-  color: var(--color-text-primary);
+/* «02 Connessione» of «2a Editor»: plain text at the 13 px of the row. */
+.editor .upcoming {
+  font-size: var(--font-size-body);
 }
 
 .skipped {
@@ -52,12 +66,12 @@ button.current:hover {
 
 .line {
   flex: 1;
-  height: var(--size-line);
+  height: var(--size-stroke);
   border-radius: var(--radius-line);
-  background: var(--color-border);
+  background: var(--color-neutral-600);
   transition: background var(--duration-base) var(--ease-out);
 }
 
 .passed {
-  background: var(--color-accent-text);
+  background: var(--color-accent-2);
 }

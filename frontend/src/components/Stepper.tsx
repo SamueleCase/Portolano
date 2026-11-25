@@ -15,11 +15,14 @@ interface StepperProps {
   steps: readonly Step[];
   /** The editor's steps can be clicked; the wizard's cannot. */
   onSelect?: ((index: number) => void) | undefined;
-  /** `editor`: done steps in text color, upcoming ones transparent (inventario §4.25). */
+  /** `editor`: the roomier steps of the editor panel («2a Editor»). */
   variant?: "wizard" | "editor";
 }
 
-/** The steps of the editor and of the import wizard (inventario §4.25). */
+/**
+ * The steps of the editor and of the import wizard (inventario §4.25),
+ * numbered `01`, `02` as the tables.
+ */
 export function Stepper({ steps, onSelect, variant = "wizard" }: StepperProps) {
   return (
     <ol
@@ -29,7 +32,9 @@ export function Stepper({ steps, onSelect, variant = "wizard" }: StepperProps) {
       {steps.map((step, index) => {
         const content = (
           <>
-            {index + 1} {step.label}
+            {/* `01` only to the eye: the name keeps the number of today, `1`. */}
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <VisuallyHidden>{index + 1}</VisuallyHidden> {step.label}
             {step.state !== "current" && step.state !== "upcoming" && (
               <VisuallyHidden> ({texts.components.stepper.states[step.state]})</VisuallyHidden>
             )}

@@ -2,6 +2,7 @@ import { type ReactNode, type RefObject, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { classNames } from "./classNames";
+import { CornerFrame, type FrameTone } from "./CornerFrame";
 import styles from "./Dialog.module.css";
 import { useModal } from "./useModal";
 import { visibleText } from "./visibleText";
@@ -19,8 +20,10 @@ interface DialogProps {
   /** The monospaced line under the title, such as the path of a node. */
   subtitle?: string | undefined;
   width?: DialogWidth;
-  /** Centered text and the padding of the unlock and first-run dialogs. */
+  /** Centered text, as the unlock and first-run dialogs. */
   centered?: boolean;
+  /** The color of the corner frame (handoff, «S5 Dialoghi»). */
+  frame?: FrameTone;
   /** The buttons at the bottom, right aligned. */
   footer?: ReactNode;
   initialFocus?: RefObject<HTMLElement | null>;
@@ -35,8 +38,9 @@ interface DialogProps {
 }
 
 /**
- * A modal dialog (inventario §4.16): veil at 45% (ambiguity 4), glass of the
- * dialogs, focus trapped inside, Esc and a click on the veil close it.
+ * A modal dialog (inventario §4.16): veil at 45% (ambiguity 4), a card of
+ * Organic with its corner frame, focus trapped inside, Esc and a click on the
+ * veil close it.
  */
 export function Dialog({
   open,
@@ -46,6 +50,7 @@ export function Dialog({
   subtitle,
   width = "small",
   centered = false,
+  frame = "accent",
   footer,
   initialFocus,
   onSubmit,
@@ -80,6 +85,7 @@ export function Dialog({
         className={classNames(styles.dialog, styles[width], centered && styles.centered)}
         onKeyDown={keyDown}
       >
+        <CornerFrame tone={frame} />
         {title && (
           <header className={styles.header}>
             <h2 id={titleId} className={styles.title}>

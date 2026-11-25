@@ -1,4 +1,8 @@
+import { classNames } from "./classNames";
 import styles from "./Toggle.module.css";
+
+/** `normal`: 46 × 26, knob 20 («S4 Preferenze»); `compact`: 42 × 24, knob 18 («S6»). */
+export type ToggleSize = "normal" | "compact";
 
 interface ToggleProps {
   checked: boolean;
@@ -10,10 +14,11 @@ interface ToggleProps {
   describedBy?: string | undefined;
   /** "X11 trusted" can be switched on only with X11 on (inventario §4.5). */
   disabled?: boolean | undefined;
+  size?: ToggleSize | undefined;
   id?: string | undefined;
 }
 
-/** A switch 34×20 (inventario §4.5), a `button` with `role="switch"`. */
+/** A switch (handoff, «Interruttore»), a `button` with `role="switch"`. */
 export function Toggle({
   checked,
   onChange,
@@ -21,6 +26,7 @@ export function Toggle({
   labelledBy,
   describedBy,
   disabled = false,
+  size = "normal",
   id,
 }: ToggleProps) {
   return (
@@ -33,7 +39,7 @@ export function Toggle({
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       disabled={disabled}
-      className={styles.toggle}
+      className={classNames(styles.toggle, size === "compact" && styles.compact)}
       onClick={() => onChange(!checked)}
     >
       <span className={styles.knob} aria-hidden="true" />

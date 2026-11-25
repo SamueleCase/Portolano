@@ -75,6 +75,7 @@ export function OverlaysSection() {
         onClose={() => setDialog(false)}
         title={sample.dialogTitle}
         subtitle={sample.dialogSubtitle}
+        frame="accent-2"
         onSubmit={() => setDialog(false)}
         footer={
           <>

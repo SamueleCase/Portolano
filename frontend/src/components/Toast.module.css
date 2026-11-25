@@ -29,9 +29,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-fine-10);
-  padding: var(--space-fine-11) var(--space-fine-14);
+  /* The ends of the pill take room: the text keeps clear of them. */
+  padding: var(--space-fine-11) var(--space-fine-18);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-card);
+  /* A pill on one line; on more lines the corners keep the text room. */
+  border-radius: var(--radius-panel);
   background: var(--color-popover);
   box-shadow: var(--shadow-drag);
   pointer-events: auto;
@@ -71,6 +73,7 @@
   overflow-wrap: anywhere;
 }
 
+/* A link in Caprasimo, as «Vai al nodo» of «S3 Validazione». */
 .action {
   flex: none;
   margin-left: auto;
@@ -78,6 +81,8 @@
   border: 0;
   background: transparent;
   color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-heading);
   cursor: pointer;
 }
 

@@ -38,6 +38,10 @@ export const surfaces = {
   errorHover: ["--color-error-hover"],
   toggleOn: ["--color-toggle-track-on"],
   toggleOff: ["--color-toggle-track-off"],
+  // The fills of the tags (and of the done step), the light steps of the ramps.
+  tagAccent: ["--color-accent-100"],
+  tagAccent2: ["--color-accent-2-100"],
+  tagNeutral: ["--color-neutral-100"],
 } as const satisfies Record<string, readonly TokenName[]>;
 
 type SurfaceName = keyof typeof surfaces;
@@ -117,6 +121,10 @@ export const contrastPairs: readonly ContrastPair[] = [
     "selection",
   ]),
   ...on("icona non supportato", "control", "--color-node-unsupported", ["menu", "field"]),
+  ...on("numero e trattino d'etichetta in salvia", "text", "--color-accent-2", textSurfaces),
+  ...on("tag d'accento", "text", "--color-accent-800", ["tagAccent"]),
+  ...on("tag salvia e passo completato", "text", "--color-accent-2-800", ["tagAccent2"]),
+  ...on("tag neutro", "text", "--color-neutral-800", ["tagNeutral"]),
 ];
 
 /** A pair under the WCAG minimum, drawn by a component not restyled yet. */

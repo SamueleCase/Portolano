@@ -73,6 +73,13 @@ describe("GroupHeader", () => {
 
     expect(screen.getByRole("heading", { name: "Rotta", level: 3 })).toBeInTheDocument();
   });
+
+  it("shows its number as 01 but is named by its name alone", () => {
+    render(<GroupHeader number={1}>Rotta</GroupHeader>);
+
+    const heading = screen.getByRole("heading", { name: "Rotta", level: 3 });
+    expect(heading).toHaveTextContent("01Rotta");
+  });
 });
 
 describe("Logo", () => {

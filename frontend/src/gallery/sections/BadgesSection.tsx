@@ -8,7 +8,7 @@ import { type DotState, StatusDot } from "../../components/StatusDot";
 import { Tag } from "../../components/Tag";
 import { gallery } from "../../i18n/gallery";
 import { texts } from "../../i18n/it";
-import { sample } from "../fixtures";
+import { sample, toneTags } from "../fixtures";
 import styles from "../Gallery.module.css";
 import { GallerySection, Specimen } from "../GallerySection";
 
@@ -67,6 +67,9 @@ export function BadgesSection() {
           <Tag name="postgres" />
           <Tag name="replica" variant="detail" />
           <Tag name="web" variant="editor" onRemove={ignore} />
+          {toneTags.map(({ tone, name }) => (
+            <Tag key={tone} name={name} tone={tone} />
+          ))}
           <ModeChip>{texts.components.credentialModes.inherit.title}</ModeChip>
           <ModeChip variant="detail">{sample.inherited}</ModeChip>
           <SourceChip source="tree" />
