@@ -1,0 +1,35 @@
+/* Over the whole card, so the corners follow its edges. */
+.frame {
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.accent2 {
+  color: var(--color-accent-2);
+}
+
+.corner {
+  position: absolute;
+  width: var(--size-corner);
+  height: var(--size-corner);
+  border: 0 solid currentColor;
+}
+
+/* Two sides each, rounded on the outer corner as the card. */
+.start {
+  top: 0;
+  left: 0;
+  border-top-width: var(--size-stroke);
+  border-left-width: var(--size-stroke);
+  border-top-left-radius: var(--radius-xl);
+}
+
+.end {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--size-stroke);
+  border-bottom-width: var(--size-stroke);
+  border-bottom-right-radius: var(--radius-xl);
+}

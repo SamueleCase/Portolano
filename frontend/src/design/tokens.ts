@@ -297,6 +297,36 @@ export const tokens = {
   "--border-width-strong": "1.5px",
   "--border-width-focus": "2px",
 
+  // The base components of the restyle (handoff, «Elementi ricorrenti»):
+  // measures the tokens above give with another value for the old look;
+  // those leave in phase 9, when nothing uses them any more.
+  // Organic's `.btn` and `.input` share 14 px; the large «Connetti» 17 px.
+  "--font-size-action": "14px",
+  "--font-size-action-hero": "17px",
+  "--font-size-dialog-heading": "26px",
+  "--line-height-action": "1.2",
+  "--line-height-dialog-heading": "1.15",
+  "--tracking-tag": ".02em",
+  "--space-fine-12": "12px",
+  "--space-fine-16": "16px",
+  "--space-fine-20": "20px",
+  // Organic's `.btn`: `var(--space-2) calc(var(--space-3) * 1.2)`.
+  "--space-action-inline": "calc(var(--space-3) * 1.2)",
+  "--size-icon-action": "17px",
+  // The switch: 46 × 26 with a knob of 20, 42 × 24 with 18 in the editor.
+  "--size-switch-width": "46px",
+  "--size-switch-height": "26px",
+  "--size-switch-knob": "20px",
+  "--size-switch-width-compact": "42px",
+  "--size-switch-height-compact": "24px",
+  "--size-switch-knob-compact": "18px",
+  // The stroke of the lines of the restyle: corner frames, steps, orbits.
+  "--size-stroke": "2.5px",
+  "--size-corner": "34px",
+  "--size-section-dash": "26px",
+  "--size-section-dash-height": "3px",
+  "--width-dialog-compact": "350px",
+
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
   "--radius-sm": "8px",
