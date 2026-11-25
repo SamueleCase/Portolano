@@ -29,7 +29,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-fine-10);
-  padding: var(--space-fine-11) var(--space-fine-14);
+  /* The ends of the pill take room: the text keeps clear of them. */
+  padding: var(--space-fine-11) var(--space-fine-18);
   border: var(--border-width) solid var(--color-border);
   /* A pill on one line; on more lines the corners keep the text room. */
   border-radius: var(--radius-panel);
