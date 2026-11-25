@@ -1,8 +1,14 @@
+/* «Riduci movimento» of «S4 Preferenze»: the label 14.5 px/600 and the
+   description 12.5 px; the rows of «S6» are 14 px, 12 px under it. */
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-fine-10);
+  gap: var(--space-fine-16);
+}
+
+.compact {
+  gap: var(--space-fine-12);
 }
 
 .text {
@@ -14,9 +20,19 @@
 
 .label {
   color: var(--color-text-primary);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-strong);
+}
+
+.compact .label {
+  font-size: var(--font-size-action);
 }
 
 .description {
   color: var(--color-text-muted);
   font-size: var(--font-size-secondary);
+}
+
+.compact .description {
+  font-size: var(--font-size-label);
 }

@@ -27,6 +27,15 @@ describe("Toggle", () => {
     expect(onChange).toHaveBeenCalledWith(false);
   });
 
+  it("stays a named switch in the compact size of the editor", async () => {
+    const onChange = vi.fn();
+    render(<Toggle label="Compressione" size="compact" checked={false} onChange={onChange} />);
+
+    await userEvent.click(screen.getByRole("switch", { name: "Compressione" }));
+
+    expect(onChange).toHaveBeenCalledWith(true);
+  });
+
   it("ignores clicks when disabled", async () => {
     const onChange = vi.fn();
     render(<Toggle label="X11 trusted" checked={false} disabled onChange={onChange} />);
