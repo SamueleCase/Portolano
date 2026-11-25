@@ -32,6 +32,8 @@ export function ChoicesSection() {
           <Toggle label={caption.toggleOn} checked onChange={ignore} />
           <Toggle label={caption.toggleOff} checked={false} onChange={ignore} />
           <Toggle label={gallery.states.disabled} checked={false} disabled onChange={ignore} />
+          <Toggle label={caption.toggleOn} size="compact" checked onChange={ignore} />
+          <Toggle label={caption.toggleOff} size="compact" checked={false} onChange={ignore} />
         </Specimen>
         <Specimen label={caption.toggleRows}>
           <div className={styles.column}>
@@ -39,6 +41,7 @@ export function ChoicesSection() {
               <ToggleRow
                 key={label}
                 label={label}
+                size="compact"
                 description={index === 3 ? sample.x11Hint : undefined}
                 checked={toggles[index] ?? false}
                 disabled={index === 3 && !toggles[2]}

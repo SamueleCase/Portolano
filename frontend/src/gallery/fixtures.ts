@@ -4,6 +4,7 @@ import type { CustomIconOption } from "../components/IconPicker";
 import type { KeyValueEntry } from "../components/KeyValueEditor";
 import type { PickerNode } from "../components/NodePicker";
 import type { WorkTab } from "../components/Tabs";
+import type { TagTone } from "../components/Tag";
 import type { ToastMessage } from "../components/Toast";
 
 /**
@@ -101,7 +102,16 @@ export const buttonLabels = {
   small: "Scegli…",
   large: "Nuova connessione",
   largeSecondary: "Importa da Royal TSX",
+  hero: "Connetti",
 } as const;
+
+/** One tag of each tone of Organic. */
+export const toneTags: { tone: TagTone; name: string }[] = [
+  { tone: "accent", name: "produzione" },
+  { tone: "accent-2", name: "replica" },
+  { tone: "neutral", name: "web" },
+  { tone: "outline", name: "bastion" },
+];
 
 export const workTabs: WorkTab[] = [
   { id: "detail", kind: "detail", title: "web01", dot: "detail", closable: false },

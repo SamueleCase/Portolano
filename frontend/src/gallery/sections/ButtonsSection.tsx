@@ -15,7 +15,10 @@ const variants: ButtonVariant[] = [
   "small",
 ];
 
-/** Every variant of `Button` at rest, disabled (ambiguity 7) and busy. */
+/**
+ * Every variant of `Button` at rest, disabled (ambiguity 7) and busy, and the
+ * sizes up to «Connetti» of the detail card.
+ */
 export function ButtonsSection() {
   const { states } = gallery;
   return (
@@ -40,6 +43,9 @@ export function ButtonsSection() {
             {buttonLabels.large}
           </Button>
           <Button size="large">{buttonLabels.largeSecondary}</Button>
+          <Button variant="primary" size="hero" arrow>
+            {buttonLabels.hero}
+          </Button>
         </Specimen>
       </div>
     </GallerySection>
