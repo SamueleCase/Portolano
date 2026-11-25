@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/organic-667cabdb-025c-4efe-a150-c0b087de9c33/styles.css">
+<script src="_ds/organic-667cabdb-025c-4efe-a150-c0b087de9c33/_ds_bundle.js"></script>
+<script src="sky.js"></script>
+<style>body{margin:0;background:var(--color-neutral-200)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent-800)}.dv-turn{padding:40px 44px 32px;scroll-margin-top:16px}.dv-thd{display:flex;align-items:center;gap:12px;margin:0 0 8px}.dv-tid,.dv-oid{font:700 11px var(--font-body);padding:3px 9px;border-radius:999px;text-decoration:none}.dv-tid{background:var(--color-text);color:var(--color-bg)}.dv-oid{background:var(--color-neutral-300);color:var(--color-text)}.dv-tname{font:400 22px var(--font-heading)}.dv-opts{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}.dv-olabel{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--color-neutral-700)}.dv-opt:target .dv-oid{background:var(--color-accent);color:var(--color-bg)}.dv-next{margin:26px 0 0;font-size:13px;color:var(--color-neutral-700)}[data-theme="notte"]{--color-bg:var(--color-neutral-900);--color-surface:var(--color-neutral-800);--color-text:var(--color-neutral-100);--color-accent:var(--color-accent-400);--color-accent-2:var(--color-accent-2-400);--color-divider:color-mix(in srgb,var(--color-neutral-100) 18%,transparent)}</style>
+</helmet>
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">La carta con 40 host</span><button class="btn btn-secondary" style="margin-left:12px" onClick="{{ replay }}">Rigioca le animazioni</button></div>
+<p style="max-width:860px;margin:0 0 26px;font-size:14px;color:var(--color-neutral-700)">La carta a orbite di <a class="dv-oid" href="#2a">2a</a> è disegnata per quattro elementi. Qui la stessa cartella ACME ne ha 40. <a class="dv-oid" href="#3a">3a</a> e <a class="dv-oid" href="#3b">3b</a> tengono la carta e possono convivere (una per le cartelle piatte, una per quelle con sottocartelle); <a class="dv-oid" href="#3c">3c</a> la sostituisce con un elenco oltre una soglia. La scheda di dettaglio è abbreviata per lasciare spazio alla carta.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a><span><strong>Anelli</strong> · cartella piatta: i preferiti con il nome nell'anello interno, gli altri come punti in ordine alfabetico; il nome appare al passaggio</span></div>
+<div data-theme="notte" data-screen-label="3a Carta ad anelli" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="11" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:18px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 92px;border-radius:999px;background:var(--color-surface)">
+<svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><path d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span>
+<div style="display:flex;align-items:center;gap:8px;margin-left:14px;font-size:13.5px;color:var(--color-neutral-300)"><span>portolano.json</span><span>/</span><span>Clienti</span><span>/</span><span>ACME</span><span>/</span><strong style="color:var(--color-text)">web01</strong></div>
+<div class="input" style="display:flex;align-items:center;gap:8px;width:300px;margin-left:auto;background:var(--color-bg);color:var(--color-neutral-300)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div>
+<button class="btn btn-primary btn-icon" style="flex:none"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:206px 632px 300px;gap:18px;min-height:0">
+<nav class="card" data-spot="1" style="display:flex;flex-direction:column;gap:3px;min-height:0;padding:16px 12px 14px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 26%,transparent),transparent 70%),color-mix(in srgb,var(--color-surface) 84%,transparent);backdrop-filter:blur(10px)">
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">Tutti</span><span class="tag" style="border:1px solid var(--color-divider)">SSH</span><span class="tag" style="border:1px solid var(--color-divider)">RDP</span><span class="tag" style="border:1px solid var(--color-divider)">Credenziali</span><span class="tag" style="border:1px solid var(--color-divider)">★</span></div>
+<sc-for list="{{ idxFlat }}" as="r" hint-placeholder-count="7">
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:{{ r.mt }};padding:5px 12px 5px {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><span style="flex:none;width:18px;color:var(--color-accent);font-size:11px;font-weight:700">{{ r.num }}</span><span style="font-family:{{ r.font }};font-size:{{ r.size }};font-weight:600;color:{{ r.fg }}">{{ r.name }}</span><span style="margin-left:auto;font-size:11.5px;color:var(--color-neutral-200)">{{ r.meta }}</span></div>
+</sc-for>
+<div style="margin-top:auto;padding:0 0 4px 4px;font-size:12px;font-weight:600">Vault su file · bloccato</div>
+</nav>
+<div style="position:relative;width:632px;height:652px">
+<svg viewBox="0 0 632 652" style="position:absolute;inset:0;width:632px;height:652px;overflow:visible">
+<g data-orbit="150" style="transform-origin:316px 318px"><circle cx="316" cy="318" r="268" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle></g>
+<g data-orbit="-120" style="transform-origin:316px 318px"><circle cx="316" cy="318" r="196" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 11;stroke-linecap:round"></circle></g>
+<circle cx="316" cy="318" r="118" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 9;stroke-linecap:round"></circle>
+<path data-draw="1" data-delay="300" d="M0 430 C 70 430, 150 425, 226 394 C 236 270, 300 236, 406 242" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="1100" d="M406 242 C 500 242, 540 150, 650 150" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round"></path>
+<circle cx="316" cy="318" r="50" style="fill:var(--color-surface)"></circle>
+</svg>
+<span style="position:absolute;left:376px;top:212px;width:60px;height:60px;box-sizing:border-box;border:2.5px solid var(--color-accent);border-radius:50%;opacity:.45"></span>
+<sc-for list="{{ mapA.n }}" as="n" hint-placeholder-count="40"><span data-in="{{ n.i }}" style="position:absolute;left:{{ n.x }};top:{{ n.y }};width:{{ n.d }};height:{{ n.d }};border-radius:50%;background:{{ n.bg }}"></span></sc-for>
+<sc-for list="{{ mapA.l }}" as="l" hint-placeholder-count="6"><span style="position:absolute;left:{{ l.x }};top:{{ l.y }};transform:{{ l.tx }};font-family:{{ l.font }};font-size:{{ l.size }};font-weight:600;white-space:nowrap">{{ l.name }}</span></sc-for>
+<div style="position:absolute;left:316px;top:318px;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">40 elementi</div></div>
+<span style="position:absolute;left:316px;top:24px;transform:translateX(-50%);font-size:11px;color:var(--color-neutral-400)">a → z</span>
+<span style="position:absolute;left:89px;top:465px;width:20px;height:20px;box-sizing:border-box;border:2.5px solid var(--color-text);border-radius:50%;background:var(--color-accent-300)"></span>
+<span class="tag" style="position:absolute;left:118px;top:462px;gap:6px;background:var(--color-surface);color:var(--color-text);box-shadow:var(--shadow-md);white-space:nowrap"><strong>win02</strong>192.0.2.42</span>
+<div style="position:absolute;left:8px;bottom:6px;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--color-neutral-300)"><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:var(--color-accent-2)"></span>SSH</span><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:var(--color-accent-300)"></span>RDP</span><span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent)"></span>Rotta</span></div>
+</div>
+<div class="card" data-in="4" data-spot="1" style="position:relative;align-self:start;gap:10px;padding:20px 22px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 22%,transparent),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="font-size:12.5px;color:var(--color-neutral-300)">Connessione SSH</div>
+<h2 style="display:flex;align-items:center;gap:10px;margin:0;font-size:42px;line-height:1">web01<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h2>
+<p style="margin:0;overflow:hidden;font-size:13px;font-weight:600;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<button class="btn btn-primary" data-magnet="1" style="gap:10px;padding:12px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">01</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span>Rotta</span></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap"><span class="tag" style="border:1px solid var(--color-divider)">tu</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="border:1px solid var(--color-divider)">bastion</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">web01</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap"><span style="color:var(--color-accent-2)">02</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent-2)"></span><span>Credenziale effettiva</span></div>
+<div><span class="tag tag-accent-2">Ereditata dalla cartella ACME</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3b">
+<div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a><span><strong>Sistemi</strong> · cartella con sottocartelle: ognuna è una piccola orbita; quella del nodo scelto si apre e mostra i nomi</span></div>
+<div data-theme="notte" data-screen-label="3b Carta a sistemi" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="17" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:18px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 92px;border-radius:999px;background:var(--color-surface)">
+<svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><path d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span>
+<div style="display:flex;align-items:center;gap:8px;margin-left:14px;font-size:13.5px;color:var(--color-neutral-300)"><span>portolano.json</span><span>/</span><span>Clienti</span><span>/</span><span>ACME</span><span>/</span><span>Web</span><span>/</span><strong style="color:var(--color-text)">web01</strong></div>
+<div class="input" style="display:flex;align-items:center;gap:8px;width:260px;margin-left:auto;background:var(--color-bg);color:var(--color-neutral-300)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div>
+<button class="btn btn-primary btn-icon" style="flex:none"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:206px 632px 300px;gap:18px;min-height:0">
+<nav class="card" data-spot="1" style="display:flex;flex-direction:column;gap:3px;min-height:0;padding:16px 12px 14px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 26%,transparent),transparent 70%),color-mix(in srgb,var(--color-surface) 84%,transparent);backdrop-filter:blur(10px)">
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">Tutti</span><span class="tag" style="border:1px solid var(--color-divider)">SSH</span><span class="tag" style="border:1px solid var(--color-divider)">RDP</span><span class="tag" style="border:1px solid var(--color-divider)">Credenziali</span><span class="tag" style="border:1px solid var(--color-divider)">★</span></div>
+<sc-for list="{{ idxSub }}" as="r" hint-placeholder-count="11">
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:{{ r.mt }};padding:5px 12px 5px {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><span style="flex:none;width:18px;color:var(--color-accent);font-size:11px;font-weight:700">{{ r.num }}</span><span style="font-family:{{ r.font }};font-size:{{ r.size }};font-weight:600;color:{{ r.fg }}">{{ r.name }}</span><span style="margin-left:auto;font-size:11.5px;color:var(--color-neutral-200)">{{ r.meta }}</span></div>
+</sc-for>
+<div style="margin-top:auto;padding:0 0 4px 4px;font-size:12px;font-weight:600">Vault su file · bloccato</div>
+</nav>
+<div style="position:relative;width:632px;height:652px">
+<svg viewBox="0 0 632 652" style="position:absolute;inset:0;width:632px;height:652px;overflow:visible">
+<g data-orbit="150" style="transform-origin:300px 326px"><circle cx="300" cy="326" r="215" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle></g>
+<circle cx="300" cy="326" r="50" style="fill:var(--color-surface)"></circle>
+</svg>
+<sc-for list="{{ mapB.s }}" as="s" hint-placeholder-count="5"><div data-in="{{ s.i }}" style="position:absolute;left:{{ s.x }};top:{{ s.y }};width:{{ s.d }};height:{{ s.d }};box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2.5px dotted var(--color-neutral-600);border-radius:50%;background:{{ s.bg }};line-height:1.15;cursor:pointer" style-hover="border-color:var(--color-accent-2)"><span style="font-family:{{ s.font }};font-size:{{ s.size }};font-weight:600">{{ s.name }}</span><span style="font-size:11px;color:var(--color-neutral-300)">{{ s.count }}</span></div></sc-for>
+<svg viewBox="0 0 632 652" style="position:absolute;inset:0;width:632px;height:652px;overflow:visible;pointer-events:none"><path data-draw="1" data-delay="600" d="M0 210 C 90 210, 180 190, 244 157 C 290 150, 340 170, 384 203" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path></svg>
+<span style="position:absolute;left:360px;top:179px;width:48px;height:48px;box-sizing:border-box;border:2.5px solid var(--color-accent);border-radius:50%;opacity:.45"></span>
+<sc-for list="{{ mapB.n }}" as="n" hint-placeholder-count="40"><span data-in="{{ n.i }}" style="position:absolute;left:{{ n.x }};top:{{ n.y }};width:{{ n.d }};height:{{ n.d }};border-radius:50%;background:{{ n.bg }}"></span></sc-for>
+<sc-for list="{{ mapB.l }}" as="l" hint-placeholder-count="12"><span style="position:absolute;left:{{ l.x }};top:{{ l.y }};transform:{{ l.tx }};font-family:{{ l.font }};font-size:{{ l.size }};font-weight:600;white-space:nowrap">{{ l.name }}</span></sc-for>
+<div style="position:absolute;left:300px;top:326px;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">40 elementi</div></div>
+<div style="position:absolute;left:8px;bottom:6px;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--color-neutral-300)"><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:var(--color-accent-2)"></span>SSH</span><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:var(--color-accent-300)"></span>RDP</span><span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent)"></span>Rotta</span></div>
+</div>
+<div class="card" data-in="4" data-spot="1" style="position:relative;align-self:start;gap:10px;padding:20px 22px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 22%,transparent),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="font-size:12.5px;color:var(--color-neutral-300)">Connessione SSH</div>
+<h2 style="display:flex;align-items:center;gap:10px;margin:0;font-size:42px;line-height:1">web01<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h2>
+<p style="margin:0;overflow:hidden;font-size:13px;font-weight:600;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<button class="btn btn-primary" data-magnet="1" style="gap:10px;padding:12px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">01</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span>Rotta</span></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap"><span class="tag" style="border:1px solid var(--color-divider)">tu</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="border:1px solid var(--color-divider)">bastion</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">web01</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap"><span style="color:var(--color-accent-2)">02</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent-2)"></span><span>Credenziale effettiva</span></div>
+<div><span class="tag tag-accent-2">Ereditata dalla cartella ACME</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3c">
+<div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a><span><strong>Elenco</strong> · oltre una soglia la carta si ritira in un angolo e lascia il posto a un elenco a colonne, raggruppato per sottocartella</span></div>
+<div data-theme="notte" data-screen-label="3c Elenco a colonne" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="29" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:18px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 92px;border-radius:999px;background:var(--color-surface)">
+<svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><path d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span>
+<div style="display:flex;align-items:center;gap:8px;margin-left:14px;font-size:13.5px;color:var(--color-neutral-300)"><span>portolano.json</span><span>/</span><span>Clienti</span><span>/</span><span>ACME</span><span>/</span><span>Web</span><span>/</span><strong style="color:var(--color-text)">web01</strong></div>
+<div class="input" style="display:flex;align-items:center;gap:8px;width:260px;margin-left:auto;background:var(--color-bg);color:var(--color-neutral-300)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div>
+<button class="btn btn-primary btn-icon" style="flex:none"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:206px 632px 300px;gap:18px;min-height:0">
+<nav class="card" data-spot="1" style="display:flex;flex-direction:column;gap:3px;min-height:0;padding:16px 12px 14px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 26%,transparent),transparent 70%),color-mix(in srgb,var(--color-surface) 84%,transparent);backdrop-filter:blur(10px)">
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">Tutti</span><span class="tag" style="border:1px solid var(--color-divider)">SSH</span><span class="tag" style="border:1px solid var(--color-divider)">RDP</span><span class="tag" style="border:1px solid var(--color-divider)">Credenziali</span><span class="tag" style="border:1px solid var(--color-divider)">★</span></div>
+<sc-for list="{{ idxSub }}" as="r" hint-placeholder-count="11">
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:{{ r.mt }};padding:5px 12px 5px {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><span style="flex:none;width:18px;color:var(--color-accent);font-size:11px;font-weight:700">{{ r.num }}</span><span style="font-family:{{ r.font }};font-size:{{ r.size }};font-weight:600;color:{{ r.fg }}">{{ r.name }}</span><span style="margin-left:auto;font-size:11.5px;color:var(--color-neutral-200)">{{ r.meta }}</span></div>
+</sc-for>
+<div style="margin-top:auto;padding:0 0 4px 4px;font-size:12px;font-weight:600">Vault su file · bloccato</div>
+</nav>
+<div style="display:flex;flex-direction:column;gap:18px;width:632px;height:652px">
+<div style="display:flex;align-items:center;gap:16px;height:120px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12.5px;color:var(--color-neutral-300)">Cartella</span><h2 data-in="0" style="margin:0;font-size:46px;line-height:1">ACME</h2><span style="font-size:13px;color:var(--color-neutral-300)">40 elementi in 5 cartelle</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto"><span style="font-size:12px;color:var(--color-neutral-300)">Rotta di web01</span>
+<svg viewBox="0 0 120 120" style="flex:none;width:120px;height:120px;overflow:visible"><g data-orbit="60" style="transform-origin:60px 60px"><circle cx="60" cy="60" r="54" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle><circle cx="114" cy="60" r="4" style="fill:var(--color-accent-2)"></circle></g><circle cx="60" cy="60" r="20" style="fill:var(--color-surface)"></circle><path data-draw="1" data-delay="300" d="M10 92 C 2 50, 30 20, 56 26 S 74 44 60 60" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path><circle cx="10" cy="92" r="5" style="fill:var(--color-neutral-200)"></circle><circle cx="56" cy="26" r="5" style="fill:var(--color-accent-2)"></circle><circle cx="60" cy="60" r="8" style="fill:var(--color-accent)"></circle></svg></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px">
+<sc-for list="{{ listCols }}" as="col" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="2"><div data-in="{{ g.i }}" style="display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">{{ g.num }}</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span>{{ g.name }}</span><span style="margin-left:auto;font-weight:400;letter-spacing:0;color:var(--color-neutral-400)">{{ g.count }}</span></div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};font-size:13px;font-weight:600;cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:{{ r.dot }}"></span></sc-if><sc-if value="{{ r.star }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:9px;color:{{ r.dot }};font-size:13px;line-height:1;text-align:center">★</span></sc-if><span>{{ r.name }}</span><span style="flex:1;min-width:0;overflow:hidden;text-align:right;font-size:11px;font-weight:400;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">{{ r.meta }}</span></div></sc-for>
+</div></sc-for>
+</div></sc-for>
+</div>
+</div>
+<div class="card" data-in="4" data-spot="1" style="position:relative;align-self:start;gap:10px;padding:20px 22px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 22%,transparent),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="font-size:12.5px;color:var(--color-neutral-300)">Connessione SSH</div>
+<h2 style="display:flex;align-items:center;gap:10px;margin:0;font-size:42px;line-height:1">web01<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h2>
+<p style="margin:0;overflow:hidden;font-size:13px;font-weight:600;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<button class="btn btn-primary" data-magnet="1" style="gap:10px;padding:12px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">01</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span>Rotta</span></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap"><span class="tag" style="border:1px solid var(--color-divider)">tu</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="border:1px solid var(--color-divider)">bastion</span><span style="width:14px;height:3px;border-radius:3px;background:var(--color-accent)"></span><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">web01</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap"><span style="color:var(--color-accent-2)">02</span><span style="width:24px;height:3px;border-radius:3px;background:var(--color-accent-2)"></span><span>Credenziale effettiva</span></div>
+<div><span class="tag tag-accent-2">Ereditata dalla cartella ACME</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Prossimo giro: «<a class="dv-oid" href="#3a">3a</a> e <a class="dv-oid" href="#3b">3b</a> insieme, e passa alle schermate mancanti» · «<a class="dv-oid" href="#3c">3c</a> oltre i 24 elementi, carta sotto» · «in <a class="dv-oid" href="#3a">3a</a> mostra sempre tutti i nomi»</p>
+</section>
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Il mix: notte, con il caricamento della carta</span><button class="btn btn-secondary" style="margin-left:12px" onClick="{{ replay }}">Rigioca le animazioni</button></div>
+<p style="max-width:860px;margin:0 0 26px;font-size:14px;color:var(--color-neutral-700)">Finestra principale, editor e primo avvio sono quelli di <a class="dv-oid" href="#1b">1b</a>. Il caricamento prende la composizione di <a class="dv-oid" href="#1a">1a</a> (contatore grande in basso a sinistra, la P che si disegna come rotta), portata sul fondo scuro per non cambiare colore all'apertura.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a><span><strong>Notte + caricamento a rotta</strong></span></div>
+<div data-theme="notte" data-screen-label="2a Caricamento" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="31" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;left:64px;top:56px;font-family:var(--font-heading);font-size:21px">Portolano</div>
+<svg viewBox="0 0 64 64" style="position:absolute;right:120px;top:150px;width:400px;height:400px;overflow:visible;fill:var(--color-accent)"><path d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-neutral-700);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><path data-draw="loop" d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg>
+<div style="position:absolute;left:56px;bottom:30px;display:flex;flex-direction:column"><span style="margin-left:8px;font-size:14px;color:var(--color-neutral-300)">portolano.json</span><span data-count="1" style="font-family:var(--font-heading);font-size:230px;line-height:1;font-variant-numeric:tabular-nums">000%</span></div>
+</div>
+<div data-theme="notte" data-screen-label="2a Finestra principale" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="11" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:18px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 92px;border-radius:999px;background:var(--color-surface)">
+<svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><path data-draw="1" d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span>
+<div style="display:flex;align-items:center;gap:8px;margin-left:14px;font-size:13.5px;color:var(--color-neutral-300)"><span>portolano.json</span><span>/</span><span>Clienti</span><span>/</span><span>ACME</span><span>/</span><strong style="color:var(--color-text)">web01</strong></div>
+<div class="input" style="display:flex;align-items:center;gap:8px;width:300px;margin-left:auto;background:var(--color-bg);color:var(--color-neutral-300)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div>
+<button class="btn btn-primary btn-icon" data-magnet="1" style="flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:206px minmax(0,1fr) 356px;gap:18px;min-height:0">
+<nav class="card" data-spot="1" style="display:flex;flex-direction:column;gap:3px;min-height:0;padding:16px 12px 14px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 26%,transparent),transparent 70%),color-mix(in srgb,var(--color-surface) 84%,transparent);backdrop-filter:blur(10px)">
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">Tutti</span><span class="tag" style="border:1px solid var(--color-divider)">SSH</span><span class="tag" style="border:1px solid var(--color-divider)">RDP</span><span class="tag" style="border:1px solid var(--color-divider)">Credenziali</span><span class="tag" style="border:1px solid var(--color-divider)">★</span></div>
+<sc-for list="{{ rowsB }}" as="r" hint-placeholder-count="9">
+<div data-in="{{ r.i }}" style="display:flex;align-items:baseline;gap:10px;margin-top:{{ r.mt }};padding:5px 12px 5px {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><span style="flex:none;width:18px;color:var(--color-accent);font-size:11px;font-weight:700">{{ r.num }}</span><span style="font-family:{{ r.font }};font-size:{{ r.size }};font-weight:600;color:{{ r.fg }}">{{ r.name }}</span><span style="margin-left:auto;font-size:11.5px;color:var(--color-neutral-200)">{{ r.meta }}</span></div>
+</sc-for>
+<div style="display:flex;align-items:center;gap:8px;margin-top:auto;padding:0 0 4px 4px;font-size:12px"><svg viewBox="0 0 24 24" style="flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg><span style="font-weight:600">Vault su file · bloccato</span></div>
+</nav>
+<div style="position:relative;min-width:0">
+<svg viewBox="0 0 572 650" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+<g data-orbit="100" style="transform-origin:286px 315px"><circle cx="286" cy="315" r="220" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle><circle cx="506" cy="315" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<g data-orbit="-70" style="transform-origin:286px 315px"><circle cx="286" cy="315" r="125" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle><circle cx="286" cy="440" r="4" style="fill:var(--color-accent)"></circle></g>
+<path data-draw="1" data-delay="300" d="M68 346 C 70 180, 250 120, 382 235" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="700" d="M211 108 C 300 100, 370 150, 382 235" style="fill:none;stroke:var(--color-accent-2);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="1100" d="M382 235 C 460 235, 500 120, 590 120" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round"></path>
+<circle cx="286" cy="315" r="50" style="fill:var(--color-surface)"></circle>
+<g data-in="2"><circle cx="382" cy="235" r="30" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;opacity:.45"></circle><circle cx="382" cy="235" r="19" style="fill:var(--color-accent)"></circle></g>
+<g data-in="3"><circle cx="366" cy="411" r="11" style="fill:var(--color-accent-300)"></circle><circle cx="190" cy="395" r="11" style="fill:var(--color-accent-300)"></circle><circle cx="184" cy="243" r="11" style="fill:var(--color-accent-2)"></circle></g>
+<g data-in="5"><circle cx="211" cy="108" r="11" style="fill:var(--color-neutral-200)"></circle><circle cx="68" cy="346" r="11" style="fill:var(--color-accent-2)"></circle><circle cx="324" cy="532" r="11" style="fill:var(--color-accent-300)"></circle></g>
+</svg>
+<div style="position:absolute;left:50%;top:48.46%;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">4 elementi</div></div>
+<span data-in="2" style="position:absolute;left:71%;top:39.5%;font-family:var(--font-heading);font-size:19px">web01</span>
+<span style="position:absolute;left:67%;top:65%;font-size:12.5px;font-weight:600">dc01</span><span style="position:absolute;left:26%;top:63%;font-size:12.5px;font-weight:600">kiosk</span><span style="position:absolute;left:22%;top:39.5%;font-size:12.5px;font-weight:600">db01</span>
+<span style="position:absolute;left:26%;top:11%;font-size:12.5px;font-weight:600">Admin ACME</span><span style="position:absolute;left:6%;top:56%;font-size:12.5px;font-weight:600">bastion</span><span style="position:absolute;left:60%;top:80%;font-size:12.5px;font-weight:600">ts01</span>
+<div data-in="7" style="position:absolute;left:8px;bottom:6px;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--color-neutral-300)"><span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent)"></span>Rotta</span><span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent-2)"></span>Credenziale ereditata</span></div>
+</div>
+<div class="card" data-in="4" data-spot="1" style="position:relative;gap:9px;padding:20px 22px 16px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 22%,transparent),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--color-neutral-300)">Connessione SSH<span class="tag tag-neutral" style="margin-left:auto">web</span><span class="tag tag-neutral">produzione</span></div>
+<h2 style="display:flex;align-items:center;gap:10px;margin:0;font-size:46px;line-height:1">web01<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h2>
+<p style="margin:0;overflow:hidden;font-size:13.5px;font-weight:600;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<button class="btn btn-primary" data-magnet="1" style="gap:10px;padding:12px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;white-space:nowrap"><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Modifica</button><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Mostra comando</button><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Duplica</button><button class="btn btn-ghost" style="padding:7px 10px;font-size:13px">Elimina</button></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">01</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Rotta</span></div>
+<div style="display:flex;align-items:center;font-size:12.5px;font-weight:600"><span class="tag" style="border:1px solid var(--color-divider)">tu</span><svg width="22" height="6" style="flex:none"><path data-draw="1" data-delay="500" d="M2 3h18" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag" style="border:1px solid var(--color-divider)">bastion</span><svg width="22" height="6" style="flex:none"><path data-draw="1" data-delay="800" d="M2 3h18" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">web01.example.com</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-2)">02</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent-2);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Credenziale effettiva</span></div>
+<div><span class="tag tag-accent-2">Ereditata dalla cartella ACME</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13.5px"><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Utente</div><strong>administrator</strong></div><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Dominio</div><strong>ACME</strong></div><div><div style="margin-bottom:2px;font-size:11.5px;color:var(--color-neutral-300)">Password</div><span class="tag" style="gap:6px;border:1px solid var(--color-divider)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg>Vault bloccato</span></div><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Chiave privata</div><span>Nessuna</span></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">03</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Informazioni</span></div>
+<div style="display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 10px;font-size:13px"><span style="color:var(--color-neutral-300)">Descrizione</span><span>Server web principale</span><span style="color:var(--color-neutral-300)">Note</span><span>Riavvio solo nella finestra di manutenzione.</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div data-theme="notte" data-screen-label="2a Editor" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="23" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;left:0;top:0;width:600px;height:100%">
+<div style="position:absolute;left:92px;top:32px;display:flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="width:24px;height:24px;fill:var(--color-accent)"><path d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span></div>
+<svg viewBox="0 0 600 756" style="position:absolute;inset:0;width:600px;height:756px;overflow:visible">
+<g data-orbit="100" style="transform-origin:300px 400px"><circle cx="300" cy="400" r="230" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle><circle cx="530" cy="400" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<circle cx="300" cy="400" r="130" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle>
+<path data-draw="1" data-delay="400" d="M300 400 L381 298" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="900" d="M381 298 C 440 250, 520 250, 620 250" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round"></path>
+<circle cx="300" cy="400" r="50" style="fill:var(--color-surface)"></circle>
+<g data-orbit="14" style="transform-origin:381px 298px"><circle cx="381" cy="298" r="24" style="fill:none;stroke:var(--color-accent);stroke-width:3;stroke-dasharray:5 7;stroke-linecap:round"></circle></g><circle cx="381" cy="298" r="10" style="fill:var(--color-accent)"></circle>
+<g style="opacity:.55"><circle cx="400" cy="484" r="10" style="fill:var(--color-accent-300)"></circle><circle cx="216" cy="500" r="10" style="fill:var(--color-accent-300)"></circle><circle cx="194" cy="325" r="10" style="fill:var(--color-accent-2)"></circle><circle cx="262" cy="276" r="10" style="fill:var(--color-accent-2)"></circle></g>
+</svg>
+<div style="position:absolute;left:300px;top:400px;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">Clienti / ACME</div></div>
+<span data-in="5" style="position:absolute;left:412px;top:266px;font-family:var(--font-heading);font-size:19px">web09</span>
+<span style="position:absolute;left:416px;top:476px;font-size:12px;color:var(--color-neutral-400)">dc01</span><span style="position:absolute;left:170px;top:510px;font-size:12px;color:var(--color-neutral-400)">kiosk</span><span style="position:absolute;left:150px;top:316px;font-size:12px;color:var(--color-neutral-400)">db01</span><span style="position:absolute;left:236px;top:246px;font-size:12px;color:var(--color-neutral-400)">web01</span>
+</div>
+<div class="card elev-lg" data-in="1" style="position:absolute;top:18px;right:18px;bottom:18px;width:580px;box-sizing:border-box;gap:11px;padding:24px 26px 20px">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;align-items:center;gap:12px"><span style="display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m4 17 6-6-6-6M12 19h8"></path></svg></span><div style="flex:1;line-height:1.15"><div style="font-size:12.5px;color:var(--color-neutral-300)">Nuova connessione SSH</div><div style="font-family:var(--font-heading);font-size:30px">web09</div></div><button class="btn btn-secondary">Annulla</button></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span class="tag" style="padding:5px 13px;background:var(--color-accent);color:var(--color-bg);font-size:12.5px;font-weight:700">01 Generale</span><svg height="6" style="flex:1" preserveAspectRatio="none" viewBox="0 0 300 6"><path data-draw="1" data-delay="500" d="M3 3h294" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-linecap:round"></path></svg><span style="color:var(--color-neutral-300)">02 Connessione</span></div>
+<div class="field"><label>Nome</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);border-color:var(--color-accent);outline:2px solid var(--color-accent);outline-offset:2px">web09</div></div>
+<div class="field"><label>Posizione</label><div class="input" style="display:flex;align-items:center;gap:8px;padding-right:4px;background:var(--color-bg)"><span style="flex:1;font-weight:600">Clienti / ACME</span><span class="tag" style="padding:5px 12px;background:var(--color-neutral-700);font-size:12px">Cambia…</span></div></div>
+<div class="field"><label>Descrizione</label><div class="input" style="background:var(--color-bg)"></div></div>
+<div class="field"><label>Note</label><div class="input" style="min-height:50px;border-radius:var(--radius-md);background:var(--color-bg)"></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px"><div class="field"><label>Icona</label><div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800)"><svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m4 17 6-6-6-6M12 19h8"></path></svg></span><button class="btn btn-secondary">Scegli…</button></div></div><div class="field"><label>Colore</label><div style="display:flex;align-items:center;gap:7px;height:38px"><span class="tag" style="padding:5px 12px;background:var(--color-text);color:var(--color-bg);font-size:12px">Nessuno</span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-2-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-2-200)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-600)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-neutral-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-200)"></span><span class="tag" style="padding:5px 12px;border:1px solid var(--color-divider);font-size:12px">Personalizzato…</span></div></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end"><button class="btn btn-secondary" style="gap:8px"><span style="color:var(--color-accent)">☆</span>Preferito</button><div class="field"><label>Tag</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);color:var(--color-neutral-400)">Aggiungi tag…</div></div></div>
+<div style="display:flex;align-items:flex-end;gap:8px;margin-top:auto"><div class="field"><label>Proprietà custom</label><button class="btn" style="border:1.5px dashed var(--color-neutral-500)">+ Proprietà</button></div><span style="margin-left:auto"></span><button class="btn btn-secondary">Avanti</button><button class="btn btn-primary" data-magnet="1" style="padding-inline:26px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Salva</button></div>
+</div>
+</div>
+
+<div data-theme="notte" data-screen-label="2a Primo avvio" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="5" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<svg viewBox="0 0 1210 756" style="position:absolute;inset:0;width:1210px;height:756px">
+<g data-orbit="130" style="transform-origin:700px 378px"><circle cx="700" cy="378" r="300" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 14;stroke-linecap:round"></circle><circle cx="1000" cy="378" r="6" style="fill:var(--color-accent-2)"></circle></g>
+<g data-orbit="-90" style="transform-origin:700px 378px"><circle cx="700" cy="378" r="170" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 11;stroke-linecap:round"></circle><circle cx="700" cy="208" r="5" style="fill:var(--color-accent)"></circle></g>
+<path data-draw="1" data-delay="500" d="M700 378 C 640 300, 600 250, 560 236" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="800" d="M700 378 C 760 460, 800 500, 840 512" style="fill:none;stroke:var(--color-accent-2);stroke-width:3.5;stroke-linecap:round"></path>
+<circle cx="700" cy="378" r="62" style="fill:var(--color-surface)"></circle>
+<g transform="translate(661 337) scale(1.25)" style="fill:var(--color-accent)"><path data-draw="1" d="M20 54V12h15a11 11 0 0 1 0 22H20" style="fill:none;stroke:var(--color-accent);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round"></path><circle cx="20" cy="54" r="7" style="fill:currentColor"></circle><circle cx="20" cy="12" r="7"></circle><circle cx="46" cy="23" r="7"></circle><circle cx="20" cy="34" r="7" style="fill:var(--color-accent-2)"></circle></g>
+</svg>
+<span data-in="0" style="position:absolute;left:64px;top:56px;font-family:var(--font-heading);font-size:21px">Portolano</span>
+<div style="position:absolute;left:64px;bottom:56px;width:340px;display:flex;flex-direction:column;gap:12px"><h1 data-in="1" style="margin:0;font-size:46px;line-height:1.05">Le connessioni vivono in un documento.</h1><p data-in="2" style="margin:0;font-size:17px;color:var(--color-neutral-300)">Creane uno nuovo o apri quello che usi già.</p></div>
+<div class="card elev-lg" data-in="3" data-magnet="1" style="position:absolute;left:250px;top:150px;width:330px;box-sizing:border-box;gap:4px;padding:20px 24px;background:var(--color-accent);color:var(--color-bg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-size:11px;font-weight:700;letter-spacing:.1em">01</span><span style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Crea un nuovo documento</span><span style="font-size:13.5px">Vuoto, pronto per la prima connessione o per un'importazione.</span></div>
+<div class="card elev-lg" data-in="5" data-magnet="1" style="position:absolute;left:820px;top:462px;width:310px;box-sizing:border-box;gap:4px;padding:20px 24px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--color-accent-2)">02</span><span style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Apri un documento esistente</span><span style="font-size:13.5px;color:var(--color-neutral-300)">Un file .json dal disco.</span></div>
+</div>
+
+</div>
+</div>
+<p class="dv-next">Prossimo giro: «il caricamento su fondo chiaro come in <a class="dv-oid" href="#1a">1a</a>» · «porta <a class="dv-oid" href="#2a">2a</a> su sessione SSH, import, validazione, preferenze» · «meno movimento nella carta a orbite»</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Due direzioni: carta e notte</span><button class="btn btn-secondary" style="margin-left:12px" onClick="{{ replay }}">Rigioca le animazioni</button></div>
+<p style="max-width:860px;margin:0 0 26px;font-size:14px;color:var(--color-neutral-700)">Stessi contenuti dell'app di oggi (vedi <a href="Portolano attuale.dc.html">Portolano attuale</a>), struttura ripensata. Da busybox.io arrivano i movimenti: contatore di caricamento, linee che si disegnano, cornici ad angolo con etichette numerate, orbite, ingressi in sequenza, cursore che tira i bottoni e accende la costellazione. Colori, caratteri e forme sono del sistema Organic. Muovi il mouse sulle tavole; il pannello Tweaks regola l'intensità.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a><span><strong>Carta</strong> · fondo chiaro, albero a sinistra, la rotta diventa un'orbita accanto al nome</span></div>
+
+<div data-screen-label="1a Finestra principale" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-600" data-point="--color-accent-2-600" data-seed="11" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;height:100%;padding:18px;box-sizing:border-box">
+<aside class="card elev-sm" style="gap:12px;min-height:0;padding:14px 12px 10px">
+<div style="display:flex;align-items:center;gap:9px;height:30px;padding-left:74px"><svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><polyline data-draw="1" points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="6"></circle><circle cx="20" cy="12" r="6"></circle><circle cx="48" cy="22" r="6"></circle><circle cx="20" cy="32" r="6"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span></div>
+<div style="display:flex;align-items:center;gap:8px"><div class="input" style="display:flex;align-items:center;gap:8px;background:var(--color-bg);color:var(--color-neutral-700)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div><button class="btn btn-primary btn-icon" data-magnet="1" style="flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:5px"><span class="tag" style="background:var(--color-text);color:var(--color-bg)">Tutti</span><span class="tag tag-neutral">SSH</span><span class="tag tag-neutral">RDP</span><span class="tag tag-neutral">Credenziali</span><span class="tag tag-neutral">★</span></div>
+<div style="display:flex;flex:1;flex-direction:column;gap:1px;min-height:0">
+<sc-for list="{{ rowsA }}" as="r" hint-placeholder-count="12">
+<div data-in="{{ r.i }}" style="display:flex;align-items:center;gap:8px;height:33px;padding:0 12px 0 {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2-400)">
+<span style="display:flex;flex:none;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:{{ r.tint }};color:{{ r.ink }}"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="{{ r.icon }}"></path></svg></span>
+<span style="flex:0 1 auto;min-width:0;overflow:hidden;font-size:13.5px;font-weight:600;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span>
+<sc-if value="{{ r.star }}" hint-placeholder-val="{{ false }}"><span style="flex:none;color:var(--color-accent);font-size:12px">★</span></sc-if>
+<span style="flex:1 1 0;min-width:0;overflow:hidden;text-align:right;color:{{ r.metaColor }};font-size:11.5px;text-overflow:ellipsis;white-space:nowrap">{{ r.meta }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:4px 0 0 6px;font-size:12px;white-space:nowrap"><svg viewBox="0 0 24 24" style="flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg><span style="font-weight:600">Vault su file · bloccato</span><span style="margin-left:auto;color:var(--color-neutral-700)">12 nodi</span><button class="btn btn-secondary btn-icon" style="flex:none;width:26px;height:26px;border-color:transparent"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"></path></svg></button><button class="btn btn-secondary btn-icon" style="width:30px;height:30px;border-color:transparent"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"></path></svg></button></div>
+</aside>
+<main style="display:flex;flex-direction:column;gap:14px;min-width:0;padding:4px 14px 0 0">
+<div style="display:flex;align-items:center;gap:8px;height:34px"><span class="tag" style="gap:8px;padding:6px 14px;background:var(--color-surface);font-size:12.5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-neutral-500)"></span><strong>web01</strong><span style="color:var(--color-neutral-700)">dettaglio</span></span><span style="margin-left:auto;color:var(--color-neutral-700);font-size:12.5px">portolano.json</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div data-in="0" style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-700)">01</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Connessione SSH</span></div>
+<h1 data-in="1" style="display:flex;align-items:center;gap:14px;margin:0;font-size:88px;line-height:.95">web01<svg viewBox="0 0 24 24" style="width:34px;height:34px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h1>
+<div data-in="2" style="display:flex;align-items:center;gap:6px"><span class="tag tag-neutral">web</span><span class="tag tag-neutral">produzione</span></div>
+<p data-in="3" style="margin:0;overflow:hidden;color:var(--color-neutral-800);font-size:17px;font-weight:600;text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<div data-in="4" style="display:flex;align-items:center;gap:6px;margin-top:6px;white-space:nowrap"><button class="btn btn-primary" data-magnet="1" style="gap:8px;margin-right:4px;padding:12px 20px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button><button class="btn btn-secondary" style="padding-inline:12px;font-size:13px">Modifica</button><button class="btn btn-secondary" style="padding-inline:12px;font-size:13px">Mostra comando</button><button class="btn btn-secondary" style="padding-inline:12px;font-size:13px">Duplica</button><button class="btn btn-ghost" style="padding-inline:8px;font-size:13px;color:var(--color-accent-700)">Elimina</button></div>
+</div>
+<div style="position:relative;width:300px;height:300px">
+<svg viewBox="0 0 300 300" style="position:absolute;inset:0;width:300px;height:300px;overflow:visible">
+<g data-orbit="90" style="transform-origin:150px 150px"><circle cx="150" cy="150" r="142" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-dasharray:1 12;stroke-linecap:round"></circle><circle cx="292" cy="150" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<g data-orbit="-64" style="transform-origin:150px 150px"><circle cx="150" cy="150" r="94" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle><circle cx="56" cy="150" r="4" style="fill:var(--color-accent)"></circle></g>
+<circle cx="150" cy="150" r="46" style="fill:var(--color-accent-2-200)"></circle>
+<path data-draw="1" data-delay="300" d="M40 240 C 20 170, 40 90, 106 76 S 170 100 150 150" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<circle cx="40" cy="240" r="8" style="fill:var(--color-neutral-700)"></circle><circle cx="106" cy="76" r="8" style="fill:var(--color-accent)"></circle><circle cx="150" cy="150" r="11" style="fill:var(--color-accent-2-700)"></circle>
+</svg>
+<div data-in="5" style="position:absolute;top:4px;right:0;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-700)">02</span><span>Rotta</span></div>
+<span data-in="6" class="tag tag-neutral" style="position:absolute;left:54px;top:228px;font-weight:600">tu</span>
+<span data-in="7" class="tag tag-accent" style="position:absolute;left:122px;top:64px;font-weight:600">bastion.example.com</span>
+<span data-in="8" class="tag tag-accent-2" style="position:absolute;left:92px;top:204px;font-weight:600">web01.example.com</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px">
+<div class="card" data-in="6" data-spot="1" style="position:relative;gap:14px;padding:20px 24px;background:radial-gradient(260px circle at var(--mx,-200px) var(--my,-200px),var(--color-accent-200),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-700)">03</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Credenziale effettiva</span><span class="tag tag-accent-2" style="margin-left:6px;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">Ereditata dalla cartella ACME</span></div>
+<div style="display:flex;align-items:center;gap:0;font-weight:600;white-space:nowrap"><span class="tag tag-neutral" style="font-size:12.5px;padding:5px 12px">web01</span><svg width="34" height="6"><path data-draw="1" data-delay="500" d="M2 3h30" style="fill:none;stroke:var(--color-accent-2-600);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag tag-neutral" style="font-size:12.5px;padding:5px 12px">ACME</span><svg width="34" height="6"><path data-draw="1" data-delay="800" d="M2 3h30" style="fill:none;stroke:var(--color-accent-2-600);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag" style="font-size:12.5px;padding:5px 12px;background:var(--color-accent-2-700);color:var(--color-accent-2-100)">Admin ACME</span></div>
+<div style="margin-top:-6px;color:var(--color-neutral-700);font-size:12.5px">credenziale Clienti / Admin ACME</div>
+<div style="display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:14px;font-size:14px;white-space:nowrap"><div><div style="font-size:12px;color:var(--color-neutral-700)">Utente</div><strong>administrator</strong></div><div><div style="font-size:12px;color:var(--color-neutral-700)">Dominio</div><strong>ACME</strong></div><div><div style="margin-bottom:3px;font-size:12px;color:var(--color-neutral-700)">Password</div><span class="tag" style="gap:6px;border:1px solid var(--color-divider)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg>Vault bloccato</span></div><div><div style="font-size:12px;color:var(--color-neutral-700)">Chiave privata</div><span>Nessuna</span></div></div>
+</div>
+<div class="card" data-in="8" data-spot="1" style="position:relative;gap:12px;padding:20px 24px;background:radial-gradient(260px circle at var(--mx,-200px) var(--my,-200px),var(--color-accent-2-200),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent-2);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent-2);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-2-700)">04</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent-2);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Informazioni</span></div>
+<div style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px;font-size:14px"><span style="color:var(--color-neutral-700)">Descrizione</span><span>Server web principale</span><span style="color:var(--color-neutral-700)">Note</span><span>Riavvio solo nella finestra di manutenzione.</span></div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<div data-screen-label="1a Editor" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-600" data-point="--color-accent-2-600" data-seed="23" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:18px;height:100%;padding:18px 22px 22px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:8px;height:40px;padding-left:74px"><button class="btn btn-secondary" style="gap:8px"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Annulla</button><span style="margin-left:auto"></span><button class="btn btn-secondary">Avanti</button><button class="btn btn-primary" data-magnet="1" style="padding-inline:26px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Salva</button></div>
+<div style="display:grid;flex:1;grid-template-columns:260px minmax(0,1fr) 296px;gap:26px;min-height:0">
+<div style="display:flex;flex-direction:column;gap:14px;padding:18px 0 0 14px">
+<span data-in="0" style="font-size:13px;color:var(--color-neutral-700)">Nuova connessione SSH</span>
+<h1 data-in="1" style="margin:0;font-size:64px;line-height:1">web09</h1>
+<div style="position:relative;display:flex;flex-direction:column;gap:44px;margin-top:26px">
+<svg width="6" height="62" style="position:absolute;left:19px;top:42px"><path data-draw="1" data-delay="400" d="M3 3v56" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8"></path></svg>
+<div data-in="2" style="display:flex;align-items:center;gap:12px"><span style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:16px">01</span><span style="font-family:var(--font-heading);font-size:22px">Generale</span></div>
+<div data-in="3" style="display:flex;align-items:center;gap:12px;color:var(--color-neutral-700)"><span style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:2.5px solid var(--color-neutral-400);border-radius:50%;font-family:var(--font-heading);font-size:16px">02</span><span style="font-family:var(--font-heading);font-size:22px">Connessione</span></div>
+</div>
+</div>
+<div class="card elev-sm" data-in="2" style="position:relative;gap:14px;padding:26px 28px">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="field"><label>Nome</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);border-color:var(--color-accent);outline:2px solid var(--color-accent);outline-offset:2px">web09</div></div><div class="field"><label>Posizione</label><div class="input" style="display:flex;align-items:center;gap:8px;padding-right:4px;background:var(--color-bg)"><span style="flex:1;font-weight:600">Clienti / ACME</span><span class="tag tag-neutral" style="padding:5px 12px;background:var(--color-neutral-300);font-size:12px">Cambia…</span></div></div></div>
+<div class="field"><label>Descrizione</label><div class="input" style="background:var(--color-bg)"></div></div>
+<div class="field"><label>Note</label><div class="input" style="min-height:76px;border-radius:var(--radius-md);background:var(--color-bg)"></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px"><div class="field"><label>Icona</label><div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800)"><svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m4 17 6-6-6-6M12 19h8"></path></svg></span><button class="btn btn-secondary">Scegli…</button></div></div><div class="field"><label>Colore</label><div style="display:flex;align-items:center;gap:8px;height:42px"><span class="tag" style="padding:5px 12px;background:var(--color-text);color:var(--color-bg);font-size:12px">Nessuno</span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-2-500)"></span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-2-300)"></span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-400)"></span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-600)"></span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-neutral-500)"></span><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-2-800)"></span><span class="tag" style="padding:5px 12px;border:1px solid var(--color-divider);font-size:12px">Personalizzato…</span></div></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:end"><button class="btn btn-secondary" style="gap:8px"><span style="color:var(--color-accent)">☆</span>Preferito</button><div class="field"><label>Tag</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);color:var(--color-neutral-600)">Aggiungi tag…</div></div></div>
+<div class="field"><label>Proprietà custom</label><button class="btn" style="border:1.5px dashed var(--color-neutral-500)">+ Proprietà</button></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:18px">
+<div data-in="4" style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-700)">01</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Posizione</span></div>
+<div style="position:relative;width:296px;height:296px">
+<svg viewBox="0 0 296 296" style="position:absolute;inset:0;width:296px;height:296px;overflow:visible">
+<g data-orbit="80" style="transform-origin:148px 148px"><circle cx="148" cy="148" r="138" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-dasharray:1 12;stroke-linecap:round"></circle><circle cx="10" cy="148" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<circle cx="148" cy="148" r="86" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle>
+<circle cx="148" cy="148" r="40" style="fill:var(--color-neutral-300)"></circle>
+<path data-draw="1" data-delay="500" d="M148 148 L214 93" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<circle cx="214" cy="93" r="15" style="fill:var(--color-bg);stroke:var(--color-accent);stroke-width:3;stroke-dasharray:4 5;stroke-linecap:round"></circle><circle cx="214" cy="93" r="6" style="fill:var(--color-accent)"></circle>
+<circle cx="87" cy="87" r="7" style="fill:var(--color-accent-2-500)"></circle><circle cx="74" cy="192" r="7" style="fill:var(--color-accent-300)"></circle><circle cx="170" cy="231" r="7" style="fill:var(--color-accent-300)"></circle><circle cx="229" cy="178" r="7" style="fill:var(--color-accent-2-500)"></circle>
+</svg>
+<span style="position:absolute;left:120px;top:136px;font-family:var(--font-heading);font-size:16px">ACME</span>
+<span data-in="6" class="tag tag-accent" style="position:absolute;left:236px;top:78px;font-weight:600">web09</span>
+<span style="position:absolute;left:44px;top:66px;font-size:11.5px;color:var(--color-neutral-700)">web01</span><span style="position:absolute;left:34px;top:200px;font-size:11.5px;color:var(--color-neutral-700)">dc01</span><span style="position:absolute;left:158px;top:242px;font-size:11.5px;color:var(--color-neutral-700)">kiosk</span><span style="position:absolute;left:240px;top:186px;font-size:11.5px;color:var(--color-neutral-700)">db01</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="1a Primo avvio" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-600" data-point="--color-accent-2-600" data-seed="5" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;right:-70px;top:98px;width:560px;height:560px">
+<div style="position:absolute;left:120px;top:110px;width:340px;height:340px;border-radius:50%;background:var(--color-accent-2-300)"></div><div style="position:absolute;left:60px;top:330px;width:120px;height:120px;border-radius:50%;background:var(--color-accent-300)"></div>
+<svg viewBox="0 0 560 560" style="position:absolute;inset:0;width:560px;height:560px;overflow:visible"><g data-orbit="120" style="transform-origin:280px 280px"><circle cx="280" cy="280" r="270" style="fill:none;stroke:var(--color-neutral-500);stroke-width:2.5;stroke-dasharray:1 14;stroke-linecap:round"></circle><circle cx="550" cy="280" r="7" style="fill:var(--color-accent)"></circle><circle cx="89" cy="89" r="5" style="fill:var(--color-accent-2-700)"></circle></g>
+<g transform="translate(160 150) scale(4.1)" style="fill:var(--color-accent-800)"><polyline data-draw="1" data-delay="500" points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent-800);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="3.4"></circle><circle cx="20" cy="12" r="3.4"></circle><circle cx="48" cy="22" r="3.4"></circle><circle cx="20" cy="32" r="3.4"></circle></g></svg>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:20px;width:600px;height:100%;padding:56px 0 48px 64px;box-sizing:border-box">
+<div data-in="0" style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="width:28px;height:28px;fill:var(--color-accent)"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="6"></circle><circle cx="20" cy="12" r="6"></circle><circle cx="48" cy="22" r="6"></circle><circle cx="20" cy="32" r="6"></circle></svg><span style="font-family:var(--font-heading);font-size:21px">Portolano</span></div>
+<h1 data-in="1" style="margin:auto 0 0;font-size:68px;line-height:1.02;text-wrap:balance">Le connessioni vivono in un documento.</h1>
+<p data-in="2" style="margin:0;font-size:19px;color:var(--color-neutral-800)">Creane uno nuovo o apri quello che usi già.</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+<div class="card" data-in="3" data-magnet="1" style="flex-direction:row;align-items:center;gap:18px;padding:20px 24px;background:var(--color-accent);color:var(--color-bg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-family:var(--font-heading);font-size:30px">01</span><div style="flex:1"><div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Crea un nuovo documento</div><div style="font-size:14px">Vuoto, pronto per la prima connessione o per un'importazione.</div></div><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></div>
+<div class="card" data-in="4" data-magnet="1" style="flex-direction:row;align-items:center;gap:18px;padding:20px 24px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-family:var(--font-heading);font-size:30px;color:var(--color-accent-700)">02</span><div style="flex:1"><div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Apri un documento esistente</div><div style="font-size:14px;color:var(--color-neutral-800)">Un file .json dal disco.</div></div><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="1a Caricamento" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-600" data-point="--color-accent-2-600" data-seed="31" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;left:64px;top:56px;font-family:var(--font-heading);font-size:21px">Portolano</div>
+<svg viewBox="0 0 64 64" style="position:absolute;right:120px;top:150px;width:400px;height:400px;overflow:visible;fill:var(--color-accent)"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-neutral-300);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round"></polyline><polyline data-draw="loop" points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="3.6"></circle><circle cx="20" cy="12" r="3.6" style="fill:var(--color-accent-2-600)"></circle><circle cx="48" cy="22" r="3.6" style="fill:var(--color-accent-2-600)"></circle><circle cx="20" cy="32" r="3.6" style="fill:var(--color-accent-2-600)"></circle></svg>
+<div style="position:absolute;left:56px;bottom:30px;display:flex;flex-direction:column"><span style="margin-left:8px;font-size:14px;color:var(--color-neutral-700)">portolano.json</span><span data-count="1" style="font-family:var(--font-heading);font-size:230px;line-height:1;font-variant-numeric:tabular-nums">000%</span></div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a><span><strong>Notte</strong> · fondo scuro, la cartella aperta è una carta a orbite: rotta e credenziale si leggono come linee</span></div>
+
+<div data-theme="notte" data-screen-label="1b Finestra principale" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="11" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:18px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 92px;border-radius:999px;background:var(--color-surface)">
+<svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:var(--color-accent)"><polyline data-draw="1" points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="6"></circle><circle cx="20" cy="12" r="6"></circle><circle cx="48" cy="22" r="6"></circle><circle cx="20" cy="32" r="6"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span>
+<div style="display:flex;align-items:center;gap:8px;margin-left:14px;font-size:13.5px;color:var(--color-neutral-300)"><span>portolano.json</span><span>/</span><span>Clienti</span><span>/</span><span>ACME</span><span>/</span><strong style="color:var(--color-text)">web01</strong></div>
+<div class="input" style="display:flex;align-items:center;gap:8px;width:300px;margin-left:auto;background:var(--color-bg);color:var(--color-neutral-300)"><svg viewBox="0 0 24 24" style="flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"></path></svg>Cerca per nome, host, tag…</div>
+<button class="btn btn-primary btn-icon" data-magnet="1" style="flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:206px minmax(0,1fr) 356px;gap:18px;min-height:0">
+<nav style="display:flex;flex-direction:column;gap:3px;min-height:0;padding:6px 0 0 8px">
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">Tutti</span><span class="tag" style="border:1px solid var(--color-divider)">SSH</span><span class="tag" style="border:1px solid var(--color-divider)">RDP</span><span class="tag" style="border:1px solid var(--color-divider)">Credenziali</span><span class="tag" style="border:1px solid var(--color-divider)">★</span></div>
+<sc-for list="{{ rowsB }}" as="r" hint-placeholder-count="9">
+<div data-in="{{ r.i }}" style="display:flex;align-items:baseline;gap:10px;margin-top:{{ r.mt }};padding:5px 12px 5px {{ r.pad }};border-radius:999px;background:{{ r.bg }};cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px var(--color-accent-2)"><span style="flex:none;width:18px;color:var(--color-accent);font-size:11px;font-weight:700">{{ r.num }}</span><span style="font-family:{{ r.font }};font-size:{{ r.size }};font-weight:600;color:{{ r.fg }}">{{ r.name }}</span><span style="margin-left:auto;font-size:11.5px;color:var(--color-neutral-400)">{{ r.meta }}</span></div>
+</sc-for>
+<div style="display:flex;align-items:center;gap:8px;margin-top:auto;padding:0 0 4px 4px;font-size:12px"><svg viewBox="0 0 24 24" style="flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg><span style="font-weight:600">Vault su file · bloccato</span></div>
+</nav>
+<div style="position:relative;min-width:0">
+<svg viewBox="0 0 572 650" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+<g data-orbit="100" style="transform-origin:286px 315px"><circle cx="286" cy="315" r="220" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle><circle cx="506" cy="315" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<g data-orbit="-70" style="transform-origin:286px 315px"><circle cx="286" cy="315" r="125" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle><circle cx="286" cy="440" r="4" style="fill:var(--color-accent)"></circle></g>
+<path data-draw="1" data-delay="300" d="M68 346 C 70 180, 250 120, 382 235" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="700" d="M211 108 C 300 100, 370 150, 382 235" style="fill:none;stroke:var(--color-accent-2);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="1100" d="M382 235 C 460 235, 500 120, 590 120" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round"></path>
+<circle cx="286" cy="315" r="50" style="fill:var(--color-surface)"></circle>
+<g data-in="2"><circle cx="382" cy="235" r="30" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;opacity:.45"></circle><circle cx="382" cy="235" r="19" style="fill:var(--color-accent)"></circle></g>
+<g data-in="3"><circle cx="366" cy="411" r="11" style="fill:var(--color-accent-300)"></circle><circle cx="190" cy="395" r="11" style="fill:var(--color-accent-300)"></circle><circle cx="184" cy="243" r="11" style="fill:var(--color-accent-2)"></circle></g>
+<g data-in="5"><circle cx="211" cy="108" r="11" style="fill:var(--color-neutral-200)"></circle><circle cx="68" cy="346" r="11" style="fill:var(--color-accent-2)"></circle><circle cx="324" cy="532" r="11" style="fill:var(--color-accent-300)"></circle></g>
+</svg>
+<div style="position:absolute;left:50%;top:48.46%;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">4 elementi</div></div>
+<span data-in="2" style="position:absolute;left:71%;top:39.5%;font-family:var(--font-heading);font-size:19px">web01</span>
+<span style="position:absolute;left:67%;top:65%;font-size:12.5px;font-weight:600">dc01</span><span style="position:absolute;left:26%;top:63%;font-size:12.5px;font-weight:600">kiosk</span><span style="position:absolute;left:22%;top:39.5%;font-size:12.5px;font-weight:600">db01</span>
+<span style="position:absolute;left:26%;top:11%;font-size:12.5px;font-weight:600">Admin ACME</span><span style="position:absolute;left:6%;top:56%;font-size:12.5px;font-weight:600">bastion</span><span style="position:absolute;left:60%;top:80%;font-size:12.5px;font-weight:600">ts01</span>
+<div data-in="7" style="position:absolute;left:8px;bottom:6px;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--color-neutral-300)"><span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent)"></span>Rotta</span><span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:4px;border-radius:4px;background:var(--color-accent-2)"></span>Credenziale ereditata</span></div>
+</div>
+<div class="card" data-in="4" data-spot="1" style="position:relative;gap:9px;padding:20px 22px 16px;background:radial-gradient(280px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--color-accent) 22%,transparent),transparent 70%),var(--color-surface)">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--color-neutral-300)">Connessione SSH<span class="tag tag-neutral" style="margin-left:auto">web</span><span class="tag tag-neutral">produzione</span></div>
+<h2 style="display:flex;align-items:center;gap:10px;margin:0;font-size:46px;line-height:1">web01<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--color-accent)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></h2>
+<p style="margin:0;overflow:hidden;font-size:13.5px;font-weight:600;color:var(--color-neutral-200);text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com</p>
+<button class="btn btn-primary" data-magnet="1" style="gap:10px;padding:12px;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Connetti<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;white-space:nowrap"><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Modifica</button><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Mostra comando</button><button class="btn btn-secondary" style="padding:7px 10px;font-size:13px">Duplica</button><button class="btn btn-ghost" style="padding:7px 10px;font-size:13px">Elimina</button></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">01</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Rotta</span></div>
+<div style="display:flex;align-items:center;font-size:12.5px;font-weight:600"><span class="tag" style="border:1px solid var(--color-divider)">tu</span><svg width="22" height="6" style="flex:none"><path data-draw="1" data-delay="500" d="M2 3h18" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag" style="border:1px solid var(--color-divider)">bastion</span><svg width="22" height="6" style="flex:none"><path data-draw="1" data-delay="800" d="M2 3h18" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span class="tag" style="background:var(--color-accent);color:var(--color-bg)">web01.example.com</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent-2)">02</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent-2);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Credenziale effettiva</span></div>
+<div><span class="tag tag-accent-2">Ereditata dalla cartella ACME</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13.5px"><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Utente</div><strong>administrator</strong></div><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Dominio</div><strong>ACME</strong></div><div><div style="margin-bottom:2px;font-size:11.5px;color:var(--color-neutral-300)">Password</div><span class="tag" style="gap:6px;border:1px solid var(--color-divider)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg>Vault bloccato</span></div><div><div style="font-size:11.5px;color:var(--color-neutral-300)">Chiave privata</div><span>Nessuna</span></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase"><span style="color:var(--color-accent)">03</span><svg width="30" height="6" style="flex:none"><path data-draw="1" d="M3 3h24" style="fill:none;stroke:var(--color-accent);stroke-width:2.5;stroke-linecap:round"></path></svg><span>Informazioni</span></div>
+<div style="display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 10px;font-size:13px"><span style="color:var(--color-neutral-300)">Descrizione</span><span>Server web principale</span><span style="color:var(--color-neutral-300)">Note</span><span>Riavvio solo nella finestra di manutenzione.</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div data-theme="notte" data-screen-label="1b Editor" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="23" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;left:0;top:0;width:600px;height:100%">
+<div style="position:absolute;left:92px;top:32px;display:flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="width:24px;height:24px;fill:var(--color-accent)"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="6"></circle><circle cx="20" cy="12" r="6"></circle><circle cx="48" cy="22" r="6"></circle><circle cx="20" cy="32" r="6"></circle></svg><span style="font-family:var(--font-heading);font-size:18px">Portolano</span></div>
+<svg viewBox="0 0 600 756" style="position:absolute;inset:0;width:600px;height:756px;overflow:visible">
+<g data-orbit="100" style="transform-origin:300px 400px"><circle cx="300" cy="400" r="230" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 13;stroke-linecap:round"></circle><circle cx="530" cy="400" r="5" style="fill:var(--color-accent-2)"></circle></g>
+<circle cx="300" cy="400" r="130" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round"></circle>
+<path data-draw="1" data-delay="400" d="M300 400 L381 298" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="900" d="M381 298 C 440 250, 520 250, 620 250" style="fill:none;stroke:var(--color-neutral-400);stroke-width:2.5;stroke-linecap:round"></path>
+<circle cx="300" cy="400" r="50" style="fill:var(--color-surface)"></circle>
+<g data-orbit="14" style="transform-origin:381px 298px"><circle cx="381" cy="298" r="24" style="fill:none;stroke:var(--color-accent);stroke-width:3;stroke-dasharray:5 7;stroke-linecap:round"></circle></g><circle cx="381" cy="298" r="10" style="fill:var(--color-accent)"></circle>
+<g style="opacity:.55"><circle cx="400" cy="484" r="10" style="fill:var(--color-accent-300)"></circle><circle cx="216" cy="500" r="10" style="fill:var(--color-accent-300)"></circle><circle cx="194" cy="325" r="10" style="fill:var(--color-accent-2)"></circle><circle cx="262" cy="276" r="10" style="fill:var(--color-accent-2)"></circle></g>
+</svg>
+<div style="position:absolute;left:300px;top:400px;transform:translate(-50%,-50%);text-align:center;line-height:1.15"><div style="font-family:var(--font-heading);font-size:20px">ACME</div><div style="font-size:11.5px;color:var(--color-neutral-300)">Clienti / ACME</div></div>
+<span data-in="5" style="position:absolute;left:412px;top:266px;font-family:var(--font-heading);font-size:19px">web09</span>
+<span style="position:absolute;left:416px;top:476px;font-size:12px;color:var(--color-neutral-400)">dc01</span><span style="position:absolute;left:170px;top:510px;font-size:12px;color:var(--color-neutral-400)">kiosk</span><span style="position:absolute;left:150px;top:316px;font-size:12px;color:var(--color-neutral-400)">db01</span><span style="position:absolute;left:236px;top:246px;font-size:12px;color:var(--color-neutral-400)">web01</span>
+</div>
+<div class="card elev-lg" data-in="1" style="position:absolute;top:18px;right:18px;bottom:18px;width:580px;box-sizing:border-box;gap:11px;padding:24px 26px 20px">
+<span style="position:absolute;top:0;left:0;width:34px;height:34px;border:solid var(--color-accent);border-width:2.5px 0 0 2.5px;border-top-left-radius:32px;pointer-events:none"></span><span style="position:absolute;right:0;bottom:0;width:34px;height:34px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;border-bottom-right-radius:32px;pointer-events:none"></span>
+<div style="display:flex;align-items:center;gap:12px"><span style="display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m4 17 6-6-6-6M12 19h8"></path></svg></span><div style="flex:1;line-height:1.15"><div style="font-size:12.5px;color:var(--color-neutral-300)">Nuova connessione SSH</div><div style="font-family:var(--font-heading);font-size:30px">web09</div></div><button class="btn btn-secondary">Annulla</button></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span class="tag" style="padding:5px 13px;background:var(--color-accent);color:var(--color-bg);font-size:12.5px;font-weight:700">01 Generale</span><svg height="6" style="flex:1" preserveAspectRatio="none" viewBox="0 0 300 6"><path data-draw="1" data-delay="500" d="M3 3h294" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-linecap:round"></path></svg><span style="color:var(--color-neutral-300)">02 Connessione</span></div>
+<div class="field"><label>Nome</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);border-color:var(--color-accent);outline:2px solid var(--color-accent);outline-offset:2px">web09</div></div>
+<div class="field"><label>Posizione</label><div class="input" style="display:flex;align-items:center;gap:8px;padding-right:4px;background:var(--color-bg)"><span style="flex:1;font-weight:600">Clienti / ACME</span><span class="tag" style="padding:5px 12px;background:var(--color-neutral-700);font-size:12px">Cambia…</span></div></div>
+<div class="field"><label>Descrizione</label><div class="input" style="background:var(--color-bg)"></div></div>
+<div class="field"><label>Note</label><div class="input" style="min-height:50px;border-radius:var(--radius-md);background:var(--color-bg)"></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px"><div class="field"><label>Icona</label><div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800)"><svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round"><path d="m4 17 6-6-6-6M12 19h8"></path></svg></span><button class="btn btn-secondary">Scegli…</button></div></div><div class="field"><label>Colore</label><div style="display:flex;align-items:center;gap:7px;height:38px"><span class="tag" style="padding:5px 12px;background:var(--color-text);color:var(--color-bg);font-size:12px">Nessuno</span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-2-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-2-200)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-600)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-neutral-400)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-200)"></span><span class="tag" style="padding:5px 12px;border:1px solid var(--color-divider);font-size:12px">Personalizzato…</span></div></div></div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end"><button class="btn btn-secondary" style="gap:8px"><span style="color:var(--color-accent)">☆</span>Preferito</button><div class="field"><label>Tag</label><div class="input" style="display:flex;align-items:center;background:var(--color-bg);color:var(--color-neutral-400)">Aggiungi tag…</div></div></div>
+<div style="display:flex;align-items:flex-end;gap:8px;margin-top:auto"><div class="field"><label>Proprietà custom</label><button class="btn" style="border:1.5px dashed var(--color-neutral-500)">+ Proprietà</button></div><span style="margin-left:auto"></span><button class="btn btn-secondary">Avanti</button><button class="btn btn-primary" data-magnet="1" style="padding-inline:26px;transition:transform .25s cubic-bezier(.2,.8,.2,1)">Salva</button></div>
+</div>
+</div>
+
+<div data-theme="notte" data-screen-label="1b Primo avvio" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="5" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<svg viewBox="0 0 1210 756" style="position:absolute;inset:0;width:1210px;height:756px">
+<g data-orbit="130" style="transform-origin:700px 378px"><circle cx="700" cy="378" r="300" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 14;stroke-linecap:round"></circle><circle cx="1000" cy="378" r="6" style="fill:var(--color-accent-2)"></circle></g>
+<g data-orbit="-90" style="transform-origin:700px 378px"><circle cx="700" cy="378" r="170" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 11;stroke-linecap:round"></circle><circle cx="700" cy="208" r="5" style="fill:var(--color-accent)"></circle></g>
+<path data-draw="1" data-delay="500" d="M700 378 C 640 300, 600 250, 560 236" style="fill:none;stroke:var(--color-accent);stroke-width:3.5;stroke-linecap:round"></path>
+<path data-draw="1" data-delay="800" d="M700 378 C 760 460, 800 500, 840 512" style="fill:none;stroke:var(--color-accent-2);stroke-width:3.5;stroke-linecap:round"></path>
+<circle cx="700" cy="378" r="62" style="fill:var(--color-surface)"></circle>
+<g transform="translate(661 337) scale(1.25)" style="fill:var(--color-accent)"><polyline data-draw="1" points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:var(--color-accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></polyline><circle cx="20" cy="54" r="6"></circle><circle cx="20" cy="12" r="6"></circle><circle cx="48" cy="22" r="6"></circle><circle cx="20" cy="32" r="6"></circle></g>
+</svg>
+<span data-in="0" style="position:absolute;left:64px;top:56px;font-family:var(--font-heading);font-size:21px">Portolano</span>
+<div style="position:absolute;left:64px;bottom:56px;width:340px;display:flex;flex-direction:column;gap:12px"><h1 data-in="1" style="margin:0;font-size:46px;line-height:1.05">Le connessioni vivono in un documento.</h1><p data-in="2" style="margin:0;font-size:17px;color:var(--color-neutral-300)">Creane uno nuovo o apri quello che usi già.</p></div>
+<div class="card elev-lg" data-in="3" data-magnet="1" style="position:absolute;left:250px;top:150px;width:330px;box-sizing:border-box;gap:4px;padding:20px 24px;background:var(--color-accent);color:var(--color-bg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-size:11px;font-weight:700;letter-spacing:.1em">01</span><span style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Crea un nuovo documento</span><span style="font-size:13.5px">Vuoto, pronto per la prima connessione o per un'importazione.</span></div>
+<div class="card elev-lg" data-in="5" data-magnet="1" style="position:absolute;left:820px;top:462px;width:310px;box-sizing:border-box;gap:4px;padding:20px 24px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)"><span style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--color-accent-2)">02</span><span style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Apri un documento esistente</span><span style="font-size:13.5px;color:var(--color-neutral-300)">Un file .json dal disco.</span></div>
+</div>
+
+<div data-theme="notte" data-screen-label="1b Caricamento" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-lg)">
+<canvas data-sky="1" data-line="--color-neutral-300" data-point="--color-accent-2-400" data-seed="31" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:absolute;left:64px;top:56px;font-family:var(--font-heading);font-size:21px">Portolano</div>
+<svg viewBox="0 0 1210 756" style="position:absolute;inset:0;width:1210px;height:756px">
+<g data-orbit="110" style="transform-origin:605px 378px"><circle cx="605" cy="378" r="320" style="fill:none;stroke:var(--color-neutral-600);stroke-width:2.5;stroke-dasharray:1 14;stroke-linecap:round"></circle><circle cx="925" cy="378" r="6" style="fill:var(--color-accent-2)"></circle></g>
+<circle cx="605" cy="378" r="230" style="fill:none;stroke:var(--color-neutral-800);stroke-width:8"></circle>
+<circle data-draw="loop" cx="605" cy="378" r="230" transform="rotate(-90 605 378)" style="fill:none;stroke:var(--color-accent);stroke-width:8;stroke-linecap:round"></circle>
+</svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span data-count="1" style="font-family:var(--font-heading);font-size:150px;line-height:1;font-variant-numeric:tabular-nums">000%</span><span style="font-size:14px;color:var(--color-neutral-300)">portolano.json</span></div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Prossimo giro: «la carta a orbite di <a class="dv-oid" href="#1b">1b</a> ma sul fondo chiaro di <a class="dv-oid" href="#1a">1a</a>» · «tieni <a class="dv-oid" href="#1a">1a</a> e aggiungi sessione SSH e import» · «meno movimento nell'albero»</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;movimento&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Scenografico&quot;,&quot;Sobrio&quot;,&quot;Fermo&quot;],&quot;default&quot;:&quot;Scenografico&quot;,&quot;tsType&quot;:&quot;'Scenografico'|'Sobrio'|'Fermo'&quot;,&quot;section&quot;:&quot;Movimento&quot;},&quot;cursore&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;},&quot;cielo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.wired = new Set(); this.anims = []; this.tok = 0;
+    this.scan = () => { if (this.q) return; this.q = requestAnimationFrame(() => { this.q = 0; this.wire(); }); };
+    this.mo = new MutationObserver(this.scan);
+    this.mo.observe(document.body, { childList: true, subtree: true });
+    this.onMove = (e) => this.pointer(e);
+    document.addEventListener('pointermove', this.onMove, { passive: true });
+    this.wire();
+  }
+  componentDidUpdate(prev) {
+    const p = prev || {};
+    if (p.movimento !== this.props.movimento || p.cielo !== this.props.cielo || p.cursore !== this.props.cursore) this.replay();
+  }
+  componentWillUnmount() {
+    if (this.mo) this.mo.disconnect();
+    document.removeEventListener('pointermove', this.onMove);
+    this.stop();
+  }
+  cfg() {
+    const m = this.props.movimento ?? 'Scenografico';
+    return { full: m === 'Scenografico', off: m === 'Fermo', sky: this.props.cielo ?? true, cur: (this.props.cursore ?? true) && m !== 'Fermo' };
+  }
+  stop() { this.tok++; this.anims.forEach((a) => a.cancel()); this.anims = []; }
+  replay() { if (!this.wired) return; this.stop(); this.wired.forEach((el) => { if (el.isConnected) this.start(el); else this.wired.delete(el); }); }
+  wire() {
+    document.querySelectorAll('[data-in],[data-draw],[data-orbit],[data-count],canvas[data-sky]').forEach((el) => {
+      if (this.wired.has(el)) return;
+      this.wired.add(el); this.start(el);
+    });
+  }
+  rgb(el, name) {
+    const h = getComputedStyle(el).getPropertyValue(name).trim().replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
+  }
+  start(el) {
+    const c = this.cfg(), d = el.dataset, ease = 'cubic-bezier(.2,.8,.2,1)';
+    if (el.tagName === 'CANVAS') {
+      const line = this.rgb(el, d.line), point = this.rgb(el, d.point);
+      if (!window.PortolanoSky || line.includes('NaN') || point.includes('NaN')) { this.wired.delete(el); setTimeout(this.scan, 300); return; }
+      window.PortolanoSky.mount(el, { line, point, alpha: c.sky ? 1 : 0, speed: c.off ? 0 : c.full ? 1 : 0.4, cursor: c.cur });
+      return;
+    }
+    if ('count' in d) {
+      const node = el.firstChild, tok = this.tok;
+      if (!node) return;
+      if (c.off) { node.nodeValue = '100%'; return; }
+      const t0 = performance.now();
+      const step = (now) => {
+        if (tok !== this.tok || !el.isConnected) return;
+        const p = Math.min(1, (((now - t0) % 4200) / 4200) / 0.62);
+        node.nodeValue = String(Math.round(100 * (1 - (1 - p) * (1 - p)))).padStart(3, '0') + '%';
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      return;
+    }
+    if (c.off) return;
+    if ('in' in d) {
+      const i = Number(d.in) || 0;
+      this.anims.push(el.animate([{ opacity: 0, transform: `translateY(${c.full ? 24 : 8}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: c.full ? 850 : 300, delay: (c.full ? 250 : 0) + i * (c.full ? 80 : 25), easing: ease, fill: 'backwards' }));
+    }
+    if ('draw' in d && el.getTotalLength) {
+      const len = el.getTotalLength();
+      if (el.__solid === undefined) { el.__solid = !el.style.strokeDasharray; if (el.__solid) el.style.strokeDasharray = len; }
+      if (d.draw === 'loop') {
+        this.anims.push(el.animate([{ strokeDashoffset: len, offset: 0, easing: 'cubic-bezier(.5,1,.89,1)' }, { strokeDashoffset: 0, offset: 0.62 }, { strokeDashoffset: 0, offset: 1 }], { duration: 4200, iterations: Infinity }));
+      } else if (el.__solid) {
+        this.anims.push(el.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+          { duration: c.full ? 1500 : 500, delay: c.full ? 450 + (Number(d.delay) || 0) : 0, easing: ease, fill: 'backwards' }));
+      } else {
+        this.anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: c.full ? 450 + (Number(d.delay) || 0) : 0, fill: 'backwards' }));
+      }
+    }
+    if ('orbit' in d && c.full) {
+      const s = Number(d.orbit) || 60;
+      this.anims.push(el.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${s < 0 ? -360 : 360}deg)` }], { duration: Math.abs(s) * 1000, iterations: Infinity }));
+    }
+  }
+  pointer(e) {
+    const c = this.cfg();
+    document.querySelectorAll('[data-magnet]').forEach((el) => {
+      const b = el.getBoundingClientRect(), k = b.width / (el.offsetWidth || 1), pad = 36 * k;
+      const inside = c.cur && c.full && e.clientX > b.left - pad && e.clientX < b.right + pad && e.clientY > b.top - pad && e.clientY < b.bottom + pad;
+      if (!inside) { if (el.__mag) { el.style.transform = ''; el.__mag = false; } return; }
+      const dx = (e.clientX - (b.left + b.width / 2)) / k, dy = (e.clientY - (b.top + b.height / 2)) / k;
+      el.style.transform = `translate(${(dx * 0.16).toFixed(1)}px,${(dy * 0.28).toFixed(1)}px)`;
+      el.__mag = true;
+    });
+    document.querySelectorAll('[data-spot]').forEach((el) => {
+      const b = el.getBoundingClientRect(), k = b.width / (el.offsetWidth || 1);
+      const inside = c.cur && e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom;
+      el.style.setProperty('--mx', inside ? ((e.clientX - b.left) / k).toFixed(0) + 'px' : '-300px');
+      el.style.setProperty('--my', inside ? ((e.clientY - b.top) / k).toFixed(0) + 'px' : '-300px');
+    });
+  }
+  scale() {
+    if (this._scale) return this._scale;
+    const SSH = 'var(--color-accent-2)', RDP = 'var(--color-accent-300)', SEL = 'var(--color-accent)';
+    const mk = (p, n, k) => Array.from({ length: n }, (_, i) => ({ name: p + String(i + 1).padStart(2, '0'), k }));
+    const G = [['Web', mk('web', 12, SSH)], ['Database', mk('db', 6, SSH)], ['Windows', mk('win', 9, RDP)], ['Rete', mk('net', 5, SSH)], ['App', mk('app', 8, SSH)]];
+    G[3][1][0].name = 'bastion';
+    const px = (v) => v.toFixed(1) + 'px', rad = (a) => (a * Math.PI) / 180;
+    const at = (c, r, a) => [c[0] + r * Math.cos(rad(a)), c[1] + r * Math.sin(rad(a))];
+    const node = (p, d, bg, i) => ({ x: px(p[0] - d / 2), y: px(p[1] - d / 2), d: d + 'px', bg, i });
+    const label = (c, r, a, name, big) => {
+      const cs = Math.cos(rad(a)), sn = Math.sin(rad(a)), side = cs > 0.3 ? '0' : cs < -0.3 ? '-100%' : '-50%';
+      const p = at(c, r + (side === '-50%' ? 9 : 0), a);
+      return { x: px(p[0]), y: px(p[1]), name, tx: `translate(${side},${big ? (sn < 0 ? '-100%' : '0') : '-50%'})`, font: big ? 'var(--font-heading)' : 'var(--font-body)', size: big ? '18px' : '12px' };
+    };
+    const all = G.flatMap((g) => g[1]), favN = ['web01', 'db01', 'win03', 'bastion', 'app02', 'web07'];
+    const rest = all.filter((h) => !favN.includes(h.name)).sort((a, b) => a.name.localeCompare(b.name));
+    const A = { n: [], l: [] }, C = [316, 318];
+    favN.map((n) => all.find((h) => h.name === n)).forEach((h, i) => {
+      const a = -40 + i * 60, sel = i === 0;
+      A.n.push(node(at(C, 118, a), sel ? 38 : 22, sel ? SEL : h.k, i * 0.5));
+      A.l.push(label(C, 118 + (sel ? 38 : 18), a, h.name, sel));
+    });
+    rest.forEach((h, i) => {
+      const inner = i < 14, a = inner ? -77.14 + (i * 360) / 14 : -90 + (i - 14) * 18;
+      A.n.push(node(at(C, inner ? 196 : 268, a), 11, h.k, 3 + i * 0.2));
+    });
+    const B = { s: [], n: [], l: [] }, O = [300, 326];
+    const sys = [[-35, 184, 180], [50, 84, -90], [190, 98, -90], [255, 78, 90], [115, 94, -90]];
+    G.forEach((g, gi) => {
+      const [ang, d, st] = sys[gi], c = at(O, 215, ang), open = gi === 0;
+      B.s.push({ x: px(c[0] - d / 2), y: px(c[1] - d / 2), d: d + 'px', name: g[0], count: g[1].length, i: gi,
+        bg: open ? 'var(--color-surface)' : 'transparent', font: open ? 'var(--font-heading)' : 'var(--font-body)', size: open ? '17px' : '12.5px' });
+      g[1].forEach((h, i) => {
+        const a = st + (i * 360) / g[1].length, sel = open && i === 0;
+        B.n.push(node(at(c, d / 2, a), sel ? 30 : open ? 14 : 10, sel ? SEL : h.k, 2 + gi + i * 0.15));
+        if (open) B.l.push(label(c, d / 2 + (sel ? 32 : 14), a, h.name, sel));
+      });
+    });
+    const row = (h) => {
+      const sel = h.name === 'web01';
+      return { name: h.name, meta: h.k === RDP ? '192.0.2.' + (40 + Number(h.name.slice(-2))) : h.name + '.example.com', dot: sel ? SEL : h.k,
+        bg: sel ? 'var(--color-neutral-700)' : 'transparent', fg: sel ? 'var(--color-accent-200)' : 'var(--color-text)', star: favN.includes(h.name), plain: !favN.includes(h.name) };
+    };
+    const grp = (gi) => ({ i: gi, num: '0' + (gi + 1), name: G[gi][0], count: G[gi][1].length, rows: G[gi][1].map(row) });
+    const idx = (list) => list.map(([num, name, d, meta, sel], i) => ({
+      i, num, name, meta, mt: d === 0 && i > 0 ? '12px' : '0', pad: (d > 1 ? 26 : 12) + 'px',
+      font: d ? 'var(--font-body)' : 'var(--font-heading)', size: d ? '13.5px' : '19px',
+      bg: sel ? 'var(--color-neutral-700)' : 'transparent', fg: sel ? 'var(--color-accent-200)' : 'var(--color-text)',
+    }));
+    this._scale = {
+      mapA: A, mapB: B, listCols: [{ groups: [grp(0)] }, { groups: [grp(1), grp(2)] }, { groups: [grp(3), grp(4)] }],
+      idxFlat: idx([['01', 'Clienti', 0, ''], ['', 'ACME', 1, '40', true], ['', 'Admin ACME', 1, ''], ['', 'ts01', 1, ''], ['02', 'Rete', 0, ''], ['', 'deploy', 1, ''], ['03', 'vnc-legacy', 0, '']]),
+      idxSub: idx([['01', 'Clienti', 0, ''], ['', 'ACME', 1, '40', true], ['', 'Web', 2, '12'], ['', 'Database', 2, '6'], ['', 'Windows', 2, '9'], ['', 'Rete', 2, '5'], ['', 'App', 2, '8'], ['', 'Admin ACME', 1, ''], ['', 'ts01', 1, ''], ['02', 'Archivio', 0, ''], ['03', 'vnc-legacy', 0, '']]),
+    };
+    return this._scale;
+  }
+  renderVals() {
+    const I = {
+      folder: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+      ssh: 'm4 17 6-6-6-6M12 19h8',
+      rdp: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4',
+      server: 'M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 6h.01M6 18h.01',
+      cred: 'M2 15.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M21 2l-9.6 9.6M15.5 7.5l2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4',
+      no: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2',
+    };
+    const T = {
+      folder: ['var(--color-neutral-300)', 'var(--color-neutral-800)'],
+      ssh: ['var(--color-accent-2-200)', 'var(--color-accent-2-800)'],
+      rdp: ['var(--color-accent-200)', 'var(--color-accent-800)'],
+      cred: ['var(--color-neutral-100)', 'var(--color-accent-700)'],
+      no: ['transparent', 'var(--color-neutral-600)'],
+    };
+    const src = [
+      [0, 'folder', 'folder', 'Clienti', ''], [1, 'folder', 'folder', 'ACME', ''],
+      [2, 'ssh', 'server', 'web01', 'web01.example.com', { sel: true, star: true }], [2, 'rdp', 'server', 'dc01', '192.0.2.10'],
+      [2, 'rdp', 'rdp', 'kiosk', '198.51.100.30'], [2, 'ssh', 'ssh', 'db01', 'db01.example.com'],
+      [1, 'cred', 'cred', 'Admin ACME', 'vault bloccato'], [1, 'rdp', 'rdp', 'ts01', '192.0.2.20'],
+      [0, 'folder', 'folder', 'Rete', ''], [1, 'ssh', 'ssh', 'bastion', 'bastion.example.com'],
+      [1, 'cred', 'cred', 'deploy', 'vault bloccato'], [0, 'no', 'no', 'vnc-legacy', 'non supportato'],
+    ];
+    const rowsA = src.map(([d, k, ic, name, meta, o = {}], i) => ({
+      i, pad: 6 + d * 18 + 'px', bg: o.sel ? 'var(--color-accent-2-300)' : 'transparent', tint: T[k][0], ink: T[k][1], icon: I[ic],
+      name, star: !!o.star, meta, metaColor: o.sel ? 'var(--color-accent-2-900)' : 'var(--color-neutral-700)',
+    }));
+    const idx = [
+      ['01', 'Clienti', 0, ''], ['', 'ACME', 1, '4', true], ['', 'Admin ACME', 1, ''], ['', 'ts01', 1, ''],
+      ['02', 'Rete', 0, ''], ['', 'bastion', 1, ''], ['', 'deploy', 1, ''], ['03', 'vnc-legacy', 0, ''],
+    ];
+    const rowsB = idx.map(([num, name, d, meta, sel], i) => ({
+      i, num, name, meta, mt: d === 0 && i > 0 ? '12px' : '0', pad: d ? '12px' : '12px',
+      font: d ? 'var(--font-body)' : 'var(--font-heading)', size: d ? '13.5px' : '19px',
+      bg: sel ? 'var(--color-neutral-700)' : 'transparent', fg: sel ? 'var(--color-accent-200)' : 'var(--color-text)',
+    }));
+    return { rowsA, rowsB, replay: () => this.replay(), ...this.scale() };
+  }
+}
+</script>
+</body>
+</html>

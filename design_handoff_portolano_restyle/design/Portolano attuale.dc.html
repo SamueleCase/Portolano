@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="sky.js"></script>
+<style>body{margin:0;background:#12110f;font-family:'Hanken Grotesk',system-ui,sans-serif}a{color:#7FC2A0}a:hover{color:#EDE9E1}</style>
+</helmet>
+<section style="padding:40px 44px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:baseline;gap:12px;color:#A8A297;font-size:13px"><strong style="color:#EDE9E1;font-size:15px">Portolano oggi</strong><span>Ricreato da frontend/src (token, CSS module, componenti). Punto di partenza del redesign.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<div style="display:flex;flex-direction:column;gap:9px;flex:none"><div style="color:#A8A297;font-size:12px">Finestra principale · dettaglio</div>
+<div data-screen-label="Attuale · Dettaglio" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:12px;background:#1B1A17;color:#EDE9E1;font-size:13.5px;line-height:1.4;-webkit-font-smoothing:antialiased">
+<canvas data-sky="src" data-seed="11" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:12px;height:100%;padding:14px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16);backdrop-filter:blur(6px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<span style="flex:none;width:77px;align-self:stretch"></span>
+<span style="display:inline-flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:#7FC2A0"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:#7FC2A0;stroke-width:4;stroke-linejoin:round"></polyline><circle cx="20" cy="54" r="5"></circle><circle cx="20" cy="12" r="5"></circle><circle cx="48" cy="22" r="5"></circle><circle cx="20" cy="32" r="5"></circle></svg><span style="font-size:16px;font-weight:600;letter-spacing:-.02em">portolano</span></span>
+<span style="margin-left:6px;color:#A8A297;font-family:'IBM Plex Mono',monospace;font-size:12px">portolano.json</span>
+<button style="margin-left:auto;padding:8px 18px;border:0;border-radius:10px;background:#2B7454;color:#F5F1E8;font:600 13px/1.4 'Hanken Grotesk',sans-serif">Connetti</button>
+</header>
+<div style="display:grid;flex:1;grid-template-columns:301px minmax(0,1fr);gap:12px;min-height:0">
+<aside style="display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16);backdrop-filter:blur(6px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px 12px 8px">
+<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-height:38px;box-sizing:border-box;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.07);color:#A8A297">Cerca per nome, host, tag…</div><div style="flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07)"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:#EDE9E1;stroke-width:2;stroke-linecap:round"><path d="M5 12h14M12 5v14"></path></svg></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;font-size:12px;font-weight:500;color:#CFC9BD"><span style="padding:4px 10px;border-radius:999px;background:#2B7454;color:#F5F1E8">Tutti</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">SSH</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">RDP</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">Credenziali</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">★</span></div>
+</div>
+<div style="display:flex;flex:1;flex-direction:column;min-height:0;padding:4px 8px 8px">
+<sc-for list="{{ rowsDetail }}" as="r" hint-placeholder-count="12">
+<div style="display:flex;align-items:center;gap:8px;height:34px;padding-right:10px;padding-left:{{ r.pad }};border-radius:9px;background:{{ r.bg }}">
+<span style="flex:none;width:10px;color:#A8A297;font-size:10px">{{ r.chev }}</span>
+<svg viewBox="{{ r.vb }}" style="flex:none;width:16px;height:16px;fill:none;stroke:{{ r.color }};stroke-width:{{ r.sw }};stroke-linecap:round;stroke-linejoin:round"><path d="{{ r.icon }}"></path></svg>
+<sc-if value="{{ r.dot }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#7FA6D9"></span></sc-if>
+<span style="flex:0 1 auto;min-width:0;overflow:hidden;font-weight:500;text-overflow:ellipsis;white-space:nowrap;color:{{ r.nameColor }}">{{ r.name }}</span>
+<sc-if value="{{ r.star }}" hint-placeholder-val="{{ false }}"><span style="flex:none;color:#D9B45F;font-size:11px">★</span></sc-if>
+<span style="flex:1 1 0;min-width:0;overflow:hidden;text-align:right;color:{{ r.metaColor }};font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-overflow:ellipsis;white-space:nowrap">{{ r.meta }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,245,225,.16);color:#A8A297;font-size:12px"><span style="display:inline-flex;align-items:center;gap:8px;color:#CFC9BD"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Vault su file · bloccato</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace">12 nodi</span></div>
+<div style="display:flex;align-items:center;gap:4px;padding-right:8px;border-top:1px solid rgba(255,245,225,.16);color:#CFC9BD"><span style="padding:4px;display:flex"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"></path></svg></span><span style="padding:4px;display:flex"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg></span></div>
+</div>
+</aside>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0">
+<div style="display:flex;flex:none;gap:6px;padding:6px;border:1px solid rgba(255,245,225,.16);border-radius:14px;background:rgba(58,54,48,.16);backdrop-filter:blur(6px) saturate(140%)"><div style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;background:#24382E"><span style="width:7px;height:7px;border-radius:50%;background:#A8A297"></span><span style="font-weight:500">web01</span><span style="color:#A8A297;font-size:11px">dettaglio</span></div></div>
+<div style="flex:1;min-height:0;overflow:hidden;padding:26px 28px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16);backdrop-filter:blur(6px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px">
+<span style="display:inline-flex;flex:none;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px #7FA6D9"><svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:none;stroke:#7FC2A0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 6h.01M6 18h.01"></path></svg></span>
+<div style="display:flex;flex:1;flex-direction:column;gap:4px;min-width:240px"><span style="color:#A8A297;font-size:12px">Connessione SSH</span><h2 style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em"><span>web01</span><span style="color:#D9B45F;font-size:18px">★</span><span style="display:inline-flex;gap:6px;letter-spacing:0;font-weight:400"><span style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#CFC9BD;font-size:12px">web</span><span style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#CFC9BD;font-size:12px">produzione</span></span></h2><p style="margin:0;overflow:hidden;color:#CFC9BD;font-family:'IBM Plex Mono',monospace;font-size:14px;text-overflow:ellipsis;white-space:nowrap">ACME\administrator@web01.example.com…</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:500"><span style="padding:8px 16px;border-radius:10px;background:#2B7454;color:#F5F1E8;font-weight:600">Connetti</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07)">Modifica</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07)">Mostra comando</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07)">Duplica</span><span style="padding:8px 14px;border-radius:10px;color:#EE8279">Elimina</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="color:#A8A297;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase">Rotta</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px"><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px;background:rgba(255,255,255,.05)"><span style="width:7px;height:7px;border-radius:50%;background:#A8A297"></span>tu</span><span style="width:24px;height:2px;border-radius:2px;background:rgba(255,245,225,.16)"></span><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px;background:rgba(255,255,255,.05)"><span style="width:7px;height:7px;border-radius:50%;background:#A8A297"></span>bastion.example.com</span><span style="width:24px;height:2px;border-radius:2px;background:rgba(255,245,225,.16)"></span><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px;background:rgba(255,255,255,.05)"><span style="width:7px;height:7px;border-radius:50%;background:#7FC2A0"></span>web01.example.com</span></div></div>
+<div style="display:flex;flex-direction:column;gap:14px;padding:14px 16px;border:1px solid rgba(255,245,225,.16);border-radius:14px;background:rgba(255,255,255,.04)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h3 style="margin:0;font-size:15px;font-weight:600">Credenziale effettiva</h3><span style="padding:4px 11px;border-radius:999px;background:#24382E;font-size:12.5px">Ereditata dalla cartella ACME</span><span style="color:#CFC9BD">credenziale Clienti / Admin ACME</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="padding:6px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px">web01</span><span style="width:20px;height:2px;border-radius:2px;background:rgba(255,245,225,.16)"></span><span style="padding:6px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px">ACME</span><span style="width:20px;height:2px;border-radius:2px;background:rgba(255,245,225,.16)"></span><span style="padding:7px 13px;border-radius:999px;background:#2B7454;color:#F5F1E8;font-weight:600">Admin ACME</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px"><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Utente</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:500">administrator</div></div><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Dominio</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:500">ACME</div></div><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Password</div><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(255,245,225,.16);border-radius:999px;color:#CFC9BD;font-size:12.5px"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Vault bloccato</span></div><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Chiave privata</div><div style="color:#CFC9BD">Nessuna</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="color:#A8A297;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase">Informazioni</div><div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px"><span style="color:#A8A297">Descrizione</span><span style="color:#CFC9BD">Server web principale</span><span style="color:#A8A297">Note</span><span style="color:#CFC9BD">Riavvio solo nella finestra di manutenzione.</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:9px;flex:none"><div style="color:#A8A297;font-size:12px">Editor · nuova connessione SSH, passo 1</div>
+<div data-screen-label="Attuale · Editor" style="position:relative;width:1210px;height:756px;overflow:hidden;border-radius:12px;background:#1B1A17;color:#EDE9E1;font-size:13.5px;line-height:1.4;-webkit-font-smoothing:antialiased">
+<canvas data-sky="src" data-seed="23" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:12px;height:100%;padding:14px;box-sizing:border-box">
+<header style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)"><span style="flex:none;width:77px;height:34px"></span><span style="display:inline-flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="flex:none;width:24px;height:24px;fill:#7FC2A0"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:#7FC2A0;stroke-width:4;stroke-linejoin:round"></polyline><circle cx="20" cy="54" r="5"></circle><circle cx="20" cy="12" r="5"></circle><circle cx="48" cy="22" r="5"></circle><circle cx="20" cy="32" r="5"></circle></svg><span style="font-size:16px;font-weight:600;letter-spacing:-.02em">portolano</span></span><span style="margin-left:6px;color:#A8A297;font-family:'IBM Plex Mono',monospace;font-size:12px">portolano.json</span></header>
+<div style="display:grid;flex:1;grid-template-columns:301px minmax(0,1fr);gap:12px;min-height:0">
+<aside style="display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px 12px 8px"><div style="display:flex;gap:8px"><div style="flex:1;min-height:38px;box-sizing:border-box;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.07);color:#A8A297">Cerca per nome, host, tag…</div><div style="flex:none;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07)"></div></div>
+<div style="display:flex;gap:5px;font-size:12px;font-weight:500;color:#CFC9BD"><span style="padding:4px 10px;border-radius:999px;background:#2B7454;color:#F5F1E8">Tutti</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">SSH</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">RDP</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">Credenziali</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07)">★</span></div></div>
+<div style="display:flex;flex:1;flex-direction:column;min-height:0;padding:4px 8px 8px">
+<sc-for list="{{ rowsEditor }}" as="r" hint-placeholder-count="12">
+<div style="display:flex;align-items:center;gap:8px;height:34px;padding-right:10px;padding-left:{{ r.pad }};border-radius:9px;background:{{ r.bg }}"><span style="flex:none;width:10px;color:#A8A297;font-size:10px">{{ r.chev }}</span><svg viewBox="{{ r.vb }}" style="flex:none;width:16px;height:16px;fill:none;stroke:{{ r.color }};stroke-width:{{ r.sw }};stroke-linecap:round;stroke-linejoin:round"><path d="{{ r.icon }}"></path></svg><sc-if value="{{ r.dot }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#7FA6D9"></span></sc-if><span style="flex:0 1 auto;min-width:0;overflow:hidden;font-weight:500;text-overflow:ellipsis;white-space:nowrap;color:{{ r.nameColor }}">{{ r.name }}</span><sc-if value="{{ r.star }}" hint-placeholder-val="{{ false }}"><span style="flex:none;color:#D9B45F;font-size:11px">★</span></sc-if><span style="flex:1 1 0;min-width:0;overflow:hidden;text-align:right;color:{{ r.metaColor }};font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-overflow:ellipsis;white-space:nowrap">{{ r.meta }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,245,225,.16);color:#CFC9BD;font-size:12px">Vault su file · sbloccato<span style="margin-left:auto;color:#A8A297;font-family:'IBM Plex Mono',monospace">12 nodi</span></div>
+</aside>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<div style="display:flex;padding:6px;border:1px solid rgba(255,245,225,.16);border-radius:14px;background:rgba(58,54,48,.16)"><div style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;background:#24382E"><span style="width:7px;height:7px;border-radius:50%;background:#A8A297"></span><span style="font-weight:500">ACME</span><span style="color:#A8A297;font-size:11px">dettaglio</span></div></div>
+<div style="flex:1;padding:26px 28px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(58,54,48,.16)"><div style="display:flex;gap:16px"><span style="display:inline-flex;flex:none;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.07)"><svg viewBox="0 0 16 16" style="width:26px;height:26px;fill:none;stroke:#A8A297;stroke-width:1.6;stroke-linejoin:round"><path d="M2 4.5h4l1.5 1.5H14v6.5H2z"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="color:#A8A297;font-size:12px">Cartella</span><span style="font-size:26px;font-weight:600;letter-spacing:-.02em">ACME</span><span style="color:#CFC9BD;font-family:'IBM Plex Mono',monospace;font-size:14px">4 elementi</span></div></div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:20px;padding:14px 16px;border:1px solid rgba(255,245,225,.16);border-radius:14px;background:rgba(255,255,255,.04)"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:15px;font-weight:600">Credenziale effettiva</span><span style="padding:4px 11px;border-radius:999px;background:#24382E;font-size:12.5px">Predefinita della cartella</span></div><div style="display:flex;gap:120px"><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Utente</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:500">administrator</div></div><div><div style="margin-bottom:4px;color:#A8A297;font-size:12px">Dominio</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:500">ACME</div></div></div></div></div>
+</div>
+</div>
+</div>
+<div style="position:absolute;inset:0;display:flex;justify-content:flex-end;background:rgba(0,0,0,.4)">
+<div style="width:586px;height:100%;padding:14px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;gap:16px;min-height:100%;box-sizing:border-box;padding:24px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(40,37,33,.72);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<div style="display:flex;align-items:center;gap:12px"><span style="display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(255,245,225,.16);border-radius:12px;background:rgba(255,255,255,.07)"><svg viewBox="0 0 16 16" style="width:22px;height:22px;fill:none;stroke:#7FC2A0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M3 5l3 3-3 3M8 11h5"></path></svg></span><div style="display:flex;flex:1;flex-direction:column;gap:2px"><span style="color:#A8A297;font-size:12px">Nuova connessione SSH</span><span style="font-size:20px;font-weight:600">web09</span></div><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px;font-weight:500">Annulla</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="padding:4px 11px;border-radius:999px;background:#2B7454;color:#F5F1E8;font-weight:600">1 Generale</span><span style="flex:1;height:2px;border-radius:2px;background:rgba(255,245,225,.16)"></span><span style="padding:4px 11px;color:#A8A297">2 Connessione</span></div>
+<div style="color:#A8A297;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase">Generale</div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Nome</span><div style="min-height:38px;box-sizing:border-box;padding:9px 12px;border:1px solid #7FC2A0;border-radius:10px;background:rgba(255,255,255,.07);outline:2px solid #7FC2A0;outline-offset:2px">web09</div></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Posizione</span><div style="display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 10px 8px 12px;border:1px solid rgba(255,245,225,.16);border-radius:10px;background:rgba(255,255,255,.07)"><span style="flex:1;font-family:'IBM Plex Mono',monospace">Clienti / ACME</span><span style="padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);font-size:13px;font-weight:500">Cambia…</span></div></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Descrizione</span><div style="min-height:38px;box-sizing:border-box;border:1px solid rgba(255,245,225,.42);border-radius:10px;background:rgba(255,255,255,.07)"></div></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Note</span><div style="min-height:58px;box-sizing:border-box;border:1px solid rgba(255,245,225,.42);border-radius:10px;background:rgba(255,255,255,.07)"></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px"><div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Icona</span><div style="display:flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(255,245,225,.16);border-radius:12px;background:rgba(255,255,255,.07)"><svg viewBox="0 0 16 16" style="width:20px;height:20px;fill:none;stroke:#7FC2A0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M3 5l3 3-3 3M8 11h5"></path></svg></span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px;font-weight:500">Scegli…</span></div></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Colore</span><div style="display:flex;align-items:center;gap:6px;height:44px"><span style="padding:4px 11px;border-radius:999px;background:#24382E;font-size:12.5px">Nessuno</span><span style="width:20px;height:20px;border-radius:50%;background:#7FC2A0"></span><span style="width:20px;height:20px;border-radius:50%;background:#7FA6D9"></span><span style="width:20px;height:20px;border-radius:50%;background:#D9B45F"></span><span style="width:20px;height:20px;border-radius:50%;background:#D98F7F"></span><span style="width:20px;height:20px;border-radius:50%;background:#B79FD9"></span><span style="width:20px;height:20px;border-radius:50%;background:#A8A297"></span><span style="padding:4px 11px;border:1px solid rgba(255,245,225,.16);border-radius:999px;font-size:12.5px">Personalizzato…</span></div></div></div>
+<div><span style="display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(255,245,225,.16);border-radius:999px"><span style="color:#D9B45F">☆</span>Preferito</span></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#A8A297;font-size:12px">Tag</span><div style="min-height:38px;box-sizing:border-box;padding:9px 14px;border:1px solid rgba(255,245,225,.42);border-radius:10px;background:rgba(255,255,255,.07);color:#A8A297">Aggiungi tag…</div></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span style="color:#A8A297;font-size:12px">Proprietà custom</span><span style="padding:7px 12px;border:1px dashed rgba(255,245,225,.16);border-radius:10px;color:#CFC9BD;font-size:13px;font-weight:500">+ Proprietà</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:9px;flex:none"><div style="color:#A8A297;font-size:12px">Primo avvio</div>
+<div data-screen-label="Attuale · Primo avvio" style="position:relative;display:flex;width:1210px;height:756px;overflow:hidden;border-radius:12px;background:#1B1A17;color:#EDE9E1;font-size:13.5px;line-height:1.4;-webkit-font-smoothing:antialiased">
+<canvas data-sky="src" data-seed="5" width="2420" height="1512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px;width:434px;box-sizing:border-box;margin:auto;padding:26px 22px;border:1px solid rgba(255,245,225,.16);border-radius:18px;background:rgba(40,37,33,.72);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.4)">
+<div style="display:flex;justify-content:center;align-items:center;gap:10px"><svg viewBox="0 0 64 64" style="width:30px;height:30px;fill:#7FC2A0"><polyline points="20,54 20,12 40,12 48,22 40,32 20,32" style="fill:none;stroke:#7FC2A0;stroke-width:4;stroke-linejoin:round"></polyline><circle cx="20" cy="54" r="5"></circle><circle cx="20" cy="12" r="5"></circle><circle cx="48" cy="22" r="5"></circle><circle cx="20" cy="32" r="5"></circle></svg><span style="font-size:22px;font-weight:600;letter-spacing:-.02em">portolano</span></div>
+<p style="margin:0;color:#CFC9BD;font-size:14.5px;line-height:1.55;text-align:center">Le connessioni vivono in un documento. Creane uno nuovo o apri quello che usi già.</p>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:#2B7454;color:#F5F1E8"><span style="font-size:15px;font-weight:600">Crea un nuovo documento</span><span style="font-size:12.5px">Vuoto, pronto per la prima connessione o per un'importazione.</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid rgba(255,245,225,.16);border-radius:12px;background:rgba(255,255,255,.07)"><span style="font-size:15px;font-weight:600">Apri un documento esistente</span><span style="color:#CFC9BD;font-size:12.5px">Un file .json dal disco.</span></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.sky(); this.t = setInterval(() => this.sky(), 600); }
+  componentWillUnmount() { clearInterval(this.t); }
+  sky() {
+    if (!window.PortolanoSky) return;
+    document.querySelectorAll('canvas[data-sky]').forEach((c) => { if (!c.__sky) window.PortolanoSky.mount(c, {}); });
+  }
+  rows(editor) {
+    const I = {
+      folder: ['0 0 16 16', 'M2 4.5h4l1.5 1.5H14v6.5H2z', '#A8A297'],
+      ssh: ['0 0 16 16', 'M3 5l3 3-3 3M8 11h5', '#7FC2A0'],
+      rdp: ['0 0 16 16', 'M2 3.5h12v7H2zM6 13h4', '#7FA6D9'],
+      cred: ['0 0 16 16', 'M7 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM7 8h6M11 8v2', '#D9B45F'],
+      no: ['0 0 16 16', 'M3.5 3.5l9 9M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z', '#8A8479'],
+      server: ['0 0 24 24', 'M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 6h.01M6 18h.01', '#7FC2A0'],
+    };
+    const ok = '#9BD06E', warn = '#E0A84B', muted = '#A8A297';
+    const cred = editor ? ['nel vault', ok] : ['vault bloccato', muted];
+    const dep = editor ? ['password assente', warn] : ['vault bloccato', muted];
+    const src = [
+      [0, 'folder', 'Clienti', '', muted, { chev: '▾' }],
+      [1, 'folder', 'ACME', '', muted, { chev: '▾', sel: editor }],
+      [2, 'server', 'web01', 'web01.example.com', muted, { dot: true, star: true, sel: !editor }],
+      [2, 'server', 'dc01', '192.0.2.10', muted, { color: '#7FA6D9' }],
+      [2, 'rdp', 'kiosk', '198.51.100.30', muted, {}],
+      [2, 'ssh', 'db01', 'db01.example.com', muted, {}],
+      [1, 'cred', 'Admin ACME', cred[0], cred[1], {}],
+      [1, 'rdp', 'ts01', '192.0.2.20', muted, {}],
+      [0, 'folder', 'Rete', '', muted, { chev: '▾' }],
+      [1, 'ssh', 'bastion', 'bastion.example.com', muted, {}],
+      [1, 'cred', 'deploy', dep[0], dep[1], {}],
+      [0, 'no', 'vnc-legacy', 'non supportato', '#A39D92', { nameColor: '#CFC9BD' }],
+    ];
+    return src.map(([d, k, name, meta, metaColor, o]) => ({
+      pad: 8 + d * 18 + 'px', bg: o.sel ? '#24382E' : 'transparent', chev: o.chev || '',
+      vb: I[k][0], icon: I[k][1], color: o.color || I[k][2], sw: I[k][0] === '0 0 24 24' ? 2.4 : 1.8,
+      dot: !!o.dot, star: !!o.star, name, nameColor: o.nameColor || '#EDE9E1', meta, metaColor,
+    }));
+  }
+  renderVals() {
+    return { rowsDetail: this.rows(false), rowsEditor: this.rows(true) };
+  }
+}
+</script>
+</body>
+</html>
