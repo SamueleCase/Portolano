@@ -70,8 +70,9 @@ Non toccare: feature, `app/` (salvo `useAppearance.ts`), Rust, `ui_prefs` (nessu
    schede del primo avvio); `Card`/`GlassPanel` con luce facoltativa; il trattino di `GroupHeader` che si disegna
    all'ingresso. Ruoli, nomi e API esistenti invariati.
 7. **Prestazioni** (DEC-051.8):
-   - una sonda dei frame **solo in sviluppo** (esclusa dal build di produzione e dagli e2e), attivabile con un
-     parametro dell'URL, che mostra fps medi e frame lunghi in un angolo;
+   - una sonda dei frame **solo in sviluppo** (esclusa dal build di produzione e dagli e2e), attivabile con una
+     variabile d'ambiente di Vite al lancio (es. `VITE_PORTOLANO_FPS=1 npm run tauri dev`: nella finestra di Tauri
+     l'URL non si cambia a mano), che mostra fps medi e frame lunghi in un angolo;
    - la pagina `GlassPerformance` (`?gallery=glass`) estesa al caso peggiore del restyle: costellazione col
      cursore, menu con sfocatura 10 px, tre orbite che girano, una scheda con luce, ingressi in sequenza;
    - `npm run perf:glass` misura quella pagina in Playwright WebKit e riporta i numeri (è un'approssimazione:
