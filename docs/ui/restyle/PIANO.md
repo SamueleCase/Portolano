@@ -221,5 +221,6 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 | Fase | Stato | Note |
 |---|---|---|
 | 0 Ricognizione | fatta | controlli verdi (§1), mappa (§2), domande (§6) approvate: DEC-051 |
-| 1a Token e font | in corso | |
-| 1b–9 | ferme | 1b dopo 1a; il resto dopo la fase 2 |
+| 1a Token e font | fatta | merge `b18d997`; tre consegne (semafori su token nativi, coppie sotto AA tracciate con `test.fails`, galleria); verificatore: chiudibile; gate dell'autore e del PM verdi (911 unitari + 9 attesi falliti, 137 e2e) |
+| 1b Componenti base | in corso | |
+| 2–9 | ferme | dopo la fase 1 |
