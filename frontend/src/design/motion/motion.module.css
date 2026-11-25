@@ -1,0 +1,90 @@
+/* The movements of the restyle (handoff, «Movimento»), all on the tokens of
+   `tokens.ts`: with «Fermo» their durations and delays are zero and the
+   orbits paused, so everything is at once in its place. */
+
+/* Entrance in sequence: from 24 px lower and transparent, after
+   250 ms + index × 80 ms. `backwards` keeps it hidden while it waits. */
+.entrance {
+  animation: entrance var(--duration-entrance) var(--ease-out) backwards;
+  animation-delay: calc(
+    (var(--delay-entrance) + var(--entrance-index, 0) * var(--delay-entrance-step)) *
+      var(--motion-delay-scale)
+  );
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-entrance-distance));
+  }
+}
+
+/* A line that draws itself: the path has `pathLength="1"`, so one dash of
+   length 1 is the whole line, and an offset of 1 hides it. */
+.line {
+  stroke-dasharray: 1;
+  animation: draw var(--duration-draw) var(--ease-out) backwards;
+  animation-delay: calc((var(--delay-draw) + var(--draw-delay, 0ms)) * var(--motion-delay-scale));
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The same drawing for a dash of HTML (the numbered section label): it is
+   uncovered from the left, its rounded ends intact. */
+.dash {
+  animation: uncover var(--duration-draw) var(--ease-out) backwards;
+  animation-delay: calc((var(--delay-draw) + var(--draw-delay, 0ms)) * var(--motion-delay-scale));
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* An orbit: a linear turn, forever. The caller sets `transform-origin` on
+   the centre of the orbit. */
+.orbit {
+  animation: orbit var(--orbit-duration) linear infinite;
+  animation-play-state: var(--motion-orbit-state);
+}
+
+.short {
+  --orbit-duration: var(--duration-orbit-short);
+}
+
+.medium {
+  --orbit-duration: var(--duration-orbit-medium);
+}
+
+.long {
+  --orbit-duration: var(--duration-orbit-long);
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* The loading counter: tabular figures, so that it does not shake. */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.traced {
+  stroke-dasharray: 1;
+}
+
+/* What the magnet moves: the `translate` it writes comes back in 250 ms. */
+.magnet {
+  transition: translate var(--duration-magnet) var(--ease-out);
+}

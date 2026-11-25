@@ -1,0 +1,19 @@
+/* The light of the cursor over the fill of the card (handoff, «Scheda con
+   luce del cursore»): a gradient of 280 px centred on the pointer, which
+   `spotlight.ts` writes as `--spot-x` and `--spot-y`. Without them the centre
+   is a whole radius outside the card, and nothing of it shows. Only the
+   image: the fill of the card stays its own. The class is doubled so that
+   it wins over the `background` shorthand of the card, whatever the order
+   in which the stylesheets load. */
+.spotlight.spotlight {
+  background-image: radial-gradient(
+    var(--size-spotlight) circle at var(--spot-x, calc(-1 * var(--size-spotlight)))
+      var(--spot-y, calc(-1 * var(--size-spotlight))),
+    var(--spot-color, var(--color-spotlight)),
+    transparent 70%
+  );
+}
+
+.menu {
+  --spot-color: var(--color-spotlight-menu);
+}
