@@ -218,6 +218,12 @@ export const tokens = {
   "--size-dot-large": "9px",
   "--size-marker": "8px",
   "--size-route-point": "11px",
+  // The native traffic lights as AppKit draws them (DEC-050): measures of the
+  // window chrome, not spacing, so they stay fixed whatever the spacing scale.
+  // The `trafficLightPosition` of `tauri.conf.json` is computed from them.
+  "--size-traffic-lights": "60px",
+  "--size-traffic-lights-margin": "21px",
+  "--size-window-bar": "56px",
   "--size-logo": "24px",
   "--size-logo-large": "30px",
   "--size-icon-badge": "13px",
