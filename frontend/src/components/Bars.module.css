@@ -120,7 +120,8 @@
   background: var(--color-skipped-marker);
 }
 
-/* Hanken Grotesk has tabular figures by default (ambiguity 22). */
+/* Figtree's own figures are proportional: the value asks for the tabular
+   ones, so the counts line up (ambiguity 22). */
 .tileValue {
   font-size: var(--font-size-tile);
   font-weight: var(--font-weight-strong);
