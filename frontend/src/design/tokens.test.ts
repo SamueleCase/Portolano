@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { applyAppearance } from "./appearance";
+import { applyDensity, applyMotionLevel } from "./appearance";
 import { composite, parseColor, type Rgba } from "./contrast";
-import { applyTokens, type TokenName, tokens, tokenStylesheet } from "./tokens";
+import {
+  applyTokens,
+  MOTION,
+  reducedMotionTokens,
+  type TokenName,
+  tokens,
+  tokenStylesheet,
+} from "./tokens";
 
 function channels(color: Rgba): number[] {
   return [color.red, color.green, color.blue].map(Math.round);
@@ -50,12 +57,45 @@ describe("tokens", () => {
     );
   });
 
-  it("turn movements into fades of 120 ms with the preference or the system setting", () => {
-    const sheet = tokenStylesheet();
+  it("time the motion of the restyle as the handoff", () => {
+    expect(tokens).toMatchObject({
+      "--ease-out": "cubic-bezier(0.2,0.8,0.2,1)",
+      "--duration-entrance": "850ms",
+      "--delay-entrance": "250ms",
+      "--delay-entrance-step": "80ms",
+      "--motion-entrance-distance": "24px",
+      "--duration-draw": "1500ms",
+      "--delay-draw": "450ms",
+      "--duration-magnet": "250ms",
+      "--duration-orbit-short": "60s",
+      "--duration-orbit-long": "150s",
+    });
+    expect([MOTION.magnetReachPx, MOTION.magnetPullX, MOTION.magnetPullY]).toEqual([
+      36, 0.16, 0.28,
+    ]);
+  });
 
-    expect(sheet).toMatch(/:root\[data-motion="reduced"\]\{--duration-fast:120ms;/);
-    expect(sheet).toMatch(
-      /@media \(prefers-reduced-motion: reduce\)\{:root\{--duration-fast:120ms;/,
+  it("stop every movement with the level «Fermo» (DEC-051.11)", () => {
+    expect(reducedMotionTokens).toMatchObject({
+      "--duration-fast": "0ms",
+      "--duration-base": "0ms",
+      "--duration-slow": "0ms",
+      "--duration-entrance": "0ms",
+      "--duration-draw": "0ms",
+      "--motion-delay-scale": "0",
+      "--motion-orbit-state": "paused",
+      "--motion-enter-offset": "0px",
+      "--motion-panel-offset": "0px",
+    });
+  });
+
+  it("apply «Fermo» from the level on the root", () => {
+    expect(tokenStylesheet()).toMatch(/:root\[data-motion="reduced"\]\{--duration-fast:0ms;/);
+  });
+
+  it("apply «Fermo» from the system setting until the level is on the root", () => {
+    expect(tokenStylesheet()).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)\{:root:not\(\[data-motion\]\)\{--duration-fast:0ms;/,
     );
   });
 
@@ -67,21 +107,21 @@ describe("tokens", () => {
   });
 });
 
-describe("applyAppearance", () => {
-  it("marks the root with the density and reduced motion", () => {
+describe("appearance", () => {
+  it("marks the root with the density", () => {
     const root = document.createElement("div");
 
-    applyAppearance(root, { density: "compact", reduceMotion: true });
+    applyDensity(root, "compact");
 
-    expect(root.dataset).toMatchObject({ density: "compact", motion: "reduced" });
+    expect(root.dataset["density"]).toBe("compact");
   });
 
-  it("removes the reduced motion mark when the preference is off", () => {
+  it("marks the root with the level of motion, «Scenografico» included", () => {
     const root = document.createElement("div");
-    applyAppearance(root, { density: "normal", reduceMotion: true });
+    applyMotionLevel(root, "reduced");
 
-    applyAppearance(root, { density: "normal", reduceMotion: false });
+    applyMotionLevel(root, "full");
 
-    expect(root.dataset["motion"]).toBeUndefined();
+    expect(root.dataset["motion"]).toBe("full");
   });
 });

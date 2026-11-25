@@ -1,3 +1,4 @@
+import type { PointerPosition } from "../motion/pointer";
 import { constellationColors } from "../tokens";
 
 /** A point of the constellation, in coordinates normalised to the canvas (0–1). */
@@ -27,6 +28,9 @@ const LINK_DISTANCE_SQUARED = 170 * 170;
 const LINE_ALPHA = 0.34;
 const POINT_ALPHA = 0.75;
 const RING_ALPHA = 0.3;
+/** The link of the cursor (handoff, «Movimento»; `sky.js`): to the points within 170 px. */
+const CURSOR_LINE_ALPHA = 0.8;
+const CURSOR_LINE_WIDTH = 1.4;
 const POINT_RADIUS = 1.7;
 const BIG_POINT_RADIUS = 3;
 const FULL_TURN = Math.PI * 2;
@@ -74,13 +78,18 @@ export function movePoints(
   }
 }
 
-/** Draws the constellation in CSS pixels on a context already scaled for the DPR. */
+/**
+ * Draws the constellation in CSS pixels on a context already scaled for the
+ * DPR; with a `cursor`, in the same pixels, the points near it are linked to
+ * it in their color, more opaque the nearer.
+ */
 export function drawConstellation(
   context: CanvasRenderingContext2D,
   points: readonly ConstellationPoint[],
   width: number,
   height: number,
   frame: ConstellationFrame,
+  cursor?: PointerPosition,
 ): void {
   context.clearRect(0, 0, width, height);
   context.lineWidth = 1;
@@ -101,6 +110,7 @@ export function drawConstellation(
       context.stroke();
     }
   }
+  if (cursor) drawCursorLinks(context, points, width, height, frame, cursor);
   points.forEach((point, index) => {
     const x = point.x * width;
     const y = point.y * height;
@@ -116,4 +126,30 @@ export function drawConstellation(
       context.stroke();
     }
   });
+}
+
+function drawCursorLinks(
+  context: CanvasRenderingContext2D,
+  points: readonly ConstellationPoint[],
+  width: number,
+  height: number,
+  frame: ConstellationFrame,
+  cursor: PointerPosition,
+): void {
+  context.lineWidth = CURSOR_LINE_WIDTH;
+  for (const point of points) {
+    const x = point.x * width;
+    const y = point.y * height;
+    const dx = x - cursor.x;
+    const dy = y - cursor.y;
+    const distance = dx * dx + dy * dy;
+    if (distance >= LINK_DISTANCE_SQUARED) continue;
+    const alpha = (1 - distance / LINK_DISTANCE_SQUARED) * CURSOR_LINE_ALPHA * frame.alpha;
+    context.strokeStyle = `rgba(${constellationColors.point},${alpha})`;
+    context.beginPath();
+    context.moveTo(cursor.x, cursor.y);
+    context.lineTo(x, y);
+    context.stroke();
+  }
+  context.lineWidth = 1;
 }

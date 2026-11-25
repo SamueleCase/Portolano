@@ -3,11 +3,12 @@ import { useEffect } from "react";
 /** The "Sfondo animato" preference (ambiguity 19). */
 export type BackgroundMode = "on" | "reduced" | "off";
 
-/** What the screens tell the background. */
+/**
+ * What the screens tell the background. The level of motion is not here: the
+ * animator reads it from `motion/motionLevel.ts`, with preference and system.
+ */
 export interface BackgroundInputs {
   mode: BackgroundMode;
-  /** The "Riduci movimento" preference; the system setting is read apart. */
-  reduceMotion: boolean;
   /** Dialogs open now: the background slows down behind them (ambiguity 4). */
   openDialogs: number;
   /** Whether the active tab is a session rather than the detail. */
@@ -18,13 +19,14 @@ export interface BackgroundInputs {
 
 /**
  * The small API the screens use to drive the background (SPEC-UI §5.2): the
- * preferences, the open dialogs and the work in a session. It knows nothing
+ * preference, the open dialogs and the work in a session. It knows nothing
  * of the stores of the screens.
  */
 export interface BackgroundControl {
   inputs(): BackgroundInputs;
   subscribe(listener: () => void): () => void;
-  setPreferences(preferences: { mode: BackgroundMode; reduceMotion: boolean }): void;
+  /** The "Sfondo animato" preference. */
+  setMode(mode: BackgroundMode): void;
   /** Counts a dialog as open until the returned function is called. */
   openDialog(): () => void;
   setSessionTabActive(active: boolean): void;
@@ -37,7 +39,6 @@ export interface BackgroundControl {
 export function createBackgroundControl(now: () => number = () => performance.now()) {
   let inputs: BackgroundInputs = {
     mode: "on",
-    reduceMotion: false,
     openDialogs: 0,
     sessionTabActive: false,
     lastSessionActivity: Number.NEGATIVE_INFINITY,
@@ -56,8 +57,8 @@ export function createBackgroundControl(now: () => number = () => performance.no
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    setPreferences: (preferences) => {
-      update(preferences);
+    setMode: (mode) => {
+      update({ mode });
     },
     openDialog() {
       update({ openDialogs: inputs.openDialogs + 1 });
