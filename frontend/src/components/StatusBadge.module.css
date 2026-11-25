@@ -63,7 +63,7 @@
   display: none;
 }
 
-/* The counters «1 avviso», «1 nota»: the plain weight of the tags. */
+/* The counters «1 avviso», «1 nota» of «S3» are the same tags, at 600. */
 .count {
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-strong);
 }
