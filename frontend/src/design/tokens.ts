@@ -3,77 +3,126 @@ export const TOOLTIP_DELAY_MS = 500;
 
 /**
  * Design tokens as CSS custom properties (SPEC-UI §5.2), with the values of
- * `docs/ui/inventario.md` §2 (palette 2a) under semantic names (ambiguity 1).
- * The values below AA in inventario §7 are corrected keeping their hue; the
- * pairs the interface uses are checked by `contrast.test.ts`.
+ * the «notte» theme of Organic (restyle handoff, «Token»; DEC-051) under the
+ * semantic names of today (ambiguity 1). The ramps are Organic's; every
+ * semantic color is a step of a ramp, or a blend of two written out as
+ * `#RRGGBB`/`rgba()` because `contrast.test.ts` and `terminalTheme.ts` read
+ * the values as concrete colors. The pairs the interface uses are checked by
+ * `contrast.test.ts`.
  *
  * This is the only place with literal colors and measures: stylesheets use
  * the custom properties.
  */
 export const tokens = {
-  // Surfaces (inventario §2.1, §2.11).
-  "--color-bg": "#1B1A17",
-  "--color-glass-panel": "rgba(58,54,48,.16)",
-  "--color-glass-modal": "rgba(40,37,33,.72)",
-  "--color-popover": "rgba(40,37,33,.92)",
-  "--color-terminal": "#0C0B0A",
-  "--color-terminal-border": "rgba(255,255,255,.08)",
-  "--color-field": "rgba(255,255,255,.07)",
-  "--color-border": "rgba(255,245,225,.16)",
-  // The border of fields, selects and segmented controls: `--color-border`
-  // is 1.6:1 on a panel, under the 3:1 of WCAG 1.4.11 (inventario §7).
-  "--color-border-control": "rgba(255,245,225,.42)",
-  "--color-hover": "#2A2723",
-  "--color-active": "#24382E",
-  "--color-overlay-panel": "rgba(0,0,0,.4)",
-  "--color-overlay-dialog": "rgba(0,0,0,.45)",
-  "--color-surface-inset": "rgba(255,255,255,.04)",
-  "--color-surface-subtle": "rgba(255,255,255,.05)",
-  "--color-surface-raised": "rgba(255,255,255,.08)",
-  "--color-surface-chip": "rgba(255,255,255,.1)",
-  "--color-track": "rgba(255,255,255,.12)",
-  // The track of a switched-off toggle: `.16` is 1.7:1 on a dialog.
-  "--color-toggle-track-off": "rgba(255,255,255,.34)",
-  // The track of a switched-on toggle tells the state: the accent fill of the
-  // buttons (#2B7454) is 2.9:1 on a panel, the mock accent reaches 3:1.
-  "--color-toggle-track-on": "#2F7D5B",
-  "--color-toggle-knob-on": "#F5F1E8",
-  "--color-toggle-knob-off": "#CFC9BD",
-  "--color-skipped": "rgba(255,255,255,.25)",
-  "--color-skipped-marker": "rgba(255,255,255,.35)",
+  // The ramps of Organic (`design/_ds/organic-…/styles.css`), on one shared
+  // lightness scale: the same step of each ramp has the same visual value.
+  "--color-neutral-100": "#F9F4ED",
+  "--color-neutral-200": "#EEE7DB",
+  "--color-neutral-300": "#DCD3C4",
+  "--color-neutral-400": "#C0B6A5",
+  "--color-neutral-500": "#A19786",
+  "--color-neutral-600": "#82796A",
+  "--color-neutral-700": "#645C50",
+  "--color-neutral-800": "#474238",
+  "--color-neutral-900": "#2E2B25",
+  "--color-accent-100": "#FFF2EB",
+  "--color-accent-200": "#FFE1D0",
+  "--color-accent-300": "#FFC6A5",
+  "--color-accent-400": "#F6A06B",
+  "--color-accent-500": "#D67F48",
+  "--color-accent-600": "#B2622D",
+  "--color-accent-700": "#8C491A",
+  "--color-accent-800": "#643312",
+  "--color-accent-900": "#402310",
+  "--color-accent-2-100": "#F0FAE1",
+  "--color-accent-2-200": "#E1EECC",
+  "--color-accent-2-300": "#CCDBB2",
+  "--color-accent-2-400": "#AEBF92",
+  "--color-accent-2-500": "#8FA073",
+  "--color-accent-2-600": "#728157",
+  "--color-accent-2-700": "#56633F",
+  "--color-accent-2-800": "#3D472B",
+  "--color-accent-2-900": "#272E1B",
 
-  // Text (inventario §2.2: the DS scheme, secondary is the lighter one).
-  "--color-text-primary": "#EDE9E1",
-  "--color-text-secondary": "#CFC9BD",
-  "--color-text-muted": "#A8A297",
-  "--color-text-on-accent": "#F5F1E8",
-  "--color-text-on-error": "#1B0F0D",
+  // Surfaces: the ground is neutral-900, cards and dialogs the full surface
+  // neutral-800; the menu lets the constellation through (84%, blur 10 px).
+  "--color-bg": "#2E2B25",
+  "--color-surface": "#474238",
+  "--color-glass-panel": "rgba(71,66,56,.84)",
+  "--color-glass-modal": "#474238",
+  "--color-popover": "#474238",
+  // `color-mix(in srgb, #2e2b25 55%, black)`, the terminal and the command.
+  "--color-terminal": "#191814",
+  // `color-mix(in srgb, #f9f4ed 18%, transparent)`, Organic's divider.
+  "--color-divider": "rgba(249,244,237,.18)",
+  "--color-terminal-border": "rgba(249,244,237,.18)",
+  "--color-border": "rgba(249,244,237,.18)",
+  // Fields sit on the ground color, as in the editor of the tables.
+  "--color-field": "#2E2B25",
+  // The border of fields, selects and segmented controls: the divider is
+  // 1.6:1 on the surface, under the 3:1 of WCAG 1.4.11; neutral-500 is 3.5:1.
+  "--color-border-control": "#A19786",
+  // `color-mix(in srgb, #f9f4ed 7%, #474238)`: Organic's hover on the surface.
+  "--color-hover": "#534E45",
+  // The selected entry of the menu: neutral-700, with `--color-text-selected`.
+  "--color-active": "#645C50",
+  "--color-overlay-panel": "rgba(46,43,37,.4)",
+  // `color-mix(in srgb, #2e2b25 50%, transparent)`, Organic's backdrop.
+  "--color-overlay-dialog": "rgba(46,43,37,.5)",
+  // Tints of the text color, as Organic's hover (7%) and press (14%).
+  "--color-surface-inset": "rgba(249,244,237,.04)",
+  "--color-surface-subtle": "rgba(249,244,237,.05)",
+  "--color-surface-raised": "rgba(249,244,237,.08)",
+  "--color-surface-chip": "rgba(249,244,237,.1)",
+  "--color-track": "rgba(249,244,237,.12)",
+  // A switched-off toggle: neutral-500, 3.5:1 on the surface (DEC-051.15).
+  "--color-toggle-track-off": "#A19786",
+  "--color-toggle-track-on": "#F6A06B",
+  "--color-toggle-knob-on": "#2E2B25",
+  // The tables draw the knob in neutral-200, 2.4:1 on neutral-500: the ground
+  // color reaches 4.9:1 and matches the knob of the switched-on toggle.
+  "--color-toggle-knob-off": "#2E2B25",
+  "--color-skipped": "rgba(249,244,237,.25)",
+  "--color-skipped-marker": "rgba(249,244,237,.35)",
 
-  // Accent (inventario §2.3). The fill is darker than `#2F7D5B` (4.43:1 with
-  // the text on it) and its hover darker still, not lighter (3.43:1).
-  "--color-accent": "#2B7454",
-  "--color-accent-hover": "#25664A",
-  "--color-accent-text": "#7FC2A0",
+  // Text. Never neutral-400: it was corrected in review as hard to read.
+  "--color-text-primary": "#F9F4ED",
+  "--color-text-secondary": "#EEE7DB",
+  "--color-text-muted": "#DCD3C4",
+  "--color-text-selected": "#FFE1D0",
+  "--color-text-on-accent": "#2E2B25",
+  "--color-text-on-error": "#2E2B25",
 
-  // Semantic colors (inventario §2.4). `--color-error` stays for fills,
-  // borders and markers; text uses `--color-error-text` (4.2:1 on a field).
-  "--color-ok": "#9BD06E",
-  "--color-warn": "#E0A84B",
-  "--color-error": "#E5695F",
-  "--color-error-hover": "#EE8279",
-  "--color-error-text": "#EE8279",
-  "--color-info": "#7FB2D9",
+  // Accent: terracotta accent-400; the hover goes one step darker, as
+  // Organic's, but to accent-500 (4.7:1 with the text on it) instead of
+  // accent-600 (3.1:1). The second accent is the sage accent-2-400.
+  "--color-accent": "#F6A06B",
+  "--color-accent-hover": "#D67F48",
+  "--color-accent-text": "#F6A06B",
+  "--color-accent-2": "#AEBF92",
 
-  // Node types and protocols (inventario §2.5). The unsupported color is
-  // for icons; its text needs a lighter shade (4.46:1 on a panel).
-  "--color-node-ssh": "#7FC2A0",
-  "--color-node-rdp": "#7FA6D9",
-  "--color-node-credential": "#D9B45F",
-  "--color-node-folder": "#A8A297",
-  "--color-node-unsupported": "#8A8479",
-  "--color-text-unsupported": "#A39D92",
+  // States (DEC-051.5): sage for connected and no problem, terracotta for
+  // warnings, a neutral for notes. Organic has no red: the one red of errors
+  // and destructive actions is light enough for 4.7:1 on the surface and
+  // the ground, and to carry the ground color as its text (6.7:1).
+  "--color-ok": "#AEBF92",
+  "--color-warn": "#F6A06B",
+  "--color-error": "#FF9494",
+  "--color-error-hover": "#F07F82",
+  "--color-error-text": "#FF9494",
+  "--color-info": "#EEE7DB",
 
-  // The colors a node can take (ambiguity 15).
+  // Node types and protocols. The unsupported color is for icons; its text
+  // is the muted one.
+  "--color-node-ssh": "#AEBF92",
+  "--color-node-rdp": "#FFC6A5",
+  "--color-node-credential": "#EEE7DB",
+  "--color-node-folder": "#DCD3C4",
+  "--color-node-unsupported": "#A19786",
+  "--color-text-unsupported": "#DCD3C4",
+
+  // The colors a node can take (ambiguity 15). They are the values written
+  // in the documents, so they change with the color picker (phase 6).
   "--color-swatch-1": "#7FC2A0",
   "--color-swatch-2": "#7FA6D9",
   "--color-swatch-3": "#D9B45F",
@@ -81,8 +130,10 @@ export const tokens = {
   "--color-swatch-5": "#B79FD9",
   "--color-swatch-6": "#A8A297",
 
-  // Typography (inventario §2.7).
-  "--font-ui": "'Hanken Grotesk', system-ui, sans-serif",
+  // Typography: Figtree for the text, Caprasimo for the titles (Organic),
+  // IBM Plex Mono for terminal, command and XML (DEC-051.2).
+  "--font-ui": "'Figtree', system-ui, sans-serif",
+  "--font-heading": "'Caprasimo', system-ui, sans-serif",
   "--font-mono": "'IBM Plex Mono', ui-monospace, monospace",
   "--font-size-hero": "64px",
   "--font-size-tile": "34px",
@@ -106,8 +157,13 @@ export const tokens = {
   "--font-size-small": "11px",
   "--font-size-chevron": "10px",
   "--font-weight-regular": "400",
-  "--font-weight-medium": "500",
+  // Figtree ships in 400, 600 and 700: the medium weight takes the 600 so it
+  // stays heavier than the text, instead of falling back to the 400.
+  "--font-weight-medium": "600",
   "--font-weight-strong": "600",
+  "--font-weight-bold": "700",
+  "--font-weight-heading": "400",
+  "--line-height-heading": "1.12",
   "--line-height-tight": "1",
   "--line-height-default": "1.4",
   "--line-height-message": "1.45",
@@ -115,6 +171,7 @@ export const tokens = {
   "--line-height-lead": "1.55",
   "--line-height-code": "1.6",
   "--line-height-terminal": "1.65",
+  "--tracking-heading": "-.015em",
   "--tracking-hero": "-.04em",
   "--tracking-tile": "-.03em",
   "--tracking-title": "-.02em",
@@ -123,15 +180,15 @@ export const tokens = {
   "--tracking-password": ".2em",
   "--tracking-handle": "-2px",
 
-  // Spacing: the DS scale (inventario §2.8) ...
-  "--space-1": "4px",
-  "--space-2": "8px",
-  "--space-3": "12px",
-  "--space-4": "16px",
-  "--space-5": "20px",
-  "--space-6": "24px",
-  "--space-7": "32px",
-  "--space-8": "48px",
+  // Spacing: the scale of Organic (steps of 4.4 px; 5 and 7 fill its gaps) ...
+  "--space-1": "4.4px",
+  "--space-2": "8.8px",
+  "--space-3": "13.2px",
+  "--space-4": "17.6px",
+  "--space-5": "22px",
+  "--space-6": "26.4px",
+  "--space-7": "30.8px",
+  "--space-8": "35.2px",
   // ... and the off-scale values the mock uses, reproduced exactly.
   "--space-fine-1": "1px",
   "--space-fine-2": "2px",
@@ -171,10 +228,11 @@ export const tokens = {
   "--size-icon-editor": "22px",
   "--size-icon-detail": "26px",
   "--stroke-logo": "4",
-  "--stroke-icon": "1.8",
-  "--stroke-icon-tile": "1.6",
-  "--stroke-icon-badge": "2",
-  "--stroke-icon-large": "1.5",
+  // Lucide at the 2.75 of Organic; the other strokes keep their ratio to it.
+  "--stroke-icon": "2.75",
+  "--stroke-icon-tile": "2.44",
+  "--stroke-icon-badge": "3.06",
+  "--stroke-icon-large": "2.29",
   "--size-spinner": "12px",
   "--size-swatch": "20px",
   "--size-toggle-width": "34px",
@@ -230,28 +288,41 @@ export const tokens = {
   "--border-width-strong": "1.5px",
   "--border-width-focus": "2px",
 
-  // Radii (inventario §2.9; 14 px is `--radius-panel`, ambiguity 2).
-  "--radius-line": "2px",
-  "--radius-route": "3px",
-  "--radius-tiny": "4px",
-  "--radius-bar": "6px",
-  "--radius-segment": "7px",
-  "--radius-small": "8px",
-  "--radius-row": "9px",
-  "--radius-control": "10px",
-  "--radius-card": "12px",
-  "--radius-panel": "14px",
-  "--radius-surface": "18px",
+  // Radii: the scale of Organic, and its rounded frame of cards and dialogs
+  // (radius-lg × 1.15, about 32 px) ...
+  "--radius-sm": "8px",
+  "--radius-md": "16px",
+  "--radius-lg": "28px",
+  "--radius-xl": "calc(var(--radius-lg) * 1.15)",
   "--radius-pill": "999px",
   "--radius-round": "50%",
+  // ... which the radii of today follow by use: lines, bars, rows and
+  // controls are pills; small marks 8 px; inner cards, menus and toasts
+  // 16 px; inner panels and the terminal 28 px; panels and dialogs the frame.
+  "--radius-line": "var(--radius-pill)",
+  "--radius-route": "var(--radius-pill)",
+  "--radius-tiny": "var(--radius-sm)",
+  "--radius-bar": "var(--radius-pill)",
+  "--radius-segment": "var(--radius-pill)",
+  "--radius-small": "var(--radius-sm)",
+  "--radius-row": "var(--radius-pill)",
+  "--radius-control": "var(--radius-pill)",
+  "--radius-card": "var(--radius-md)",
+  "--radius-panel": "var(--radius-lg)",
+  "--radius-surface": "var(--radius-xl)",
 
-  // Shadows, glass and opacity (inventario §2.10–2.12).
-  "--shadow-edge": "inset 0 1px 0 rgba(255,255,255,.08)",
-  "--shadow-modal": "0 24px 60px rgba(0,0,0,.4)",
-  "--shadow-drag": "0 8px 24px rgba(0,0,0,.35)",
+  // Shadows of Organic, on the ground color at 14, 16 and 22% ...
+  "--shadow-sm": "0 1px 2px rgba(46,43,37,.14)",
+  "--shadow-md": "0 3px 10px rgba(46,43,37,.16)",
+  "--shadow-lg": "0 12px 32px rgba(46,43,37,.22)",
+  // ... which the shadows of today follow by size.
+  "--shadow-edge": "var(--shadow-sm)",
+  "--shadow-modal": "var(--shadow-lg)",
+  "--shadow-drag": "var(--shadow-md)",
   "--shadow-drop-target": "inset 0 2px 0 var(--color-accent-text)",
-  "--blur-panel": "blur(6px) saturate(140%)",
-  "--blur-modal": "blur(18px)",
+  // Glass and opacity: the menu blurs what is behind it by 10 px.
+  "--blur-panel": "blur(10px)",
+  "--blur-modal": "blur(10px)",
   "--opacity-disabled": ".45",
   "--opacity-dragging": ".45",
 
@@ -262,6 +333,7 @@ export const tokens = {
   "--duration-spinner": "800ms",
   "--delay-tooltip": `${TOOLTIP_DELAY_MS}ms`,
   "--ease-spring": "cubic-bezier(.34,1.56,.64,1)",
+  // The common curve of the restyle (handoff, «Movimento»).
   "--ease-out": "cubic-bezier(.2,.8,.2,1)",
   "--motion-enter-scale": ".96",
   "--motion-press-scale": ".96",
@@ -305,10 +377,13 @@ export const reducedMotionTokens = {
   "--motion-lift-rotation": "0deg",
 } as const satisfies Partial<Record<TokenName, string>>;
 
-/** The colors of the background constellation, as RGB channels (§2.6). */
+/**
+ * The colors of the background constellation, as RGB channels: lines in
+ * neutral-300, points in accent-2-400 (handoff, «Movimento»).
+ */
 export const constellationColors = {
-  line: "201,195,182",
-  point: "127,194,160",
+  line: "220,211,196",
+  point: "174,191,146",
 } as const;
 
 function declarations(values: Readonly<Record<string, string>>): string {

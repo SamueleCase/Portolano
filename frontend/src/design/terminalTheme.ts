@@ -4,8 +4,10 @@ import { tokens } from "./tokens";
 
 /**
  * The look of the terminal from the tokens (inventario §4.26 `TerminalView`,
- * ambiguity 24): opaque, IBM Plex Mono 13/1.65, text in the secondary color,
- * cursor and selection in the accent.
+ * ambiguity 24): opaque on the dark ground of the «notte» theme, IBM Plex
+ * Mono 13/1.65, text in the secondary color, cursor and selection in the
+ * accent. Organic has three hues only: bright green and cyan take other steps
+ * of the sage ramp, so that neither reads as the plain text or as green.
  */
 export const terminalOptions: ITerminalOptions = {
   fontFamily: tokens["--font-mono"],
@@ -20,11 +22,11 @@ export const terminalOptions: ITerminalOptions = {
     cursorAccent: tokens["--color-terminal"],
     selectionBackground: tokens["--color-active"],
     green: tokens["--color-node-ssh"],
-    brightGreen: tokens["--color-ok"],
+    brightGreen: tokens["--color-accent-2-300"],
     yellow: tokens["--color-warn"],
     red: tokens["--color-error"],
     brightRed: tokens["--color-error-hover"],
     blue: tokens["--color-node-rdp"],
-    cyan: tokens["--color-info"],
+    cyan: tokens["--color-accent-2-200"],
   },
 };

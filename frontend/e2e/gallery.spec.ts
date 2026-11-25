@@ -83,14 +83,18 @@ test.describe("the component gallery", () => {
     await page.screenshot({ path: `${SHOTS}/overlay-tooltip.png`, animations: "disabled" });
   });
 
-  test("draws the figures of Hanken Grotesk all with the same width (ambiguity 22)", async ({
+  test("draws the tabular figures of Figtree all with the same width (ambiguity 22)", async ({
     page,
   }) => {
     await openGallery(page);
 
-    const widths = await page.evaluate(() => {
+    const widths = await page.evaluate(async () => {
+      // Figtree's own figures are proportional: the components that align
+      // numbers ask for `tabular-nums`, which the shipped files carry.
+      await document.fonts.load("600 34px Figtree");
       const probe = document.createElement("span");
-      probe.style.font = "600 34px 'Hanken Grotesk'";
+      probe.style.font = "600 34px Figtree";
+      probe.style.fontVariantNumeric = "tabular-nums";
       probe.style.position = "absolute";
       document.body.append(probe);
       const width = (text: string) => {

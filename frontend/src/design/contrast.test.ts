@@ -25,12 +25,8 @@ describe("contrast", () => {
     });
   });
 
-  it("reproduces the ratio of the panel text measured in the inventory", () => {
-    // inventario §7: `--tx` on a panel is 13.68:1.
-    expect(ratioOf(["--color-text-primary"], ["--color-bg", "--color-glass-panel"])).toBeCloseTo(
-      13.68,
-      1,
-    );
+  it("reproduces the ratio of the switched-off toggle measured in DEC-051.15", () => {
+    expect(ratioOf(["--color-toggle-track-off"], ["--color-surface"])).toBeCloseTo(3.5, 1);
   });
 
   it.each(contrastPairs.map((pair) => [pair.usage, pair] as const))(

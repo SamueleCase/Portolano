@@ -127,13 +127,15 @@ test.describe("the main window", () => {
     await documentTree(page);
 
     const loaded = await page.evaluate(async () => {
+      // No title of today's window uses Caprasimo yet: load it as one would.
+      await document.fonts.load("400 20px Caprasimo");
       await document.fonts.ready;
       return [...document.fonts]
         .filter((face) => face.status === "loaded")
         .map((face) => face.family.replaceAll(/["']/g, ""));
     });
 
-    expect(loaded).toEqual(expect.arrayContaining(["Hanken Grotesk", "IBM Plex Mono"]));
+    expect(loaded).toEqual(expect.arrayContaining(["Figtree", "Caprasimo", "IBM Plex Mono"]));
   });
 
   test("connects to an SSH connection in a tab with its terminal", async ({ page }) => {

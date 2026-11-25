@@ -16,23 +16,28 @@ export interface ContrastPair {
   surface: readonly TokenName[];
 }
 
-/** The surfaces of the window, from the opaque bottom up (inventario §7). */
+/**
+ * The surfaces of the window on the «notte» theme, from the opaque bottom up.
+ * The menu is translucent over the constellation, whose lines and points are
+ * lighter than the ground: it is checked as the full surface, the lightest
+ * it can get under the blur.
+ */
 export const surfaces = {
-  panel: ["--color-bg", "--color-glass-panel"],
-  dialog: ["--color-bg", "--color-glass-modal"],
-  popover: ["--color-bg", "--color-popover"],
-  fieldOnPanel: ["--color-bg", "--color-glass-panel", "--color-field"],
-  fieldOnDialog: ["--color-bg", "--color-glass-modal", "--color-field"],
-  toggleOffOnPanel: ["--color-bg", "--color-glass-panel", "--color-toggle-track-off"],
-  toggleOffOnDialog: ["--color-bg", "--color-glass-modal", "--color-toggle-track-off"],
+  ground: ["--color-bg"],
+  surface: ["--color-surface"],
+  menu: ["--color-surface"],
+  dialog: ["--color-glass-modal"],
+  popover: ["--color-popover"],
+  field: ["--color-surface", "--color-field"],
   hover: ["--color-hover"],
-  active: ["--color-active"],
+  selection: ["--color-active"],
   terminal: ["--color-terminal"],
   accent: ["--color-accent"],
-  toggleOn: ["--color-toggle-track-on"],
   accentHover: ["--color-accent-hover"],
   error: ["--color-error"],
   errorHover: ["--color-error-hover"],
+  toggleOn: ["--color-toggle-track-on"],
+  toggleOff: ["--color-toggle-track-off"],
 } as const satisfies Record<string, readonly TokenName[]>;
 
 type SurfaceName = keyof typeof surfaces;
@@ -52,43 +57,64 @@ function on(
   }));
 }
 
+/** Where any text of the theme can sit. */
 const textSurfaces: readonly SurfaceName[] = [
-  "panel",
+  "ground",
+  "surface",
+  "menu",
   "dialog",
   "popover",
-  "fieldOnPanel",
-  "fieldOnDialog",
-  "hover",
-  "active",
+  "field",
   "terminal",
 ];
 
-/** Every foreground/surface pair the components use. */
+/**
+ * A hovered row lights up the surface: only the neutral texts stay on it.
+ * The selected entry is neutral-700, where the theme writes in accent-200 or
+ * the primary text (handoff, «Usi ricorrenti»).
+ */
+const neutralTextSurfaces: readonly SurfaceName[] = [...textSurfaces, "hover"];
+
+/** Every foreground/surface pair of the theme. */
 export const contrastPairs: readonly ContrastPair[] = [
-  ...on("testo principale", "text", "--color-text-primary", textSurfaces),
-  ...on("testo secondario", "text", "--color-text-secondary", textSurfaces),
-  ...on("testo attenuato, etichette e segnaposto", "text", "--color-text-muted", textSurfaces),
+  ...on("testo principale", "text", "--color-text-primary", [...neutralTextSurfaces, "selection"]),
+  ...on("testo secondario", "text", "--color-text-secondary", [
+    ...neutralTextSurfaces,
+    "selection",
+  ]),
+  ...on(
+    "testo attenuato, etichette e segnaposto",
+    "text",
+    "--color-text-muted",
+    neutralTextSurfaces,
+  ),
+  ...on("testo della voce selezionata", "text", "--color-text-selected", ["selection"]),
   ...on("testo d'accento e link", "text", "--color-accent-text", textSurfaces),
   ...on("testo su accento", "text", "--color-text-on-accent", ["accent", "accentHover"]),
   ...on("testo d'errore", "text", "--color-error-text", textSurfaces),
   ...on("testo sul bottone distruttivo", "text", "--color-text-on-error", ["error", "errorHover"]),
-  ...on("avviso", "text", "--color-warn", ["panel", "dialog", "fieldOnPanel", "fieldOnDialog"]),
-  ...on("successo", "text", "--color-ok", ["panel", "dialog", "fieldOnPanel", "fieldOnDialog"]),
-  ...on("nota", "text", "--color-info", ["panel", "dialog", "fieldOnPanel", "fieldOnDialog"]),
-  ...on("testo non supportato", "text", "--color-text-unsupported", ["panel", "hover", "active"]),
-  ...on(
-    "bordo dei campi",
-    "control",
-    ["--color-field", "--color-border-control"],
-    ["panel", "dialog"],
-  ),
-  ...on("binario del toggle spento", "control", "--color-toggle-track-off", ["panel", "dialog"]),
-  ...on("pomello del toggle spento", "control", "--color-toggle-knob-off", [
-    "toggleOffOnPanel",
-    "toggleOffOnDialog",
+  ...on("avviso", "text", "--color-warn", textSurfaces),
+  ...on("successo", "text", "--color-ok", textSurfaces),
+  ...on("nota", "text", "--color-info", textSurfaces),
+  ...on("testo non supportato", "text", "--color-text-unsupported", ["menu", "hover"]),
+  ...on("bordo dei campi", "control", ["--color-field", "--color-border-control"], ["surface"]),
+  ...on("binario dell'interruttore spento", "control", "--color-toggle-track-off", [
+    "surface",
+    "menu",
+    "dialog",
   ]),
-  ...on("binario del toggle acceso", "control", "--color-toggle-track-on", ["panel", "dialog"]),
-  ...on("pomello del toggle acceso", "control", "--color-toggle-knob-on", ["toggleOn"]),
-  ...on("anello del fuoco", "control", "--color-accent-text", ["panel", "dialog", "active"]),
-  ...on("icona non supportato", "control", "--color-node-unsupported", ["panel", "fieldOnPanel"]),
+  ...on("pomello dell'interruttore spento", "control", "--color-toggle-knob-off", ["toggleOff"]),
+  ...on("binario dell'interruttore acceso", "control", "--color-toggle-track-on", [
+    "surface",
+    "menu",
+    "dialog",
+  ]),
+  ...on("pomello dell'interruttore acceso", "control", "--color-toggle-knob-on", ["toggleOn"]),
+  ...on("anello del fuoco", "control", "--color-accent", [
+    "ground",
+    "surface",
+    "field",
+    "selection",
+  ]),
+  ...on("icona non supportato", "control", "--color-node-unsupported", ["menu", "field"]),
 ];
