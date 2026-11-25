@@ -213,8 +213,13 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 - **Fasi 3 e 7**: il rosso d'errore e la salvia si confondono per i deuteranopi (ΔE ≈ 1.7 in simulazione). Lo
   stato non deve mai stare nel solo colore: testo o icona accanto a pallini, bordi dei campi, toast (SPEC-UI §1.6).
 - **Fase 6**: campioni dei nodi (`--color-swatch-*`), `ColorPicker.test` e nomi dei campioni (stringhe nuove).
-- **Fase 9**: SPEC-UI cita ancora Hanken Grotesk (§2.1, §5.2, §6 ambiguità 22).
-- **Stringhe da portare all'utente**: didascalia «Raggi e ombre» nella sezione Fondamenti della galleria.
+- **Fase 9**: SPEC-UI cita ancora Hanken Grotesk (§2.1, §5.2, §6 ambiguità 22); campi a 13.5 px e 38 px contro i
+  14 px e 36 px di Organic (token globali `--font-size-base`, `--size-control`); token senza uso da togliere
+  (`--font-size-button*`, `--size-toggle-*`, `--width-dialog-small`).
+- **Fasi 3–7**: `GroupHeader` senza `number` mostra il solo trattino: chi ridisegna una scheda passa i numeri; le
+  `Card` piene dentro superfici dello stesso colore si distinguono poco, da rivedere quando si rifà la struttura.
+- **Stringhe da portare all'utente**: didascalie della galleria «Raggi e ombre», «Vetro del menu», «Cornice ad
+  angolo», «Etichetta numerata».
 
 ## 8. Registro
 
