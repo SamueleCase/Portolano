@@ -92,6 +92,13 @@
   margin-top: var(--space-fine-6);
 }
 
+/* As «S5 Dialoghi»: the last button, the default action, on the right and
+   the others on the left; a lone button stays on the right. Only the layout
+   moves: the order of the DOM, and so of Tab, stays. */
+.footer > :last-child:not(:only-child) {
+  margin-left: auto;
+}
+
 @keyframes fade {
   from {
     opacity: 0;
