@@ -15,6 +15,16 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it("keeps its name with the arrow of «Connetti»", () => {
+    render(
+      <Button variant="primary" size="hero" arrow>
+        Connetti
+      </Button>,
+    );
+
+    expect(screen.getByRole("button")).toHaveAccessibleName("Connetti");
+  });
+
   it("is a plain button, never a submit", () => {
     render(<Button>Annulla</Button>);
 

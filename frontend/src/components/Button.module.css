@@ -1,17 +1,19 @@
+/* Organic's `.btn` on the rounded frame: a pill with its text in Caprasimo
+   (handoff, «Bottone primario»; «Annulla», «Sfoglia…» in the tables). */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-fine-6);
-  padding: var(--space-2) var(--space-fine-14);
-  border: 0;
+  padding: var(--space-2) var(--space-action-inline);
+  border: var(--border-width) solid transparent;
   border-radius: var(--radius-control);
-  background: var(--color-field);
+  background: transparent;
   color: var(--color-text-primary);
-  font-family: var(--font-ui);
-  font-size: var(--font-size-button);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-default);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-action);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-action);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -20,17 +22,19 @@
     transform var(--duration-fast) var(--ease-spring);
 }
 
+.secondary,
+.toolbar {
+  border-color: var(--color-border);
+}
+
 .secondary:hover,
-.toolbar:hover,
-.ghost:hover {
-  background: var(--color-active);
+.toolbar:hover {
+  background: var(--color-hover);
 }
 
 .primary {
-  padding: var(--space-2) var(--space-4);
   background: var(--color-accent);
   color: var(--color-text-on-accent);
-  font-weight: var(--font-weight-strong);
 }
 
 .primary:hover {
@@ -41,31 +45,27 @@
   transform: scale(var(--motion-press-scale));
 }
 
-.toolbar {
-  padding: var(--space-2) var(--space-fine-13);
-}
-
 .ghost {
-  background: transparent;
-  color: var(--color-text-secondary);
+  padding-inline: var(--space-1);
+  color: var(--color-accent-text);
 }
 
+.ghost:hover {
+  background: var(--color-hover);
+}
+
+/* "+ Proprietà" of «2a Editor»: a dashed outline on neutral-500. */
 .add {
-  padding: var(--space-fine-7) var(--space-3);
-  border: var(--border-width) dashed var(--color-border);
-  background: transparent;
-  color: var(--color-text-secondary);
+  border: var(--border-width-strong) dashed var(--color-border-control);
 }
 
 .add:hover {
-  background: var(--color-field);
+  background: var(--color-hover);
 }
 
 .danger {
-  padding: var(--space-2) var(--space-4);
   background: var(--color-error);
   color: var(--color-text-on-error);
-  font-weight: var(--font-weight-strong);
 }
 
 .danger:hover {
@@ -73,38 +73,54 @@
 }
 
 .dangerText {
-  background: transparent;
   color: var(--color-error-text);
 }
 
 .dangerText:hover {
-  background: var(--color-surface-raised);
+  background: var(--color-hover);
 }
 
+/* A tag-like action inside a field, as «Cambia…» of «2a Editor». */
 .small {
-  padding: var(--space-fine-6) var(--space-3);
-  background: var(--color-surface-chip);
+  padding: var(--space-fine-5) var(--space-fine-12);
+  background: var(--color-active);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-label);
 }
 
+/* The hover of the rows of the index: an inner ring of 2 px in sage. */
 .small:hover {
-  background: var(--color-active);
+  box-shadow: inset 0 0 0 var(--border-width-focus) var(--color-accent-2);
 }
 
 .wide {
-  padding-inline: var(--space-fine-18);
+  padding-inline: var(--space-fine-26);
 }
 
 .large {
-  padding: var(--space-fine-10) var(--space-fine-18);
-  font-size: var(--font-size-button-large);
+  padding: var(--space-fine-10) var(--space-fine-22);
+}
+
+/* «Connetti» of the detail card: the whole width, 17 px, the arrow on the right. */
+.hero {
+  width: 100%;
+  gap: var(--space-fine-10);
+  padding: var(--space-fine-12);
+  font-size: var(--font-size-action-hero);
+}
+
+.arrow {
+  width: var(--size-icon-action);
+  height: var(--size-icon-action);
+  stroke-width: var(--stroke-icon);
 }
 
 /* Ambiguity 7: the disabled button of the DS. */
 .disabled,
 .disabled:hover {
   background: var(--color-field);
+  box-shadow: none;
   color: var(--color-text-muted);
-  font-weight: var(--font-weight-strong);
   cursor: not-allowed;
   transform: none;
 }
