@@ -997,6 +997,11 @@ Il restyle è descritto in `design_handoff_portolano_restyle/README.md` (il **ha
     in ricerca «N risultato su M» (singolare e plurale); il marchio «Portolano» con la maiuscola; le didascalie della
     galleria «Raggi e ombre», «Vetro del menu», «Cornice ad angolo», «Etichetta numerata», «Movimento», «Ingresso in
     sequenza», «Orbite», «Bottone magnetico», «Linea che si disegna», «Contatore di caricamento», «Luce del cursore».
+19. **Caricamento, precisazione di DEC-051.7** (decisa dal PM, mandato 8): il contatore segue stato → documento →
+    stato aggiornato; l'albero continua a mostrare il suo scheletro, perché attenderlo prima di montare la finestra
+    raddoppierebbe la chiamata `tree` e toglierebbe lo scheletro. La schermata compare all'avvio e all'apertura o
+    creazione di un documento dal primo avvio; dalla finestra principale resta lo spinner di oggi, perché sostituire
+    la finestra chiuderebbe le sessioni aperte.
 
 ### DEC-006 – Conflitti fra documenti già risolti dalla SPEC (nessuna domanda)
 - `CredentialMode` assente → `Inherit` (SPEC §8.3), non `none` come in `royal-format.md` §5.1.
