@@ -1,0 +1,13 @@
+/* The states of the orbit map, side by side, each in a box of the size of
+   the column of a small window. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-map-specimen-width), 1fr));
+  gap: var(--space-5);
+}
+
+.box {
+  display: flex;
+  width: var(--size-map-specimen-width);
+  height: var(--size-map-specimen-height);
+}

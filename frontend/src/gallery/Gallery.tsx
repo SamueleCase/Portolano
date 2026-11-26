@@ -24,6 +24,7 @@ import { FieldsSection } from "./sections/FieldsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { ImportValidationSection } from "./sections/ImportValidationSection";
 import { ListsSection } from "./sections/ListsSection";
+import { MapSection } from "./sections/MapSection";
 import { MotionSection } from "./sections/MotionSection";
 import { NavigationSection } from "./sections/NavigationSection";
 import { OverlaysSection } from "./sections/OverlaysSection";
@@ -131,6 +132,10 @@ export function Gallery({ options }: { options: GalleryOptions }) {
                 {/* The motion section has no title of its own yet (a new string). */}
                 <a href="#motion">{texts.preferences.groups.appearance}</a>
               </li>
+              <li>
+                {/* Nor has the map («Carta», a new string): the name of its region. */}
+                <a href="#map">{texts.tree.label}</a>
+              </li>
             </ul>
           </nav>
         </GlassPanel>
@@ -139,6 +144,7 @@ export function Gallery({ options }: { options: GalleryOptions }) {
             <Section key={id} />
           ))}
           <MotionSection />
+          <MapSection />
         </main>
       </div>
     </>
