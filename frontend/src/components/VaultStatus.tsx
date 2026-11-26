@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { plural } from "../i18n/format";
 import { texts } from "../i18n/it";
 import { LockIcon } from "./icons/LockIcon";
@@ -14,18 +16,26 @@ interface VaultStatusProps {
   nodeCount?: number | undefined;
   /** Opens the unlock dialog; only offered for a locked file vault. */
   onUnlock: () => void;
+  /** The tools on the right of the count, as "Valida" and "Preferenze" of the index. */
+  children?: ReactNode;
 }
 
 /**
  * The footer of the index (inventario §5.1, ambiguity 20; «2a Finestra
  * principale»): "Portachiavi di sistema" without state for the Keychain; for
  * the file vault its state, clickable to unlock while locked, with the file
- * name in the tooltip. The nodes of the document are counted under it.
+ * name in the tooltip. The state takes a line of its own; under it the count
+ * of the nodes of the document and, on its right, the tools passed in.
  */
-export function VaultStatus({ vault, nodeCount, onUnlock }: VaultStatusProps) {
+export function VaultStatus({ vault, nodeCount, onUnlock, children }: VaultStatusProps) {
   const t = texts.components.vault;
-  const count = nodeCount !== undefined && (
-    <span className={styles.count}>{plural(nodeCount, t.nodes)}</span>
+  const count = (
+    <span className={styles.below}>
+      {nodeCount !== undefined && (
+        <span className={styles.count}>{plural(nodeCount, t.nodes)}</span>
+      )}
+      {children}
+    </span>
   );
   if (vault.backend === "keychain") {
     return (

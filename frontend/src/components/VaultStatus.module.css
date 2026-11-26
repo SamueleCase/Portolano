@@ -1,13 +1,13 @@
 /* The vault at the bottom of the index («2a Finestra principale»): its state
-   in 12 px, 600, and the count of the nodes under it. */
+   on one line, 12 px/600; under it the count of the nodes and, on the right,
+   the tools of the index (DEC-051.10), which the narrow card has no room for
+   beside the state. */
 .footer {
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-fine-2);
   min-width: 0;
-  padding-left: var(--space-fine-4);
   font-size: var(--font-size-label);
 }
 
@@ -20,6 +20,7 @@
 .state {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: var(--space-fine-8);
   padding: 0;
   border: 0;
@@ -28,7 +29,7 @@
   color: var(--color-text-primary);
   font-size: inherit;
   font-weight: var(--font-weight-medium);
-  text-align: left;
+  white-space: nowrap;
 }
 
 .unlock {
@@ -39,7 +40,15 @@
   color: var(--color-accent-text);
 }
 
+.below {
+  display: flex;
+  align-items: center;
+  gap: var(--space-fine-4);
+}
+
 .count {
+  flex: 1;
+  min-width: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
 }

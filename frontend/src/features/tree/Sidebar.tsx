@@ -120,8 +120,9 @@ export function Sidebar({ backend }: { backend: VaultBackend }) {
         )}
       </div>
       <div className={styles.foot}>
-        <VaultFooter nodeCount={index ? nodeCount(index) : undefined} />
-        <SidebarTools />
+        <VaultFooter nodeCount={index ? nodeCount(index) : undefined}>
+          <SidebarTools />
+        </VaultFooter>
       </div>
       {menu && index && menuEntry && (
         <NodeContextMenu
