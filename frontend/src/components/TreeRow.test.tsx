@@ -19,7 +19,7 @@ describe("TreeRow", () => {
     expect(screen.getByRole("treeitem")).not.toHaveAttribute("aria-expanded");
   });
 
-  it("shows the host of a connection", () => {
+  it("leaves the host of a connection to its accessible name", () => {
     render(
       <TreeRow
         name="web01"
@@ -29,7 +29,7 @@ describe("TreeRow", () => {
       />,
     );
 
-    expect(screen.getByText("web01.example.com")).toBeInTheDocument();
+    expect(screen.queryByText("web01.example.com")).not.toBeInTheDocument();
   });
 
   it("counts the descendants of a closed folder (ambiguity 21)", () => {
@@ -37,7 +37,7 @@ describe("TreeRow", () => {
       <TreeRow name="Staging" kind="folder" depth={0} meta={{ kind: "descendants", count: 2 }} />,
     );
 
-    expect(screen.getByText("2 elementi")).toBeInTheDocument();
+    expect(screen.getByRole("treeitem")).toHaveTextContent(/^Staging2$/);
   });
 
   it("hides the count of an open folder", () => {
@@ -51,7 +51,7 @@ describe("TreeRow", () => {
       />,
     );
 
-    expect(screen.queryByText("2 elementi")).not.toBeInTheDocument();
+    expect(screen.getByRole("treeitem")).toHaveTextContent(/^Staging$/);
   });
 
   it("says vault bloccato for a credential while the vault is locked", () => {
@@ -73,11 +73,30 @@ describe("TreeRow", () => {
     expect(screen.getByText("non supportato")).toBeInTheDocument();
   });
 
-  it("names the favorite star and the session dot", () => {
-    render(<TreeRow name="bastion" kind="ssh" depth={1} favorite session="connected" />);
+  it("names the favorite star", () => {
+    render(<TreeRow name="bastion" kind="ssh" depth={1} favorite />);
 
     expect(screen.getByRole("img", { name: "Preferito" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Connesso" })).toBeInTheDocument();
+  });
+
+  it("writes the state of the session in words, not in a color alone", () => {
+    render(
+      <TreeRow
+        name="bastion"
+        kind="ssh"
+        depth={1}
+        session="connected"
+        meta={{ kind: "host", host: "bastion.example.com" }}
+      />,
+    );
+
+    expect(screen.getByText("connesso")).toBeInTheDocument();
+  });
+
+  it("numbers a row of the root level, out of the accessibility tree", () => {
+    render(<TreeRow name="Clienti" kind="folder" depth={0} number="01" expanded />);
+
+    expect(screen.getByText("01")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("shows control characters of the name visibly", () => {

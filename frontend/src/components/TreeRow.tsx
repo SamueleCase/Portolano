@@ -1,18 +1,15 @@
 import type { CSSProperties, HTMLAttributes, Ref } from "react";
 
-import { plural } from "../i18n/format";
 import { texts } from "../i18n/it";
 import { classNames } from "./classNames";
 import { HighlightedText } from "./HighlightedText";
-import { NodeIcon, type NodeIconChoice } from "./icons/NodeIcon";
 import { nodeColor } from "./nodeColor";
 import type { NodeKind } from "./nodeKind";
 import type { SecretState, VaultBackend } from "./SecretBadge";
-import { type DotState, StatusDot } from "./StatusDot";
+import type { DotState } from "./StatusDot";
 import styles from "./TreeRow.module.css";
-import { visibleText } from "./visibleText";
 
-/** What a row shows on the right (inventario §4.19). */
+/** What a row knows of its node besides the name (inventario §4.19). */
 export type TreeRowMeta =
   | { kind: "host"; host: string }
   | { kind: "secret"; state: SecretState; backend: VaultBackend }
@@ -22,9 +19,13 @@ export type TreeRowMeta =
 interface TreeRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "color"> {
   name: string;
   kind: NodeKind;
-  icon?: NodeIconChoice | undefined;
   /** 0 for the root level. */
   depth: number;
+  /**
+   * The number of a row of the root level, "01" (handoff, «Riga dell'indice»);
+   * the rows below keep its column empty, so that the names align.
+   */
+  number?: string | undefined;
   /** Only folders: open or closed. */
   expanded?: boolean | undefined;
   selected?: boolean;
@@ -48,39 +49,44 @@ const secretMeta: Record<SecretState, string> = {
   locked: texts.components.tree.meta.locked,
 };
 
-function metaText(meta: TreeRowMeta | undefined, kind: NodeKind, expanded: boolean | undefined) {
-  if (kind === "unsupported") {
-    return { text: texts.components.tree.meta.unsupported, tone: styles.metaUnsupported };
-  }
+/**
+ * What the row writes on its right (handoff, «Riga dell'indice»: a count or a
+ * state): the session first, then the state of an unsupported node or of the
+ * secret of a credential, the count of a closed folder. A state is always in
+ * words, never in a color alone (SPEC-UI §1.6); the host of a connection
+ * stays in the accessible name of the row, which the narrow index has no
+ * room to show.
+ */
+function metaText(
+  meta: TreeRowMeta | undefined,
+  kind: NodeKind,
+  expanded: boolean | undefined,
+  session: DotState,
+): string | undefined {
+  const t = texts.components;
+  if (session !== "idle") return t.statusDot[session].toLowerCase();
+  if (kind === "unsupported") return t.tree.meta.unsupported;
   switch (meta?.kind) {
-    case "host":
-      return { text: visibleText(meta.host), tone: undefined };
     case "secret":
-      return meta.state === "present"
-        ? { text: texts.components.tree.meta.present[meta.backend], tone: styles.metaOk }
-        : {
-            text: secretMeta[meta.state],
-            tone: meta.state === "absent" ? styles.metaWarn : undefined,
-          };
+      return meta.state === "present" ? t.tree.meta.present[meta.backend] : secretMeta[meta.state];
     case "descendants":
-      return expanded
-        ? undefined
-        : { text: plural(meta.count, texts.components.tree.descendants), tone: undefined };
+      return expanded ? undefined : String(meta.count);
+    case "host":
     case undefined:
       return undefined;
   }
 }
 
 /**
- * A row of the node tree in every state of inventario §4.19, with the roles
- * of a `treeitem`. The tree itself (Headless Tree, UI-WP4) passes its own
- * props and handlers through.
+ * A row of the numbered index (handoff, «Riga dell'indice»), in every state
+ * of inventario §4.19, with the roles of a `treeitem`. The tree itself
+ * (Headless Tree) passes its own props and handlers through.
  */
 export function TreeRow({
   name,
   kind,
-  icon,
   depth,
+  number,
   expanded,
   selected = false,
   favorite = false,
@@ -95,9 +101,9 @@ export function TreeRow({
   ...rest
 }: TreeRowProps) {
   const folder = kind === "folder";
-  const shownMeta = metaText(meta, kind, expanded);
+  const shownMeta = metaText(meta, kind, expanded, session);
   const dot = nodeColor(color);
-  // The indentation of inventario §4.19 (8 px + 18 px per level) lives in the stylesheet.
+  // The indentation of the index lives in the stylesheet.
   const rowStyle: CSSProperties & { "--tree-depth": number } = { ...style, "--tree-depth": depth };
   return (
     <div
@@ -108,6 +114,7 @@ export function TreeRow({
       {...rest}
       className={classNames(
         styles.row,
+        depth === 0 && styles.root,
         selected && styles.selected,
         dropTarget === "before" && styles.dropBefore,
         dropTarget === "inside" && styles.dropInside,
@@ -117,10 +124,9 @@ export function TreeRow({
       )}
       style={rowStyle}
     >
-      <span className={styles.chevron} aria-hidden="true">
-        {folder ? (expanded ? "▾" : "▸") : ""}
+      <span className={styles.number} aria-hidden="true">
+        {number}
       </span>
-      <NodeIcon kind={kind} icon={icon} />
       {dot && <span className={styles.color} style={{ background: dot }} aria-hidden="true" />}
       <span className={styles.name}>
         <HighlightedText text={name} match={highlight} />
@@ -130,10 +136,7 @@ export function TreeRow({
           ★
         </span>
       )}
-      {shownMeta && (
-        <span className={classNames(styles.meta, shownMeta.tone)}>{shownMeta.text}</span>
-      )}
-      <StatusDot state={session} />
+      {shownMeta !== undefined && <span className={styles.meta}>{shownMeta}</span>}
     </div>
   );
 }

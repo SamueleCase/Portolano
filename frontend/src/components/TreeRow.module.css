@@ -1,49 +1,73 @@
+/* The row of the index (handoff, «Riga dell'indice»): a pill 5 × 12 px, the
+   number in a column of 18 px, the first two levels at the same place and
+   each next one `--size-index-indent` further in (the third at 26 px). */
 .row {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: var(--size-row);
-  padding-right: var(--space-fine-10);
-  padding-left: calc(var(--space-2) + var(--tree-depth, 0) * var(--size-indent));
+  align-items: baseline;
+  gap: var(--space-fine-10);
+  padding: var(--space-fine-5) var(--space-fine-12);
+  padding-left: calc(
+    var(--space-fine-12) + max(0, var(--tree-depth, 0) - 1) * var(--size-index-indent)
+  );
   border-radius: var(--radius-row);
   cursor: pointer;
   user-select: none;
   transition:
-    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
 }
 
+/* The levels of the root are chapters: 12 px apart from what comes before. */
+.root:not(:first-child) {
+  margin-top: var(--space-fine-12);
+}
+
+/* The hover of the index: an inner ring of 2 px in sage, the fill unchanged. */
 .row:hover {
-  background: var(--color-hover);
+  box-shadow: inset 0 0 0 var(--border-width-focus) var(--color-accent-2);
 }
 
-.selected,
-.selected:hover {
+/* The selected entry of the menu: neutral-700, every text in accent-200, which
+   keeps 4.5:1 on it where the accent and the states do not (SPEC-UI §1.6). */
+.selected {
   background: var(--color-active);
+  color: var(--color-text-selected);
 }
 
-.chevron {
+.number {
   flex: none;
-  width: var(--space-fine-10);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-chevron);
+  width: var(--size-index-number);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
 }
 
 .color {
   flex: none;
+  align-self: center;
   width: var(--size-dot);
   height: var(--size-dot);
   border-radius: var(--radius-round);
 }
 
-/* The name gives way last: the host shrinks first (DEC-041.6). */
+/* The name gives way last: the state on the right shrinks first (DEC-041.6). */
 .name {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The first level in Caprasimo, 19 px. */
+.root .name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-index-root);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--tracking-heading);
 }
 
 .unsupported .name {
@@ -52,35 +76,38 @@
 
 .star {
   flex: none;
-  color: var(--color-node-credential);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-small);
 }
 
+/* Far more ready to shrink than the name: it gives way first. */
 .meta {
-  flex: 1 1 0;
+  flex: 0 100 auto;
   min-width: 0;
+  margin-left: auto;
   overflow: hidden;
-  text-align: right;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-group);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.metaOk {
-  color: var(--color-ok);
+.selected .number,
+.selected .name,
+.selected .star,
+.selected .meta {
+  color: var(--color-text-selected);
 }
 
-.metaWarn {
-  color: var(--color-warn);
+/* The letters found keep their weight on the selection, underlined instead of
+   in the accent, which is under 4.5:1 on neutral-700. */
+.selected .name mark {
+  color: inherit;
+  text-decoration: underline;
 }
 
-.metaUnsupported {
-  color: var(--color-text-unsupported);
-}
-
-.dropBefore {
+.dropBefore,
+.dropBefore:hover {
   box-shadow: var(--shadow-drop-target);
 }
 

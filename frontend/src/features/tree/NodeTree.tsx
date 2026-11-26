@@ -13,6 +13,7 @@ import type { SecretState, VaultBackend } from "../../components/SecretBadge";
 import type { DotState } from "../../components/StatusDot";
 import { type TreeRowMeta, TreeRow } from "../../components/TreeRow";
 import { visibleText } from "../../components/visibleText";
+import { INDEX_INDENT_PX } from "../../design/tokens";
 import { texts } from "../../i18n/it";
 import { useWorkspace } from "../../state/workspace";
 import { sessionDot } from "../sessions/sessionState";
@@ -20,14 +21,16 @@ import { useSessionsStore } from "../sessions/store";
 import { dropPlacement } from "./dropPlacement";
 import { rowLabel } from "./rowLabel";
 import styles from "./Sidebar.module.css";
-import { iconChoice, summaryHost, type TreeEntry, type TreeIndex } from "./treeModel";
+import { summaryHost, type TreeEntry, type TreeIndex } from "./treeModel";
 import { type TreeKeyActions, useTreeKeyboard } from "./useTreeKeyboard";
 
 /** The id of the invisible root of Headless Tree: the root of the document. */
 const ROOT = "root";
 
-/** The indentation of a level (inventario §4.19: 18 px), for the drop line. */
-const INDENT = 18;
+/** The number of the root row at `position` among the roots shown: "01", "02"… */
+function rootNumber(position: number): string {
+  return String(position + 1).padStart(2, "0");
+}
 
 interface NodeTreeProps {
   index: TreeIndex;
@@ -127,7 +130,8 @@ export function NodeTree(props: NodeTreeProps) {
       setExpanded(typeof update === "function" ? update(expandedItems) : update);
     },
     onPrimaryAction: (item) => select(item.getId()),
-    indent: INDENT,
+    // The drop zones of a level follow the indentation of the index.
+    indent: INDEX_INDENT_PX,
     canReorder: true,
     onDrop: drop,
     features: [syncDataLoaderFeature, dragAndDropFeature],
@@ -166,6 +170,7 @@ export function NodeTree(props: NodeTreeProps) {
   }, [expandedState, rootFolders, setExpanded]);
 
   const dragged = tree.getState().dnd?.draggedItems ?? [];
+  let roots = 0;
 
   return (
     <div {...tree.getContainerProps(texts.tree.label)} className={styles.tree} onKeyDown={keyDown}>
@@ -173,6 +178,7 @@ export function NodeTree(props: NodeTreeProps) {
         const id = item.getId();
         const entry = index.entries.get(id);
         if (!entry) return null;
+        const depth = item.getItemMeta().level;
         const meta = metaOf(entry, backend);
         const session = dots.get(id) ?? "idle";
         const expanded = entry.kind === "folder" ? item.isExpanded() : undefined;
@@ -184,8 +190,8 @@ export function NodeTree(props: NodeTreeProps) {
             aria-label={rowLabel(entry, meta, session, expanded ?? false)}
             name={entry.node.name}
             kind={entry.kind}
-            icon={iconChoice(entry.node.icon)}
-            depth={item.getItemMeta().level}
+            depth={depth}
+            number={depth === 0 ? rootNumber(roots++) : undefined}
             expanded={expanded}
             selected={selectedId === id}
             favorite={entry.node.favorite}
