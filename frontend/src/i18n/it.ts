@@ -7,6 +7,7 @@ import { firstRun } from "./firstRun";
 import { icons } from "./icons";
 import { importWizard } from "./import";
 import { ipc } from "./ipc";
+import { map } from "./map";
 import { paths } from "./paths";
 import { preferences } from "./preferences";
 import { sessions } from "./sessions";
@@ -26,6 +27,7 @@ export const texts = {
   sessions,
   app,
   tree,
+  map,
   details,
   firstRun,
   dialogs,
