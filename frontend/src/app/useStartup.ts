@@ -1,9 +1,14 @@
 import { useIsFetching, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { type AppStatus_Serialize, commands, type DocumentSource } from "../bindings";
+import {
+  type AppStatus_Serialize,
+  type ChosenFile,
+  commands,
+  type DocumentSource,
+} from "../bindings";
 import { queryKeys } from "../ipc/keys";
-import { documentSwitchKey } from "../ipc/mutations";
+import { documentChoiceKey, documentSwitchKey } from "../ipc/mutations";
 import { appStatusQuery } from "../ipc/queries";
 import { IpcFailure, type IpcError, unwrap } from "../ipc/result";
 import { interpolate } from "../i18n/format";
@@ -137,14 +142,18 @@ export function useStartup(): StartupView {
 type SwitchVariables = DocumentSource | { source: DocumentSource; name: string };
 
 /**
- * The file a switch of document opens, when its source names it: a recent
- * document does; the file chosen in the native dialog is known only to the
- * backend until it opens.
+ * The file a switch of document opens: a recent document names it in its
+ * source; a chosen one was named by the native dialog, whose answer
+ * (`ChosenFile`) is the last choice made.
  */
-function switchFile(variables: SwitchVariables | undefined): string | null {
+function switchFile(
+  variables: SwitchVariables | undefined,
+  chosen: ChosenFile | null | undefined,
+): string | null {
   if (variables === undefined) return null;
   const source = "source" in variables ? variables.source : variables;
-  return source.kind === "recent" ? fileNameOf(source.path) : null;
+  if (source.kind === "recent") return fileNameOf(source.path);
+  return source.kind === "chosen" ? (chosen?.fileName ?? null) : null;
 }
 
 /** What the loading of a document opened from the first run shows. */
@@ -166,7 +175,15 @@ export function useDocumentOpening(): DocumentOpening | null {
     // The variables of the mutations under this key (`ipc/mutations.ts`).
     select: (mutation) => mutation.state.variables as SwitchVariables | undefined,
   });
+  // The answers of the native dialogs, in the order they came.
+  const choices = useMutationState({
+    filters: { mutationKey: documentChoiceKey, status: "success" },
+    select: (mutation) => mutation.state.data as ChosenFile | null | undefined,
+  });
   const statusRefreshing = useIsFetching({ queryKey: queryKeys.appStatus }) > 0;
   if (pending.length === 0) return null;
-  return { progress: statusRefreshing ? 50 : 0, fileName: switchFile(pending.at(-1)) };
+  return {
+    progress: statusRefreshing ? 50 : 0,
+    fileName: switchFile(pending.at(-1), choices.at(-1)),
+  };
 }

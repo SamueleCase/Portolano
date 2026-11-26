@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import {
+  type ChosenFile,
   commands,
   type DeleteOptionsInput_Deserialize,
   type DocumentSource,
@@ -76,10 +77,23 @@ export const useReloadDocument = () => {
 export const useCloseDocument = () =>
   useCommandMutation(() => commands.closeDocument(), documentSwitch);
 
-export const useChooseDocument = () => useCommandMutation(() => commands.chooseDocument(), []);
+/**
+ * The key of choosing the file of a document in the native dialog: the
+ * loading reads there the name of the file being opened or created.
+ */
+export const documentChoiceKey = ["documentChoice"] as const;
 
-export const useChooseNewDocument = () =>
-  useCommandMutation(() => commands.chooseNewDocument(), []);
+/** A native dialog of a document file: it changes nothing, so nothing turns stale. */
+function useDocumentChoice(run: () => Promise<IpcResult<ChosenFile | null>>) {
+  return useMutation({
+    mutationKey: documentChoiceKey,
+    mutationFn: async () => unwrap(await run()),
+  });
+}
+
+export const useChooseDocument = () => useDocumentChoice(() => commands.chooseDocument());
+
+export const useChooseNewDocument = () => useDocumentChoice(() => commands.chooseNewDocument());
 
 export const useAddNode = () =>
   useSecretMutation(
