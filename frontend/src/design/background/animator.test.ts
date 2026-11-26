@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import type { MotionLevel } from "../appearance";
+import type { PointerPosition } from "../motion/pointer";
 import {
   type AnimatorEnvironment,
   BackgroundAnimator,
@@ -13,7 +15,8 @@ class FakeWindow implements AnimatorEnvironment {
   clock = 0;
   hidden = false;
   focused = true;
-  reducedMotion = false;
+  level: MotionLevel = "full";
+  cursor: PointerPosition | undefined = undefined;
   private frames = new Map<number, (time: number) => void>();
   private nextHandle = 1;
   private listeners = new Set<() => void>();
@@ -29,7 +32,8 @@ class FakeWindow implements AnimatorEnvironment {
   };
   isHidden = () => this.hidden;
   hasFocus = () => this.focused;
-  systemReducedMotion = () => this.reducedMotion;
+  motionLevel = () => this.level;
+  pointer = () => this.cursor;
   subscribe = (onChange: () => void) => {
     this.listeners.add(onChange);
     return () => this.listeners.delete(onChange);
@@ -56,7 +60,7 @@ class FakeWindow implements AnimatorEnvironment {
     }
   }
 
-  change(update: Partial<Pick<FakeWindow, "hidden" | "focused" | "reducedMotion">>): void {
+  change(update: Partial<Pick<FakeWindow, "hidden" | "focused" | "level">>): void {
     Object.assign(this, update);
     this.listeners.forEach((listener) => {
       listener();
@@ -66,9 +70,11 @@ class FakeWindow implements AnimatorEnvironment {
 
 class RecordingSurface implements ConstellationSurface {
   frames: ConstellationFrame[] = [];
+  cursors: Array<PointerPosition | undefined> = [];
   clears = 0;
-  draw(frame: ConstellationFrame) {
+  draw(frame: ConstellationFrame, cursor?: PointerPosition) {
     this.frames.push(frame);
+    this.cursors.push(cursor);
   }
   clear() {
     this.clears += 1;
@@ -146,9 +152,9 @@ describe("BackgroundAnimator", () => {
     expect(surface.frames[0]?.step).toBe(0);
   });
 
-  it("draws a single dimmed still frame with the system reduced motion", () => {
+  it("draws a single dimmed still frame with the level «Fermo»", () => {
     const environment = new FakeWindow();
-    environment.reducedMotion = true;
+    environment.level = "reduced";
 
     const { surface, animator } = setup(environment);
     environment.run(2);
@@ -158,30 +164,35 @@ describe("BackgroundAnimator", () => {
     expect(surface.frames).toEqual([{ alpha: 0.75, step: 0, time: 0 }]);
   });
 
-  it("draws a single still frame with the reduce motion preference", () => {
-    const { environment, control, surface } = setup();
+  it("stops in a still frame when the level turns to «Fermo»", () => {
+    const { environment, surface } = setup();
+    environment.run(1);
+    const drawn = surface.frames.length;
 
-    control.setPreferences({ mode: "on", reduceMotion: true });
-    environment.run(2);
-
-    expect(surface.frames).toHaveLength(1);
-    expect(surface.frames[0]).toMatchObject({ alpha: 0.75, step: 0 });
-  });
-
-  it("draws a single still frame with the background set to reduced", () => {
-    const { environment, control, surface, animator } = setup();
-
-    control.setPreferences({ mode: "reduced", reduceMotion: false });
+    environment.change({ level: "reduced" });
     environment.run(1);
 
-    expect(animator.current()).toBe("static");
-    expect(surface.frames).toHaveLength(1);
+    expect(environment.pendingFrames()).toBe(0);
+    expect(surface.frames).toHaveLength(drawn + 1);
+    expect(surface.frames.at(-1)).toMatchObject({ alpha: 0.75, step: 0 });
+  });
+
+  it("keeps moving with the background set to reduced, at 0.4 of the speed", () => {
+    const { environment, control, surface, animator } = setup();
+    environment.run(1);
+    const full = surface.frames.at(-1)?.step ?? 0;
+
+    control.setMode("reduced");
+    environment.run(1);
+
+    expect(animator.current()).toBe("running");
+    expect(surface.frames.at(-1)?.step).toBeCloseTo(full * 0.4, 5);
   });
 
   it("clears the canvas and draws nothing with the background off", () => {
     const { environment, control, surface, animator } = setup();
 
-    control.setPreferences({ mode: "off", reduceMotion: false });
+    control.setMode("off");
     environment.run(1);
 
     expect(animator.current()).toBe("off");
@@ -239,12 +250,31 @@ describe("BackgroundAnimator", () => {
   });
 
   it("paints the still frame again after the canvas is resized", () => {
-    const { control, surface, animator } = setup();
-    control.setPreferences({ mode: "reduced", reduceMotion: false });
+    const { environment, surface, animator } = setup();
+    environment.change({ level: "reduced" });
 
     animator.repaint();
 
     expect(surface.frames).toHaveLength(2);
+  });
+
+  it("links the cursor to the sky while it runs", () => {
+    const { environment, surface } = setup();
+    environment.cursor = { x: 300, y: 200 };
+
+    environment.run(1);
+
+    expect(surface.cursors.at(-1)).toEqual({ x: 300, y: 200 });
+  });
+
+  it("draws the still frame of «Fermo» without the cursor", () => {
+    const environment = new FakeWindow();
+    environment.level = "reduced";
+    environment.cursor = { x: 300, y: 200 };
+
+    const { surface } = setup(environment);
+
+    expect(surface.cursors).toEqual([undefined]);
   });
 
   it("cancels its frame when disposed", () => {

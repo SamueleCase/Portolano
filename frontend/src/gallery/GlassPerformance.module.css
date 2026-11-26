@@ -1,12 +1,14 @@
+/* The main window of the restyle (handoff, «2a Finestra principale»): the
+   bar, then menu, map and detail card. */
 .window {
   position: relative;
   z-index: var(--z-app);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  grid-template-columns: minmax(var(--size-picker-column), var(--size-sidebar-max)) minmax(0, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: var(--size-picker-column) minmax(0, 1fr) var(--size-mode-list);
+  gap: var(--space-fine-18);
   height: 100vh;
-  padding: var(--space-fine-14);
+  padding: var(--space-fine-18);
 }
 
 .toolbar {
@@ -15,11 +17,57 @@
 }
 
 .panel {
-  padding: var(--space-fine-26) var(--space-fine-28);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.entrances {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-fine-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map {
+  min-width: 0;
+  min-height: 0;
+}
+
+.orbits {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--color-neutral-600);
+  stroke-width: var(--size-stroke);
+  stroke-dasharray: var(--space-fine-1) var(--space-fine-10);
+  stroke-linecap: round;
+}
+
+.node {
+  fill: var(--color-accent-2);
+}
+
+.route {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: var(--size-route-line);
+  stroke-linecap: round;
+}
+
+.detail {
+  align-self: start;
 }
 
 .title {
-  margin: 0 0 var(--space-3);
+  margin: 0;
+  font-family: var(--font-heading);
   font-size: var(--font-size-panel-title);
-  font-weight: var(--font-weight-strong);
+  font-weight: var(--font-weight-heading);
 }

@@ -7,9 +7,9 @@ import { expect } from "./fixtures";
 export const SHOTS = "e2e-screenshots/gallery";
 
 /**
- * Opens the gallery ready for a stable screenshot: reduced motion (a single
- * still drawing of the seeded sky, fades instead of movements) and the
- * fonts loaded.
+ * Opens the gallery ready for a stable screenshot: reduced motion, so the
+ * level «Fermo» (a single still drawing of the seeded sky, everything in its
+ * place at once, nothing that moves or fades) and the fonts loaded.
  */
 export async function openGallery(page: Page, query = ""): Promise<void> {
   await page.emulateMedia({ reducedMotion: "reduce" });

@@ -1,4 +1,6 @@
-import type { BackgroundControl } from "./backgroundControl";
+import type { MotionLevel } from "../appearance";
+import type { PointerPosition } from "../motion/pointer";
+import type { BackgroundControl, BackgroundMode } from "./backgroundControl";
 import type { ConstellationFrame } from "./constellation";
 
 /** What the animator needs from the window, so that tests can drive it. */
@@ -8,21 +10,27 @@ export interface AnimatorEnvironment {
   cancelFrame(handle: number): void;
   isHidden(): boolean;
   hasFocus(): boolean;
-  systemReducedMotion(): boolean;
-  /** Calls `onChange` when visibility, focus or the system motion setting change. */
+  /** The level of motion, from the preference and the system setting. */
+  motionLevel(): MotionLevel;
+  /** The pointer in the coordinates of the viewport, if it is in the window. */
+  pointer(): PointerPosition | undefined;
+  /** Calls `onChange` when visibility, focus or the level of motion change. */
   subscribe(onChange: () => void): () => void;
 }
 
 /** Where the animator paints: the canvas of `BackgroundCanvas`. */
 export interface ConstellationSurface {
-  /** Moves the points by `frame.step` and draws them. */
-  draw(frame: ConstellationFrame): void;
+  /**
+   * Moves the points by `frame.step` and draws them, with the link to
+   * `cursor`, given in the coordinates of the viewport.
+   */
+  draw(frame: ConstellationFrame, cursor?: PointerPosition): void;
   clear(): void;
 }
 
 /**
  * - `running`: the frame loop is active;
- * - `static`: reduce motion or "ridotto", one still drawing, no loop;
+ * - `static`: the level «Fermo», one still drawing, no loop;
  * - `paused`: the window has no focus, the last drawing stays (DEC-028.6);
  * - `hidden`: nothing is drawn;
  * - `off`: only the background color.
@@ -44,11 +52,15 @@ const WORKING_CALM = 0.25;
 const WORKING_WINDOW_MS = 10_000;
 const CALM_RATE = 2.5;
 const DIALOG_SPEED = 0.25;
+/** The speed of "Sfondo animato": Acceso 1, Ridotto 0.4 (DEC-051.11). */
+const MODE_SPEED: Record<Exclude<BackgroundMode, "off">, number> = { on: 1, reduced: 0.4 };
 
 /**
  * Runs the constellation of inventario §3.1 with the rules of DEC-028.6:
  * a loop of at most 30 fps only while the window is visible and focused,
- * one still drawing with reduced motion, nothing when hidden or off.
+ * one still drawing with the level «Fermo», nothing when hidden or off. The
+ * loop runs at the speed of "Sfondo animato" and links the points near the
+ * cursor to it (DEC-051.11).
  */
 export class BackgroundAnimator {
   private state: AnimatorState | undefined;
@@ -91,12 +103,9 @@ export class BackgroundAnimator {
   }
 
   private wantedState(): AnimatorState {
-    const { mode, reduceMotion } = this.control.inputs();
-    if (mode === "off") return "off";
+    if (this.control.inputs().mode === "off") return "off";
     if (this.environment.isHidden()) return "hidden";
-    if (mode === "reduced" || reduceMotion || this.environment.systemReducedMotion()) {
-      return "static";
-    }
+    if (this.environment.motionLevel() === "reduced") return "static";
     return this.environment.hasFocus() ? "running" : "paused";
   }
 
@@ -142,17 +151,26 @@ export class BackgroundAnimator {
       this.control.now() - inputs.lastSessionActivity < WORKING_WINDOW_MS;
     this.calm += ((working ? WORKING_CALM : 1) - this.calm) * Math.min(1, seconds * CALM_RATE);
     const dialogSpeed = inputs.openDialogs > 0 ? DIALOG_SPEED : 1;
-    const speed = (this.intensity / DEFAULT_INTENSITY) * this.calm * dialogSpeed;
+    const modeSpeed = inputs.mode === "reduced" ? MODE_SPEED.reduced : MODE_SPEED.on;
+    const speed = (this.intensity / DEFAULT_INTENSITY) * this.calm * dialogSpeed * modeSpeed;
     this.time += seconds * speed;
-    this.paint("animated", { alpha: this.animatedAlpha(), step: seconds * speed, time: this.time });
+    this.paint(
+      "animated",
+      { alpha: this.animatedAlpha(), step: seconds * speed, time: this.time },
+      this.environment.pointer(),
+    );
   };
 
   private animatedAlpha(): number {
     return (0.35 + 0.65 * this.calm) * ALPHA_GAIN;
   }
 
-  private paint(kind: "animated" | "static", frame: ConstellationFrame): void {
-    this.surface.draw(frame);
+  private paint(
+    kind: "animated" | "static",
+    frame: ConstellationFrame,
+    cursor?: PointerPosition,
+  ): void {
+    this.surface.draw(frame, cursor);
     this.painted = kind;
   }
 }

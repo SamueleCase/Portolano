@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 
+import { useMagnet } from "../design/motion/magnet";
+import { useComposedRef } from "../design/motion/refs";
 import { texts } from "../i18n/it";
 import styles from "./Button.module.css";
 import { classNames } from "./classNames";
@@ -28,6 +30,12 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "dis
   disabled?: boolean;
   /** A command is running: same label, a spinner, and clicks are ignored. */
   loading?: boolean;
+  /**
+   * Drawn towards the pointer near it (handoff, «Bottone magnetico»): the
+   * primaries of «Connetti», «+», «Salva» and of the first run. Not with
+   * «Fermo», nor while disabled or loading.
+   */
+  magnetic?: boolean;
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -49,13 +57,17 @@ export function Button({
   arrow = false,
   disabled = false,
   loading = false,
+  magnetic = false,
   type = "button",
   className,
   onClick,
   children,
+  ref,
   ...rest
 }: ButtonProps) {
   const inert = disabled || loading;
+  // A button that does nothing does not reach for the pointer.
+  const composedRef = useComposedRef(ref, useMagnet<HTMLButtonElement>(magnetic && !inert));
   const click = (event: MouseEvent<HTMLButtonElement>) => {
     if (inert) {
       event.preventDefault();
@@ -66,6 +78,7 @@ export function Button({
   return (
     <button
       {...rest}
+      ref={composedRef}
       type={type}
       className={classNames(
         styles.button,

@@ -1,3 +1,4 @@
+import type { PointerPosition } from "../motion/pointer";
 import type { ConstellationSurface } from "./animator";
 import {
   type ConstellationFrame,
@@ -46,11 +47,17 @@ export function createCanvasSurface(
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     return { width, height };
   };
+  // The cursor comes in the coordinates of the viewport; the canvas covers
+  // it from its corner, but its box says so rather than assuming it.
+  const onCanvas = (cursor: PointerPosition): PointerPosition => {
+    const box = canvas.getBoundingClientRect();
+    return { x: cursor.x - box.left, y: cursor.y - box.top };
+  };
   return {
-    draw(frame: ConstellationFrame) {
+    draw(frame: ConstellationFrame, cursor?: PointerPosition) {
       const { width, height } = fit();
       movePoints(points, frame.step, width, height);
-      drawConstellation(context, points, width, height, frame);
+      drawConstellation(context, points, width, height, frame, cursor && onCanvas(cursor));
     },
     clear() {
       const { width, height } = fit();

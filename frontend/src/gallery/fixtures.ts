@@ -330,3 +330,18 @@ export const previews: CredentialPreviewData[] = [
     match: { kind: "ambiguous", paths: ["Credenziali / admin · ACME", "Staging / admin"] },
   },
 ];
+
+/**
+ * The samples of the motion section: names for the entrance, a route and an
+ * inheritance on a figure of 240 × 160, two orbits on one of 240 × 240, the
+ * steps of a loading (DEC-051.7) and the mark of the handoff («Logo e
+ * icona»), whose P the loading draws.
+ */
+export const motionSample = {
+  entrance: ["tu", "bastion", "web01", "db01", "ts01", "deploy"],
+  route: "M12 140 C 20 70, 90 30, 150 60 S 220 120, 228 40",
+  inherit: "M12 20 C 80 20, 120 60, 150 60",
+  orbits: { centre: 120, outer: 108, inner: 64 },
+  progressSteps: [0, 33, 67, 100],
+  mark: "M20 54V12h15a11 11 0 0 1 0 22H20",
+} as const;

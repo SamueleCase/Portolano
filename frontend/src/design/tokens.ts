@@ -2,6 +2,39 @@
 export const TOOLTIP_DELAY_MS = 500;
 
 /**
+ * The motion of the restyle (handoff, «Movimento»), as numbers for the code
+ * that times or measures it; the stylesheet gets the same values below.
+ */
+export const MOTION = {
+  /** The common curve, `cubic-bezier(.2,.8,.2,1)`. */
+  ease: [0.2, 0.8, 0.2, 1],
+  /** Entrance in sequence: 850 ms, 24 px, after 250 ms + index × 80 ms. */
+  entranceMs: 850,
+  entranceDelayMs: 250,
+  entranceStepMs: 80,
+  entranceOffsetPx: 24,
+  /** A line that draws itself: 1500 ms after 450 ms + its own delay (0–1500 ms). */
+  drawMs: 1500,
+  drawDelayMs: 450,
+  drawOwnDelayMaxMs: 1500,
+  /** The magnet: within 36 px of the edge, pulled by (dx × 0.16, dy × 0.28); back in 250 ms. */
+  magnetReachPx: 36,
+  magnetPullX: 0.16,
+  magnetPullY: 0.28,
+  magnetReturnMs: 250,
+  /** Orbits: one turn in 60–150 s. */
+  orbitShortS: 60,
+  orbitMediumS: 100,
+  orbitLongS: 150,
+  /**
+   * The loading counter glides to each new value in this time. Not in the
+   * handoff, whose counter loops on a fake progress: the real one comes in
+   * a few steps (DEC-051.7), and a jump from 33 to 67 would not be a count.
+   */
+  countMs: 600,
+} as const;
+
+/**
  * Design tokens as CSS custom properties (SPEC-UI §5.2), with the values of
  * the «notte» theme of Organic (restyle handoff, «Token»; DEC-051) under the
  * semantic names of today (ambiguity 1). The ramps are Organic's; every
@@ -376,7 +409,28 @@ export const tokens = {
   "--delay-tooltip": `${TOOLTIP_DELAY_MS}ms`,
   "--ease-spring": "cubic-bezier(.34,1.56,.64,1)",
   // The common curve of the restyle (handoff, «Movimento»).
-  "--ease-out": "cubic-bezier(.2,.8,.2,1)",
+  "--ease-out": `cubic-bezier(${MOTION.ease.join(",")})`,
+  // The motion of the restyle (`MOTION`, `design/motion/`).
+  "--duration-entrance": `${MOTION.entranceMs}ms`,
+  "--delay-entrance": `${MOTION.entranceDelayMs}ms`,
+  "--delay-entrance-step": `${MOTION.entranceStepMs}ms`,
+  "--motion-entrance-distance": `${MOTION.entranceOffsetPx}px`,
+  "--duration-draw": `${MOTION.drawMs}ms`,
+  "--delay-draw": `${MOTION.drawDelayMs}ms`,
+  "--duration-magnet": `${MOTION.magnetReturnMs}ms`,
+  "--duration-orbit-short": `${MOTION.orbitShortS}s`,
+  "--duration-orbit-medium": `${MOTION.orbitMediumS}s`,
+  "--duration-orbit-long": `${MOTION.orbitLongS}s`,
+  // Multiplies the delays of entrances and lines: 0 puts them in place at once.
+  "--motion-delay-scale": "1",
+  // Orbits turn; «Fermo» stops them where they are.
+  "--motion-orbit-state": "running",
+  // The light of the cursor on a card (handoff, «Scheda con luce del
+  // cursore»): `color-mix(in srgb, var(--color-accent) 22%, transparent)`,
+  // and 26% on the card of the menu.
+  "--size-spotlight": "280px",
+  "--color-spotlight": "rgba(246,160,107,.22)",
+  "--color-spotlight-menu": "rgba(246,160,107,.26)",
   "--motion-enter-scale": ".96",
   "--motion-press-scale": ".96",
   "--motion-enter-offset": "16px",
@@ -403,20 +457,29 @@ export const compactTokens = {
 } as const satisfies Partial<Record<TokenName, string>>;
 
 /**
- * Reduce motion (ambiguity 5): movements become fades of at most 120 ms, so
- * whatever enters or moves only changes its opacity.
+ * The level «Fermo» (DEC-051.11, which supersedes the fades of 120 ms of
+ * ambiguity 5): nothing moves. Every transition and animation of the
+ * components ends at once, entrances are in place, lines already drawn and
+ * orbits still. Nothing in the code waits for `transitionend` or
+ * `animationend`, so the zero durations break no flow.
  */
 export const reducedMotionTokens = {
-  "--duration-fast": "120ms",
-  "--duration-base": "120ms",
-  "--duration-slow": "120ms",
-  "--ease-spring": "cubic-bezier(.2,.8,.2,1)",
+  "--duration-fast": "0ms",
+  "--duration-base": "0ms",
+  "--duration-slow": "0ms",
+  "--ease-spring": "var(--ease-out)",
   "--motion-enter-scale": "1",
   "--motion-press-scale": "1",
   "--motion-enter-offset": "0px",
   "--motion-panel-offset": "0px",
   "--motion-shake-offset": "0px",
   "--motion-lift-rotation": "0deg",
+  "--duration-entrance": "0ms",
+  "--motion-entrance-distance": "0px",
+  "--duration-draw": "0ms",
+  "--duration-magnet": "0ms",
+  "--motion-delay-scale": "0",
+  "--motion-orbit-state": "paused",
 } as const satisfies Partial<Record<TokenName, string>>;
 
 /**
@@ -435,9 +498,10 @@ function declarations(values: Readonly<Record<string, string>>): string {
 }
 
 /**
- * The stylesheet with every token: the defaults, the compact density and
- * reduce motion, both from the preference (`data-*` on the root, see
- * `appearance.ts`) and from the system setting.
+ * The stylesheet with every token: the defaults, the compact density and the
+ * level «Fermo». The level is the `data-motion` of the root, which the motion
+ * level writes from the preference and the system setting
+ * (`motion/motionLevel.ts`); the system setting alone applies until it does.
  */
 export function tokenStylesheet(): string {
   const reduced = declarations(reducedMotionTokens);
@@ -445,7 +509,7 @@ export function tokenStylesheet(): string {
     `:root{${declarations(tokens)}}`,
     `:root[data-density="compact"]{${declarations(compactTokens)}}`,
     `:root[data-motion="reduced"]{${reduced}}`,
-    `@media (prefers-reduced-motion: reduce){:root{${reduced}}}`,
+    `@media (prefers-reduced-motion: reduce){:root:not([data-motion]){${reduced}}}`,
   ].join("\n");
 }
 

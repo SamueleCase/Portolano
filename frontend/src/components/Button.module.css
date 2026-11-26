@@ -19,7 +19,8 @@
   transition:
     background var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-spring);
+    transform var(--duration-fast) var(--ease-spring),
+    translate var(--duration-magnet) var(--ease-out);
 }
 
 .secondary,

@@ -1,14 +1,20 @@
+import type { Density, MotionLevel } from "../design/appearance";
 import type { BackgroundMode } from "../design/background/backgroundControl";
-import type { Density } from "../design/appearance";
 
 /** How the gallery starts, from its URL: `?gallery&density=compact&motion=reduced`. */
 export interface GalleryOptions {
   /** `?gallery=glass`: the page of the glass measurement instead of the catalogue. */
   view: "catalogue" | "glass";
   density: Density;
-  reduceMotion: boolean;
+  /**
+   * `motion=full` or `motion=reduced`: the level of motion, over the system
+   * setting; without it the gallery starts from the system setting.
+   */
+  motion: MotionLevel | undefined;
   background: BackgroundMode;
 }
+
+const levels: readonly MotionLevel[] = ["full", "reduced"];
 
 const backgrounds: readonly BackgroundMode[] = ["on", "reduced", "off"];
 
@@ -19,7 +25,7 @@ export function galleryOptions(search: string): GalleryOptions {
   return {
     view: params.get("gallery") === "glass" ? "glass" : "catalogue",
     density: params.get("density") === "compact" ? "compact" : "normal",
-    reduceMotion: params.get("motion") === "reduced",
+    motion: levels.find((level) => level === params.get("motion")),
     background,
   };
 }

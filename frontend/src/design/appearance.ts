@@ -1,50 +1,23 @@
-import { useSyncExternalStore } from "react";
-
 /** The density of the interface (ambiguity 8). */
 export type Density = "normal" | "compact";
 
-/** The appearance preferences that change the whole window (SPEC-UI §5.2). */
-export interface Appearance {
-  density: Density;
-  /** The "Riduci movimento" preference; the system setting applies as well. */
-  reduceMotion: boolean;
+/**
+ * The level of motion (DEC-051.11): `full` is «Scenografico», `reduced` is
+ * «Fermo». «Sobrio» of the handoff is not implemented: it would need a new
+ * preference.
+ */
+export type MotionLevel = "full" | "reduced";
+
+/** Applies the density to the root element: the token stylesheet reads `data-density`. */
+export function applyDensity(root: HTMLElement, density: Density): void {
+  root.dataset["density"] = density;
 }
 
 /**
- * Applies `appearance` to the root element: the token stylesheet reads
- * `data-density` and `data-motion` (see `tokens.ts`).
+ * Applies the level of motion to the root element as `data-motion`, which
+ * the token stylesheet and the components read (see `tokens.ts`). It is
+ * always written, so that the system setting stops applying on its own.
  */
-export function applyAppearance(root: HTMLElement, appearance: Appearance): void {
-  root.dataset["density"] = appearance.density;
-  if (appearance.reduceMotion) {
-    root.dataset["motion"] = "reduced";
-  } else {
-    delete root.dataset["motion"];
-  }
-}
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function reducedMotionQuery(): MediaQueryList | undefined {
-  // jsdom and some test environments have no `matchMedia`.
-  return typeof window.matchMedia === "function"
-    ? window.matchMedia(REDUCED_MOTION_QUERY)
-    : undefined;
-}
-
-/** Whether the system asks for reduced motion. */
-export function systemPrefersReducedMotion(): boolean {
-  return reducedMotionQuery()?.matches ?? false;
-}
-
-function subscribeToSystemMotion(onChange: () => void): () => void {
-  const query = reducedMotionQuery();
-  query?.addEventListener("change", onChange);
-  return () => query?.removeEventListener("change", onChange);
-}
-
-/** Whether motion is reduced: by the preference or by the system (inventario §3.5). */
-export function useReducedMotion(preference: boolean): boolean {
-  const system = useSyncExternalStore(subscribeToSystemMotion, systemPrefersReducedMotion);
-  return preference || system;
+export function applyMotionLevel(root: HTMLElement, level: MotionLevel): void {
+  root.dataset["motion"] = level;
 }

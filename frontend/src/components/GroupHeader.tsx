@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { drawnDash } from "../design/motion/sequence";
 import { classNames } from "./classNames";
 import type { FrameTone } from "./CornerFrame";
 import styles from "./GroupHeader.module.css";
@@ -20,10 +21,12 @@ interface GroupHeaderProps {
 /**
  * The numbered section label of the restyle: `01`, a dash, the name in
  * uppercase 11 px/700 ("ROTTA", "CREDENZIALE EFFETTIVA"). A real heading at
- * `level`. The dash is still: phase 2 draws it.
+ * `level`. The dash draws itself when the label mounts (handoff, «Linea che
+ * si disegna»), and is already drawn with «Fermo».
  */
 export function GroupHeader({ level = 3, number, tone = "accent", children }: GroupHeaderProps) {
   const Heading = `h${level}` as const;
+  const draw = drawnDash();
   return (
     <Heading className={classNames(styles.header, tone === "accent-2" && styles.accent2)}>
       {number !== undefined && (
@@ -31,7 +34,11 @@ export function GroupHeader({ level = 3, number, tone = "accent", children }: Gr
           {String(number).padStart(2, "0")}
         </span>
       )}
-      <span className={styles.dash} aria-hidden="true" />
+      <span
+        className={classNames(styles.dash, draw.className)}
+        style={draw.style}
+        aria-hidden="true"
+      />
       <span>{children}</span>
     </Heading>
   );
