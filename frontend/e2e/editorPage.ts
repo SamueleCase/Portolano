@@ -21,14 +21,18 @@ export async function editorSection(page: Page): Promise<Locator> {
   return section;
 }
 
-/** Opens what `label` opens in the section, and the dialog or panel named `name`. */
+/**
+ * Opens what `label` opens in the section, and the dialog or panel named
+ * `name`; the preferences are a page, a `region` (DEC-051.12).
+ */
 export async function openFromSection(
   page: Page,
   section: Locator,
   label: string,
   name: string | RegExp,
+  role: "dialog" | "region" = "dialog",
 ): Promise<Locator> {
-  const dialog = page.getByRole("dialog", { name });
+  const dialog = page.getByRole(role, { name });
   // The tree may not be read yet at the first click: try until the dialog opens.
   await expect(async () => {
     await section.getByRole("button", { name: label }).click();

@@ -188,7 +188,8 @@ test.describe("the dialogs in the main window", () => {
     await documentTree(page);
 
     await sidebarTool(page, "preferences").click();
-    const dialog = page.getByRole("dialog", { name: texts.preferences.title });
+    // A page of the window, closed from the bar (DEC-051.12).
+    const dialog = page.getByRole("region", { name: texts.preferences.title });
     await dialog
       .getByRole("radiogroup", { name: texts.preferences.appearance.density })
       .getByRole("radio", { name: texts.preferences.appearance.densities.compact })
@@ -196,7 +197,10 @@ test.describe("the dialogs in the main window", () => {
 
     await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
     await shoot(page, "preferences");
-    await dialog.getByRole("button", { name: texts.preferences.close }).click();
+    await page
+      .getByRole("banner", { name: texts.app.toolbar.label })
+      .getByRole("button", { name: texts.preferences.close })
+      .click();
     await expect(dialog).toBeHidden();
   });
 });

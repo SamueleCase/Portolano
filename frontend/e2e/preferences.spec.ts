@@ -8,7 +8,13 @@ const t = texts.preferences;
 test.describe("the preferences", () => {
   test("apply at once and show the fields a choice needs", async ({ page }) => {
     const section = await editorSection(page);
-    const dialog = await openFromSection(page, section, editorGallery.open.preferences, t.title);
+    const dialog = await openFromSection(
+      page,
+      section,
+      editorGallery.open.preferences,
+      t.title,
+      "region",
+    );
     await expect(dialog.getByLabel(t.vault.file)).toBeVisible();
     await shoot(dialog, "preferences");
 
