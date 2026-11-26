@@ -1,3 +1,5 @@
+import type { Page } from "@playwright/test";
+
 import { texts } from "../src/i18n/it";
 import { expect, test } from "./fixtures";
 import { documentTree, openApp, sidebarTool } from "./mainWindowPage";
@@ -11,6 +13,11 @@ import { documentTree, openApp, sidebarTool } from "./mainWindowPage";
 
 const t = texts.preferences;
 
+/** The page of the preferences (DEC-051.12): a region of the window, closed from its bar. */
+function preferencesPage(page: Page) {
+  return page.getByRole("region", { name: t.title });
+}
+
 test.describe("the command of a custom terminal", () => {
   test("goes back to the saved one, without an error, when the user does not confirm it", async ({
     page,
@@ -18,7 +25,7 @@ test.describe("the command of a custom terminal", () => {
     await openApp(page, { dialogs: { terminalCommand: false } });
     await documentTree(page);
     await sidebarTool(page, "preferences").click();
-    const dialog = page.getByRole("dialog", { name: t.title });
+    const dialog = preferencesPage(page);
     await dialog
       .getByRole("radiogroup", { name: t.terminal.label })
       .getByRole("radio", { name: t.terminal.apps.custom })
@@ -36,7 +43,7 @@ test.describe("the command of a custom terminal", () => {
     await openApp(page);
     await documentTree(page);
     await sidebarTool(page, "preferences").click();
-    const dialog = page.getByRole("dialog", { name: t.title });
+    const dialog = preferencesPage(page);
     await dialog
       .getByRole("radiogroup", { name: t.terminal.label })
       .getByRole("radio", { name: t.terminal.apps.custom })
@@ -45,7 +52,10 @@ test.describe("the command of a custom terminal", () => {
 
     await field.fill("wezterm start -- {cmd}");
     await field.press("Enter");
-    await dialog.getByRole("button", { name: t.close }).click();
+    await page
+      .getByRole("banner", { name: texts.app.toolbar.label })
+      .getByRole("button", { name: t.close })
+      .click();
     await sidebarTool(page, "preferences").click();
 
     await expect(dialog.getByLabel(t.terminal.command)).toHaveValue("wezterm start -- {cmd}");

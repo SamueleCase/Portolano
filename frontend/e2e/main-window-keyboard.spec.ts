@@ -13,7 +13,7 @@ import {
   tabTo,
   withoutTransitions,
 } from "./keyboardPage";
-import { addButton, documentTree, openApp, row, sidebarTool } from "./mainWindowPage";
+import { addButton, documentTree, openApp, row } from "./mainWindowPage";
 
 /**
  * The main window from the keyboard (SPEC-UI §1.6, §5.5, DEC-050.4,
@@ -164,17 +164,18 @@ test.describe("the main window from the keyboard", () => {
 
   test("keeps the focus in a dialog and gives it back to its button on Esc", async ({ page }) => {
     await windowOnBastion(page);
-    const preferences = sidebarTool(page, "preferences");
-    await preferences.focus();
+    // The preferences are a page now (DEC-051.12): the confirmation of a deletion is the dialog.
+    const remove = page.getByRole("button", { name: texts.details.actions.delete, exact: true });
+    await remove.focus();
     await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog", { name: texts.preferences.title });
+    const dialog = page.getByRole("dialog", { name: /bastion/ });
     await expect(dialog).toBeVisible();
 
     expect(await focusLeaves(page, dialog)).toBe(false);
     await page.keyboard.press("Escape");
 
     await expect(dialog).toBeHidden();
-    await expect(preferences).toBeFocused();
+    await expect(remove).toBeFocused();
   });
 
   test("keeps the focus in the editor and gives it back to Modifica on Esc", async ({ page }) => {

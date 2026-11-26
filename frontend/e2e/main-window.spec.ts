@@ -79,7 +79,8 @@ const MENU_COMMANDS: [MenuCommand["kind"], (page: Page) => Promise<void>][] = [
   ],
   [
     "preferences",
-    (page) => expect(page.getByRole("dialog", { name: texts.preferences.title })).toBeVisible(),
+    // A page of the window, no more a dialog (DEC-051.12).
+    (page) => expect(page.getByRole("region", { name: texts.preferences.title })).toBeVisible(),
   ],
 ];
 
@@ -324,7 +325,7 @@ test.describe("the tools of the footer of the index", () => {
 
     await sidebarTool(page, "preferences").click();
 
-    await expect(page.getByRole("dialog", { name: texts.preferences.title })).toBeVisible();
+    await expect(page.getByRole("region", { name: texts.preferences.title })).toBeVisible();
   });
 
   test("names each tool in its tooltip, with the shortcut", async ({ page }) => {
