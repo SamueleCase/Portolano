@@ -1,15 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- The application icon (ambiguity 3): the mark of the App board, a route
-       drawing a "P" through four ports, on the window background, inside the
-       macOS icon grid. Colors of the tokens: background, border, accent text.
-       Regenerate with: npx tauri icon src/design/appIcon.svg -o <directory> -->
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="#1B1A17"/>
-  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#FFF5E1" stroke-opacity=".16"/>
-  <g transform="translate(172 182) scale(10)" fill="#7FC2A0">
-    <polyline points="20,54 20,12 40,12 48,22 40,32 20,32" fill="none" stroke="#7FC2A0" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="20" cy="54" r="5"/>
-    <circle cx="20" cy="12" r="5"/>
-    <circle cx="48" cy="22" r="5"/>
-    <circle cx="20" cy="32" r="5"/>
+  <!-- The application icon (restyle handoff, «Logo e icona»): the mark «Rotta»
+       on the night ground, a flat rounded plate of 824 × 824 with radius 185
+       and no shadow. Colors of the «notte» theme: ground neutral-900, route
+       accent-400, start neutral-100, arrival accent-2-400. The 16 and 32 px
+       sizes use the small cut of the mark (`portolano-icon-small.svg` of the
+       handoff: stroke 7.5, nodes r 8.5, scale 9.6 from 195.2).
+       The PNGs are those of the handoff's iconset, renamed `…@2x.png`, in
+       `crates/portolano-app/icons/Portolano.iconset/`. Regenerate from there:
+         iconutil -c icns Portolano.iconset -o icon.icns
+         cp Portolano.iconset/icon_32x32.png 32x32.png (and 128, 128@2x, 512 as icon.png)
+         npx tauri icon Portolano.iconset/icon_512x512@2x.png -o <tmp>, then only icon.ico -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#2E2B25"/>
+  <g transform="translate(231.5 231.5) scale(8.5)">
+    <path d="M20 54V12h15a11 11 0 0 1 0 22H20" fill="none" stroke="#F6A06B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="20" cy="54" r="7" fill="#F9F4ED"/>
+    <circle cx="20" cy="12" r="7" fill="#F6A06B"/>
+    <circle cx="46" cy="23" r="7" fill="#F6A06B"/>
+    <circle cx="20" cy="34" r="7" fill="#AEBF92"/>
   </g>
 </svg>

@@ -1,0 +1,63 @@
+/* «2a Caricamento»: the whole window, transparent over the constellation. */
+.screen {
+  position: fixed;
+  z-index: var(--z-app);
+  inset: 0;
+  color: var(--color-text-primary);
+}
+
+.brand {
+  position: absolute;
+  top: var(--space-loading-brand-y);
+  left: var(--space-loading-brand-x);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-loading-brand);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-tight);
+}
+
+.mark {
+  position: absolute;
+  top: var(--space-loading-mark-y);
+  right: var(--space-loading-mark-x);
+  width: var(--size-loading-mark);
+  height: var(--size-loading-mark);
+}
+
+/* The trace of the P in neutral-700, the accent going along it over it. */
+.trace,
+.traced {
+  fill: none;
+  stroke-width: var(--stroke-mark);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace {
+  stroke: var(--color-neutral-700);
+}
+
+.traced {
+  stroke: var(--color-accent);
+}
+
+.progress {
+  position: absolute;
+  bottom: var(--space-loading-count-y);
+  left: var(--space-loading-count-x);
+  display: flex;
+  flex-direction: column;
+}
+
+.file {
+  margin-left: var(--space-fine-8);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-loading-file);
+}
+
+.counter {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-loading-counter);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-tight);
+}

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import {
+  type ChosenFile,
   commands,
   type DeleteOptionsInput_Deserialize,
   type DocumentSource,
@@ -14,7 +15,7 @@ import {
 } from "../bindings";
 import { queryKeys } from "./keys";
 import { useCommandMutation, useSecretMutation } from "./mutation";
-import { unwrap } from "./result";
+import { type IpcResult, unwrap } from "./result";
 
 /**
  * The commands that change something, as TanStack Query mutations that make
@@ -35,14 +36,29 @@ const documentSwitch = [
   queryKeys.vault,
 ] as const;
 
+/**
+ * The key of opening and creating a document: the window watches it to show
+ * the loading while the first run waits for the document (DEC-051.7).
+ */
+export const documentSwitchKey = ["documentSwitch"] as const;
+
+/** A switch of document: pending until what it makes stale is fetched again. */
+function useDocumentSwitch<A>(run: (args: A) => Promise<IpcResult<unknown>>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: documentSwitchKey,
+    mutationFn: async (args: A) => unwrap(await run(args)),
+    onSuccess: () =>
+      Promise.all(documentSwitch.map((queryKey) => queryClient.invalidateQueries({ queryKey }))),
+  });
+}
+
 export const useOpenDocument = () =>
-  useCommandMutation((source: DocumentSource) => commands.openDocument(source), documentSwitch);
+  useDocumentSwitch((source: DocumentSource) => commands.openDocument(source));
 
 export const useCreateDocument = () =>
-  useCommandMutation(
-    ({ source, name }: { source: DocumentSource; name: string }) =>
-      commands.createDocument(source, name),
-    documentSwitch,
+  useDocumentSwitch(({ source, name }: { source: DocumentSource; name: string }) =>
+    commands.createDocument(source, name),
   );
 
 /** The key of "Ricarica": the editor watches it to end its notice (DEC-043.7). */
@@ -61,10 +77,23 @@ export const useReloadDocument = () => {
 export const useCloseDocument = () =>
   useCommandMutation(() => commands.closeDocument(), documentSwitch);
 
-export const useChooseDocument = () => useCommandMutation(() => commands.chooseDocument(), []);
+/**
+ * The key of choosing the file of a document in the native dialog: the
+ * loading reads there the name of the file being opened or created.
+ */
+export const documentChoiceKey = ["documentChoice"] as const;
 
-export const useChooseNewDocument = () =>
-  useCommandMutation(() => commands.chooseNewDocument(), []);
+/** A native dialog of a document file: it changes nothing, so nothing turns stale. */
+function useDocumentChoice(run: () => Promise<IpcResult<ChosenFile | null>>) {
+  return useMutation({
+    mutationKey: documentChoiceKey,
+    mutationFn: async () => unwrap(await run()),
+  });
+}
+
+export const useChooseDocument = () => useDocumentChoice(() => commands.chooseDocument());
+
+export const useChooseNewDocument = () => useDocumentChoice(() => commands.chooseNewDocument());
 
 export const useAddNode = () =>
   useSecretMutation(

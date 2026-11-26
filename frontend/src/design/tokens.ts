@@ -44,6 +44,13 @@ export const MOTION = {
 export const WINDOW_LAYOUT = { narrowBelowPx: 1180, singleBelowPx: 1040 } as const;
 
 /**
+ * The loading screen appears only once the loading has lasted this long
+ * (DEC-051.7): a quicker one goes straight to the window, with no screen
+ * flashing by and no minimum duration.
+ */
+export const LOADING_DELAY_MS = 300;
+
+/**
  * The indentation of the index past its second level (handoff, «Riga
  * dell'indice»: the third level 26 px in, the first two 12 px), for the drop
  * zones of the tree as for its stylesheet.
@@ -405,6 +412,29 @@ export const tokens = {
   "--font-size-index-root": "19px",
   "--space-fine-4": "4px",
   "--space-fine-8": "8px",
+
+  // The mark «Rotta» (handoff, «Logo e icona»), on its grid of 64: the stroke
+  // of the route, fuller in the cut for sizes under `--size-mark-normal-min`.
+  // The name next to it in Caprasimo, 18 px in the bar.
+  "--stroke-mark": "5.5",
+  "--stroke-mark-small": "7.5",
+  "--size-mark-normal-min": "32px",
+  "--font-size-wordmark": "18px",
+
+  // The loading («2a Caricamento», drawn at 1210 × 756): the name at the top
+  // left, the mark of 400 px on the right, the file and the counter of 230 px
+  // at the bottom left. Mark and counter shrink with a narrow window, so that
+  // they keep apart down to its minimum of 900 px (DEC-051.9).
+  "--font-size-loading-brand": "21px",
+  "--font-size-loading-file": "14px",
+  "--font-size-loading-counter": "min(230px, 18vw)",
+  "--size-loading-mark": "min(400px, 32vw)",
+  "--space-loading-brand-x": "64px",
+  "--space-loading-brand-y": "56px",
+  "--space-loading-mark-x": "120px",
+  "--space-loading-mark-y": "150px",
+  "--space-loading-count-x": "56px",
+  "--space-loading-count-y": "30px",
 
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
