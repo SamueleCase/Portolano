@@ -45,7 +45,6 @@ export const preferences = {
     background: "Sfondo animato",
     backgrounds: { on: "Acceso", reduced: "Ridotto", off: "Spento" },
     reduceMotion: "Riduci movimento",
-    reduceMotionHint:
-      "Ferma lo sfondo e sostituisce gli spostamenti con dissolvenze. Segue anche l'impostazione di sistema.",
+    reduceMotionHint: "Ferma lo sfondo e le animazioni. Segue anche l'impostazione di sistema.",
   },
 } as const;

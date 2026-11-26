@@ -9,7 +9,8 @@ export const gallery = {
     density: "Densità",
     densities: { normal: "Comoda", compact: "Compatta" },
     reduceMotion: "Riduci movimento",
-    reduceMotionHint: "Ferma lo sfondo e sostituisce gli spostamenti con dissolvenze.",
+    // DEC-051.17 without the system setting: here the switch alone sets the level.
+    reduceMotionHint: "Ferma lo sfondo e le animazioni.",
     background: "Sfondo animato",
     backgrounds: { on: "Acceso", reduced: "Ridotto", off: "Spento" },
   },
