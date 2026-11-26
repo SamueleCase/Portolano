@@ -1,12 +1,14 @@
+import type { RefObject } from "react";
+
 import { Card } from "../components/Card";
 import { classNames } from "../components/classNames";
 import { isConnection } from "../components/nodeKind";
 import type { VaultBackend } from "../components/SecretBadge";
-import { entrance } from "../design/motion/sequence";
 import { DetailPanel } from "../features/details/DetailPanel";
 import type { TreeEntry } from "../features/tree/treeModel";
 import { texts } from "../i18n/it";
 import styles from "./DetailCard.module.css";
+import { useFirstEntrance } from "./firstEntrance";
 import { GuardedButton } from "./GuardedButton";
 import { useWindowActions } from "./windowActions";
 
@@ -14,6 +16,8 @@ interface DetailCardProps {
   /** The selected node, if there is one. */
   selected: TreeEntry | undefined;
   backend: VaultBackend;
+  /** Whether the card has already come in, in this window. */
+  seenRef: RefObject<boolean>;
 }
 
 /**
@@ -23,15 +27,16 @@ interface DetailCardProps {
  * its shortcut and its tooltip (DEC-051.10). Under it the detail of today,
  * which scrolls (phase 5 redraws it).
  */
-export function DetailCard({ selected, backend }: DetailCardProps) {
+export function DetailCard({ selected, backend, seenRef }: DetailCardProps) {
   const { reasons, shortcuts, toolbar } = texts.app;
   const actions = useWindowActions();
   const connectable = selected !== undefined && isConnection(selected.kind);
-  // The fourth to come in: bar, index, tabs, card.
-  const motion = entrance(3);
+  // The fourth to come in (bar, index, tabs, card), the first time only.
+  const { ref, motion } = useFirstEntrance<HTMLDivElement>(seenRef, 3);
 
   return (
     <Card
+      ref={ref}
       role="region"
       aria-label={texts.components.statusDot.detail}
       large

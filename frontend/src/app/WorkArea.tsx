@@ -1,11 +1,10 @@
-import { useEffect } from "react";
+import { type ComponentProps, type RefObject, useEffect, useRef } from "react";
 
 import { GlassPanel } from "../components/GlassPanel";
 import type { VaultBackend } from "../components/SecretBadge";
 import { tabElementId } from "../components/tabIds";
 import { Tabs } from "../components/Tabs";
 import { backgroundControl } from "../design/background/backgroundControl";
-import { entrance } from "../design/motion/sequence";
 import { EmptyDocument } from "../features/first-run/EmptyDocument";
 import { type Session, useSessionsStore } from "../features/sessions/store";
 import type { TreeIndex } from "../features/tree/treeModel";
@@ -14,6 +13,7 @@ import { texts } from "../i18n/it";
 import { DETAIL_TAB, useWorkspace, VALIDATION_TAB } from "../state/workspace";
 import { DetailCard } from "./DetailCard";
 import { useFeatures } from "./features";
+import { useFirstEntrance } from "./firstEntrance";
 import { SessionTab } from "./SessionTab";
 import styles from "./WorkArea.module.css";
 import { useWindowActions } from "./windowActions";
@@ -21,6 +21,19 @@ import { useWindowLayout } from "./windowLayout";
 import { useWorkTabs } from "./workTabs";
 
 const PANEL = "work-panel";
+
+/** The row of the tabs, the third to come in, the first time it shows. */
+function TabRow({
+  seenRef,
+  ...tabs
+}: ComponentProps<typeof Tabs> & { seenRef: RefObject<boolean> }) {
+  const { ref, motion } = useFirstEntrance<HTMLDivElement>(seenRef, 2);
+  return (
+    <div ref={ref} {...motion}>
+      <Tabs {...tabs} />
+    </div>
+  );
+}
 
 interface WorkAreaProps {
   index: TreeIndex;
@@ -46,6 +59,9 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
   const Validation = useFeatures().validation;
   const goToNode = useGoToNode();
   const layout = useWindowLayout();
+  // What has already come in: the area stays mounted, the row and the card do not.
+  const tabRowSeen = useRef(false);
+  const cardSeen = useRef(false);
 
   // A tab that went away (a session closed from its own header) leaves the detail in front.
   const active = tabs.some((tab) => tab.id === activeTab) ? activeTab : DETAIL_TAB;
@@ -75,16 +91,14 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
   return (
     <main className={styles.area} aria-label={texts.app.work.panel} data-layout={layout}>
       {tabbed && (
-        // The third to come in, the first time the row shows.
-        <div {...entrance(2)}>
-          <Tabs
-            tabs={tabs}
-            selectedId={active}
-            onSelect={showTab}
-            onClose={closeTab}
-            panelId={PANEL}
-          />
-        </div>
+        <TabRow
+          seenRef={tabRowSeen}
+          tabs={tabs}
+          selectedId={active}
+          onSelect={showTab}
+          onClose={closeTab}
+          panelId={PANEL}
+        />
       )}
       <div id={PANEL} {...panel} className={styles.panel}>
         {session ? (
@@ -102,7 +116,7 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
           <div className={styles.columns}>
             {/* The room of the map (phase 4), named after the nodes it will draw: nothing in it yet. */}
             <section aria-label={texts.tree.label} className={styles.map} />
-            <DetailCard selected={selected} backend={backend} />
+            <DetailCard selected={selected} backend={backend} seenRef={cardSeen} />
           </div>
         )}
       </div>
