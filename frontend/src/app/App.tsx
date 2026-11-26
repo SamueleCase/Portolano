@@ -15,6 +15,7 @@ import styles from "./App.module.css";
 import { FeatureHost } from "./FeatureHost";
 import { featureRegistry } from "./featureRegistry";
 import { type FeatureRegistry, FeatureRegistryContext } from "./features";
+import { LoadingScreen } from "./LoadingScreen";
 import { MainWindow } from "./MainWindow";
 import { appSessionTransport } from "./sessionTransport";
 import { useAppearance } from "./useAppearance";
@@ -55,8 +56,8 @@ export function App({
 }
 
 /**
- * The window over the animated background: loading, the first run without a
- * document, or the main window; the toasts and the functions of the hook
+ * The window over the animated background: the loading (only past
+ * `LOADING_DELAY_MS`), the first run without a document, or the main window; the toasts and the functions of the hook
  * points over them, all with the actions of the window.
  */
 function Shell() {
@@ -71,9 +72,7 @@ function Shell() {
     <WindowActionsContext value={actions}>
       <BackgroundCanvas />
       {startup.view === "loading" && (
-        <p className={styles.status} role="status" aria-busy="true">
-          {texts.app.loading}
-        </p>
+        <LoadingScreen value={startup.progress} fileName={startup.fileName} />
       )}
       {startup.view === "failed" && (
         <p className={styles.status} role="alert">
