@@ -1,31 +1,54 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-fine-10);
+  gap: var(--space-fine-12);
   color: var(--color-text-primary);
 }
 
+/* The mark (handoff, «Logo e icona»): the order of the colors is fixed. */
 .mark {
   flex: none;
-  width: var(--size-logo);
-  height: var(--size-logo);
-  fill: var(--color-accent-text);
+  overflow: visible;
 }
 
-.mark polyline {
+.route {
   fill: none;
-  stroke: var(--color-accent-text);
-  stroke-width: var(--stroke-logo);
+  stroke: var(--color-accent);
+  stroke-width: var(--stroke-mark);
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.wordmark {
-  font-size: var(--font-size-logo);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-title);
+.small .route {
+  stroke-width: var(--stroke-mark-small);
 }
 
-.large .mark {
+.start {
+  fill: var(--color-text-primary);
+}
+
+.waypoint {
+  fill: var(--color-accent);
+}
+
+.arrival {
+  fill: var(--color-accent-2);
+}
+
+.logoMark {
+  width: var(--size-logo);
+  height: var(--size-logo);
+}
+
+/* The name is text in Caprasimo, never drawn (handoff, «Logo e icona»). */
+.wordmark {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-wordmark);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-tight);
+}
+
+.large .logoMark {
   width: var(--size-logo-large);
   height: var(--size-logo-large);
 }

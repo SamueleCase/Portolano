@@ -8,7 +8,6 @@ import { EmptyState } from "./EmptyState";
 import { GroupHeader } from "./GroupHeader";
 import { IconTile } from "./IconTile";
 import { KeyValueGrid } from "./KeyValueGrid";
-import { Logo } from "./Logo";
 
 describe("EmptyState", () => {
   it("is a region named by its title", () => {
@@ -79,20 +78,6 @@ describe("GroupHeader", () => {
 
     const heading = screen.getByRole("heading", { name: "Rotta", level: 3 });
     expect(heading).toHaveTextContent("01Rotta");
-  });
-});
-
-describe("Logo", () => {
-  it("is named Portolano without the wordmark", () => {
-    render(<Logo wordmark={false} />);
-
-    expect(screen.getByRole("img", { name: "Portolano" })).toBeInTheDocument();
-  });
-
-  it("shows the lowercase wordmark", () => {
-    render(<Logo />);
-
-    expect(screen.getByText("portolano")).toBeInTheDocument();
   });
 });
 

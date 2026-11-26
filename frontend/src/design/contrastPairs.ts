@@ -130,6 +130,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   // selected row; the hover is a ring of sage, the fill unchanged.
   ...on("numero dell'indice", "text", "--color-accent-text", ["menu"]),
   ...on("anello dell'hover dell'indice", "control", "--color-accent-2", ["menu", "selection"]),
+  // The mark (handoff, «Logo e icona»): start, route and arrival are graphics,
+  // on the bar and on the ground of the first run and of the loading.
+  ...on("partenza del marchio", "control", "--color-text-primary", ["ground", "surface"]),
+  ...on("rotta del marchio", "control", "--color-accent", ["ground", "surface"]),
+  ...on("arrivo del marchio", "control", "--color-accent-2", ["ground", "surface"]),
 ];
 
 /** A pair under the WCAG minimum, drawn by a component not restyled yet. */

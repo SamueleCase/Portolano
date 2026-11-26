@@ -1,6 +1,6 @@
 /** The texts of the design system components (inventario §4 and §6). */
 export const components = {
-  logo: { name: "Portolano", wordmark: "portolano" },
+  logo: { name: "Portolano", wordmark: "Portolano" },
   busy: "Operazione in corso",
   nodeKinds: {
     folder: "Cartella",

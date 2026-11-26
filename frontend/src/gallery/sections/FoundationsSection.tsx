@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { Logo } from "../../components/Logo";
+import { Logo, LogoMark } from "../../components/Logo";
 import type { TokenName } from "../../design/tokens";
 import { gallery } from "../../i18n/gallery";
 import styles from "../Gallery.module.css";
@@ -107,6 +107,12 @@ function Shapes({ names, look }: { names: readonly TokenName[]; look: "radius" |
 
 const caption = gallery.caption;
 
+/** The normal cut of the mark at its smallest size, next to the small cut of the logo. */
+const normalMark: CSSProperties = {
+  width: "var(--size-mark-normal-min)",
+  height: "var(--size-mark-normal-min)",
+};
+
 /** The logo, the palette with its ramps, the fonts, the type scale and the shapes. */
 export function FoundationsSection() {
   return (
@@ -120,6 +126,7 @@ export function FoundationsSection() {
         </Specimen>
         <Specimen label={caption.mark}>
           <Logo wordmark={false} />
+          <LogoMark aria-hidden="true" style={normalMark} data-testid="mark-normal" />
         </Specimen>
       </div>
       <Specimen label={caption.colors}>

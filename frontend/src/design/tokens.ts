@@ -406,6 +406,14 @@ export const tokens = {
   "--space-fine-4": "4px",
   "--space-fine-8": "8px",
 
+  // The mark «Rotta» (handoff, «Logo e icona»), on its grid of 64: the stroke
+  // of the route, fuller in the cut for sizes under `--size-mark-normal-min`.
+  // The name next to it in Caprasimo, 18 px in the bar.
+  "--stroke-mark": "5.5",
+  "--stroke-mark-small": "7.5",
+  "--size-mark-normal-min": "32px",
+  "--font-size-wordmark": "18px",
+
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
   "--radius-sm": "8px",
