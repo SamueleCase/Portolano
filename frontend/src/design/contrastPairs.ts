@@ -125,6 +125,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   ...on("tag d'accento", "text", "--color-accent-800", ["tagAccent"]),
   ...on("tag salvia e passo completato", "text", "--color-accent-2-800", ["tagAccent2"]),
   ...on("tag neutro", "text", "--color-neutral-800", ["tagNeutral"]),
+  // The index (handoff, «Riga dell'indice»): the number in the accent on the
+  // card of the menu, accent-200 on the selection like every text of the
+  // selected row; the hover is a ring of sage, the fill unchanged.
+  ...on("numero dell'indice", "text", "--color-accent-text", ["menu"]),
+  ...on("anello dell'hover dell'indice", "control", "--color-accent-2", ["menu", "selection"]),
 ];
 
 /** A pair under the WCAG minimum, drawn by a component not restyled yet. */
@@ -133,40 +138,46 @@ export interface KnownContrastDefect extends ContrastPair {
   fixedBy: string;
 }
 
-const INDEX_AND_TABS = "fase 3: indice e schede";
-
 function defect(
   usage: string,
   kind: ContrastKind,
   foreground: TokenName,
   surfaceNames: readonly SurfaceName[],
+  fixedBy: string,
 ): KnownContrastDefect[] {
-  return on(usage, kind, foreground, surfaceNames).map((pair) => ({
-    ...pair,
-    fixedBy: INDEX_AND_TABS,
-  }));
+  return on(usage, kind, foreground, surfaceNames).map((pair) => ({ ...pair, fixedBy }));
 }
 
 /**
- * The pairs today's rows and tabs still draw on the hover and the selection
- * of the «notte» theme, under AA (SPEC-UI §1.6): the theme writes only the
- * neutral texts and accent-200 there, and the components that put the muted
- * text, the states and the unsupported icon on them are redone in phase 3.
- * They are tracked, not dropped: `contrast.test.ts` expects them to fail, so
- * the test turns red as soon as one is fixed and has to move among the pairs.
+ * The pairs some components not restyled yet still draw on the hover and the
+ * selection of the «notte» theme, under AA (SPEC-UI §1.6): the theme writes
+ * only the neutral texts and accent-200 there. The index and the tabs of
+ * phase 3 no longer draw any of them (the states of the rows are in
+ * neutral-200 or accent-200, the rows have no icons, the tab in front is on
+ * the surface); what is left is elsewhere. They are tracked, not dropped:
+ * `contrast.test.ts` expects them to fail, so the test turns red as soon as
+ * one is fixed and has to move among the pairs.
  */
 export const knownContrastDefects: readonly KnownContrastDefect[] = [
   ...defect(
-    "testo attenuato (TreeRow .meta, Tabs .kind/.close selezionate)",
+    "testo attenuato (NodePicker .host sulla riga scelta)",
     "text",
     "--color-text-muted",
     ["selection"],
+    "fase 6: editor",
   ),
-  ...defect("successo (TreeRow .metaOk)", "text", "--color-ok", ["selection", "hover"]),
-  ...defect("avviso (TreeRow .metaWarn)", "text", "--color-warn", ["selection", "hover"]),
-  ...defect("testo d'errore nelle righe", "text", "--color-error-text", ["selection", "hover"]),
-  ...defect("icona non supportato nelle righe", "control", "--color-node-unsupported", [
-    "selection",
-    "hover",
-  ]),
+  ...defect(
+    "testo d'errore sull'hover (Button .dangerText:hover, «Elimina»)",
+    "text",
+    "--color-error-text",
+    ["hover"],
+    "fase 5: dettaglio",
+  ),
+  ...defect(
+    "icona non supportato (NodeTypeIcon nelle righe del NodePicker)",
+    "control",
+    "--color-node-unsupported",
+    ["selection", "hover"],
+    "fase 6: editor",
+  ),
 ];
