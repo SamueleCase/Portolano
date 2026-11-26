@@ -116,12 +116,16 @@ export function CentreDisc({
     ...circleStyle(centre, 1),
     ...(centre.halo === null ? {} : { "--halo": `${centre.halo - centre.r}px` }),
   };
-  const text = (
-    <>
-      <span className={styles.centreName}>{visibleText(scene.name)}</span>
-      <span className={styles.centreCount}>{count}</span>
-    </>
-  );
+  // The document has its count for title (S11); a folder its name over its count.
+  const text =
+    centre.id === null ? (
+      <span className={styles.centreName}>{count}</span>
+    ) : (
+      <>
+        <span className={styles.centreName}>{visibleText(scene.name)}</span>
+        <span className={styles.centreCount}>{count}</span>
+      </>
+    );
   return centre.id === null ? (
     // The document is no node to select: its name and count are said by the index.
     <div

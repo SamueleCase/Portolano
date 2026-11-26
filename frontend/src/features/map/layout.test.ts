@@ -87,7 +87,6 @@ function layoutsOf(index: TreeIndex): MapLayout[] {
       selectedId: selectedId ?? null,
       links: NO_LINKS,
       found: null,
-      documentName: "prova.json",
     });
     return BOXES.map(([width, height]) => layoutMap(scene, width, height, "40 elementi"));
   });

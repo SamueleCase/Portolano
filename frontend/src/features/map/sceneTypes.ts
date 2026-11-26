@@ -34,6 +34,10 @@ export type RingItem = { kind: "node"; node: MapNode } | { kind: "system"; syste
 export interface MapCentre {
   /** The folder; `null`: the document itself, which nobody selects. */
   id: string | null;
+  /**
+   * The name of the folder. The document has none on the map: its count is
+   * its title, as in S11 (its file is named by the bar).
+   */
   name: string;
   /** Its elements, and whether the count says «elementi» (a folder) or «nodi» (the document). */
   count: number;

@@ -85,7 +85,7 @@ describe("the scene of the map", () => {
 
     const scene = await sceneOf(index, "vnc-legacy");
 
-    expect(scene.centre).toMatchObject({ id: null, name: "portolano.json", unit: "nodes" });
+    expect(scene.centre).toMatchObject({ id: null, unit: "nodes" });
     expect(scene.centre.count).toBe(index.entries.size);
     expect(namesOf(scene.unsupported)).toEqual(["vnc-legacy"]);
     expect(scene.selectedId).toBe(await idOf("vnc-legacy"));
@@ -130,11 +130,10 @@ describe("the scene of the map", () => {
       selectedId: null,
       links: NO_LINKS,
       found: null,
-      documentName: "nuovo.json",
     });
 
     expect(scene.mode).toBe("empty");
-    expect(scene.centre).toMatchObject({ name: "nuovo.json", count: 0, unit: "nodes" });
+    expect(scene.centre).toMatchObject({ id: null, count: 0, unit: "nodes" });
   });
 
   it("adds the dashed nodes and lines of a preview", async () => {
@@ -145,7 +144,6 @@ describe("the scene of the map", () => {
       selectedId: acme,
       links: NO_LINKS,
       found: null,
-      documentName: "portolano.json",
       preview: {
         nodes: [{ id: "new", name: "web02", kind: "ssh", parentId: acme }],
         lines: [

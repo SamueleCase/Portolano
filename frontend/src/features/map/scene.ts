@@ -20,8 +20,6 @@ export interface SceneInput {
   links: MapLinks;
   /** The ids the search of the bar found; `null`: no search. */
   found: ReadonlySet<string> | null;
-  /** The file of the document, the name of the centre at the root. */
-  documentName: string;
   preview?: MapPreview | undefined;
 }
 
@@ -46,11 +44,11 @@ function nodesOf(index: TreeIndex, ids: readonly string[]): MapNode[] {
   return ids.flatMap((id) => mapNode(index, id) ?? []);
 }
 
-function centreOf(index: TreeIndex, focus: MapFocus, documentName: string): MapCentre {
+function centreOf(index: TreeIndex, focus: MapFocus): MapCentre {
   const entry = focus.centre === null ? undefined : index.entries.get(focus.centre);
   return entry
     ? { id: entry.node.id, name: entry.node.name, count: entry.node.descendants, unit: "elements" }
-    : { id: null, name: documentName, count: index.entries.size, unit: "nodes" };
+    : { id: null, name: "", count: index.entries.size, unit: "nodes" };
 }
 
 /** The subfolder `id` as a system, open when it holds the selected node. */
@@ -108,10 +106,10 @@ function linkedIds(links: MapLinks, selectedId: string | null): string[] {
  * same tree and the same selection.
  */
 export function buildScene(input: SceneInput): MapScene {
-  const { index, selectedId, links, found, documentName, preview } = input;
+  const { index, selectedId, links, found, preview } = input;
   const selected = selectedId === null ? undefined : index.entries.get(selectedId);
   const focus = focusOf(index, selected);
-  const centre = centreOf(index, focus, documentName);
+  const centre = centreOf(index, focus);
   const ghosts = preview?.nodes ?? [];
   const childIds = childIdsOf(index, focus.centre);
   const ownGhosts = ghosts.filter((ghost) => ghost.parentId === focus.centre).map(ghostNode);

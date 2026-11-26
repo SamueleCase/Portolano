@@ -4,7 +4,7 @@ import { type ReactNode, useCallback, useMemo } from "react";
 import type { VaultBackend } from "../../components/SecretBadge";
 import { classNames } from "../../components/classNames";
 import { texts } from "../../i18n/it";
-import { appStatusQuery, nodeDetailsQuery, searchQuery } from "../../ipc/queries";
+import { nodeDetailsQuery, searchQuery } from "../../ipc/queries";
 import { useWorkspace } from "../../state/workspace";
 import { sessionDot } from "../sessions/sessionState";
 import { useSessionsStore } from "../sessions/store";
@@ -80,7 +80,6 @@ export function OrbitMap({ index, backend, footer, preview, className }: OrbitMa
     ...nodeDetailsQuery(selectedId ?? ""),
     enabled: selectedId !== null,
   });
-  const documentName = useQuery(appStatusQuery).data?.document?.fileName ?? "";
   const sessions = useSessionsStore((state) => state.sessions);
   const found = useFound();
   const onSelect = useSelectFromMap(index);
@@ -94,10 +93,9 @@ export function OrbitMap({ index, backend, footer, preview, className }: OrbitMa
         selectedId,
         links: linksOf(shownDetails),
         found,
-        documentName,
         preview,
       }),
-    [index, selectedId, shownDetails, found, documentName, preview],
+    [index, selectedId, shownDetails, found, preview],
   );
   const nameOf = useCallback(
     (id: string) => {

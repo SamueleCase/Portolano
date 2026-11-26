@@ -25,7 +25,10 @@ function frameOf(scene: MapScene, width: number, height: number) {
 /** The box of the text at the centre: the name over its count, centred on the disc. */
 function centreText(centre: Point, name: string, count: string): Rect {
   const title = textSize(name, MAP.centreFontPx, true, MAP.labelMaxPx);
-  const line = textSize(count, MAP.countFontPx, false, MAP.labelMaxPx);
+  const line =
+    count === ""
+      ? { width: 0, height: 0 }
+      : textSize(count, MAP.countFontPx, false, MAP.labelMaxPx);
   const width = Math.max(title.width, line.width);
   const height = title.height + line.height;
   return { x: centre.x - width / 2, y: centre.y - height / 2, width, height };
@@ -102,7 +105,8 @@ export function layoutMap(
   const centrePoint = frame.place(table.centre);
   const centreDisc: Circle = { ...centrePoint, r: table.centreR * s };
   const selectedCentre = scene.centre.id !== null && scene.centre.id === scene.selectedId;
-  const text = centreText(centrePoint, scene.centre.name, count);
+  const root = scene.centre.id === null;
+  const text = centreText(centrePoint, root ? count : scene.centre.name, root ? "" : count);
 
   let placed: { nodes: Unlabelled[]; orbits: PlacedOrbit[]; systems: PlacedSystem[] };
   if (scene.mode === "systems") placed = placeSystems(scene, frame, centrePoint);

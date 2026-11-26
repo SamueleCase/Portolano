@@ -40,7 +40,6 @@ function sceneOf(
     selectedId,
     links: details ? linksOf(details) : NO_LINKS,
     found: found ? new Set(found) : null,
-    documentName: doc ? (doc.path.split("/").pop() ?? "") : "nuovo.json",
     preview: options.preview,
   });
 }

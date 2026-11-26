@@ -27,7 +27,6 @@ export async function sceneOf(
     selectedId,
     links: linksOf(details),
     found,
-    documentName: "portolano.json",
   });
 }
 
