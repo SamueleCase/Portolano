@@ -1,6 +1,6 @@
 import { texts } from "../src/i18n/it";
 import { expect, test } from "./fixtures";
-import { documentTree, openApp, row, rowNames, shoot } from "./mainWindowPage";
+import { detailCard, documentTree, openApp, row, rowNames, shoot } from "./mainWindowPage";
 
 /** The rows of the sample with the folders at the root open. */
 const SAMPLE = ["Clienti", "ACME", "Admin ACME", "ts01", "Rete", "bastion", "deploy", "vnc-legacy"];
@@ -56,7 +56,7 @@ test.describe("the tree", () => {
     await page.keyboard.press("Enter");
 
     await expect(row(tree, "web01")).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tab", { name: /web01.*dettaglio/ })).toBeVisible();
+    await expect(detailCard(page).getByRole("heading", { name: /^web01/ })).toBeVisible();
   });
 
   test("goes to the parent with ← and closes it with ← again", async ({ page }) => {

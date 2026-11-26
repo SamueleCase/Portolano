@@ -1,10 +1,13 @@
+/* The vault at the bottom of the index («2a Finestra principale»): its state
+   in 12 px, 600, and the count of the nodes under it. */
 .footer {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-fine-10) var(--space-fine-14);
-  border-top: var(--border-width) solid var(--color-border);
-  color: var(--color-text-muted);
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-fine-2);
+  min-width: 0;
+  padding-left: var(--space-fine-4);
   font-size: var(--font-size-label);
 }
 
@@ -17,13 +20,15 @@
 .state {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-fine-8);
   padding: 0;
   border: 0;
   border-radius: var(--radius-tiny);
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  text-align: left;
 }
 
 .unlock {
@@ -31,10 +36,10 @@
 }
 
 .unlock:hover {
-  color: var(--color-text-primary);
+  color: var(--color-accent-text);
 }
 
 .count {
-  margin-left: auto;
-  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
 }

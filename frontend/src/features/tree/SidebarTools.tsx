@@ -36,9 +36,9 @@ function Tool({ feature, label, shortcut, icon: Glyph, onClick }: ToolProps) {
 }
 
 /**
- * The tools on the right of the footer of the sidebar (DEC-050): "Valida"
- * and "Preferenze", as icons; one whose function is not mounted is disabled
- * with the reason (DEC-035).
+ * The tools beside the vault at the bottom of the index (DEC-050.3,
+ * DEC-051.10): "Valida" and "Preferenze", as icons; one whose function is
+ * not mounted is disabled with the reason (DEC-035).
  */
 export function SidebarTools() {
   const t = texts.tree.tools;

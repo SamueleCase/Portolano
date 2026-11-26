@@ -37,18 +37,25 @@ export interface FocusStop {
   terminal: boolean;
 }
 
-/** The areas of the main window a stop can be in, from the innermost; first match wins. */
+/**
+ * The areas of the main window a stop can be in, from the innermost; first
+ * match wins (DEC-051.10): the search and "+" in the bar; the filters, the
+ * tree, the vault and its tools in the index; the tabs; the detail card, with
+ * the actions of the node inside it.
+ */
 const AREAS: [string, string][] = [
   ["dialog", "[role='dialog']"],
   ["menu", "[role='menu']"],
-  ["bar", `header[aria-label='${texts.app.toolbar.label}']`],
   ["search", "input[type='search']"],
-  ["add", `aside button[aria-label='${texts.tree.add.label}']`],
+  ["add", `header button[aria-label='${texts.tree.add.label}']`],
+  ["bar", `header[aria-label='${texts.app.toolbar.label}']`],
+  ["tabs", "[role='tablist']"],
   ["tree", "[role='tree']"],
   ["tools", `aside [role='group'][aria-label='${texts.tree.tools.label}']`],
   ["filters", "aside [role='group']"],
+  ["footer", "aside footer"],
   ["actions", "header [role='group']"],
-  ["footer", "footer"],
+  ["detail", `[role='region'][aria-label='${texts.components.statusDot.detail}']`],
 ];
 
 /** The focus colors fade in: without transitions a stop reads them at their final value. */

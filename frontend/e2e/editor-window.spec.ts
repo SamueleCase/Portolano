@@ -4,13 +4,7 @@ import { texts } from "../src/i18n/it";
 import { TEST_MASTER_PASSWORD } from "../src/test/fakeBackendModel";
 import { EDITOR_SHOTS, ipcAnswers, recordIpcAnswers } from "./editorPage";
 import { expect, test } from "./fixtures";
-import {
-  documentTree,
-  newConnectionFromSidebar,
-  openApp,
-  row,
-  sidebarTool,
-} from "./mainWindowPage";
+import { documentTree, newConnectionFromBar, openApp, row, sidebarTool } from "./mainWindowPage";
 
 const t = texts.editor;
 const d = texts.dialogs;
@@ -63,7 +57,7 @@ test.describe("the editor in the main window", () => {
     const tree = await documentTree(page);
     await row(tree, "ACME").click();
 
-    await newConnectionFromSidebar(page, "ssh");
+    await newConnectionFromBar(page, "ssh");
     const panel = page.getByRole("dialog", { name: t.subtitles.add.ssh });
     await panel.getByLabel(t.general.name).fill("web09");
     await expect(panel.getByText("Clienti / ACME")).toBeVisible();
@@ -81,7 +75,7 @@ test.describe("the editor in the main window", () => {
     await openApp(page, { vaultLocked: false });
     const tree = await documentTree(page);
 
-    await newConnectionFromSidebar(page, "rdp");
+    await newConnectionFromBar(page, "rdp");
     const panel = page.getByRole("dialog", { name: t.subtitles.add.rdp });
     await panel.getByLabel(t.general.name).fill("dc09");
     await panel.getByRole("button", { name: t.next }).click();

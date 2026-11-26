@@ -1,20 +1,22 @@
-/* The grid of inventario §2.16: bar, banner, then sidebar and work area. */
+/* The window of «2a Finestra principale»: 18 px from its edges, the bar, the
+   banner of the document when there is one, then the body, 16 px apart; the
+   constellation stays behind, on the whole window. */
 .window {
   position: relative;
   z-index: var(--z-app);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-fine-16);
   height: 100vh;
-  padding: var(--space-fine-14);
+  padding: var(--space-fine-18);
   overflow: hidden;
 }
 
+/* The index of 206 px and the work area, 18 px apart. */
 .body {
   display: grid;
   flex: 1;
-  /* The sidebar between 220 and 320 px (inventario §2.16). */
-  grid-template-columns: minmax(var(--size-sidebar-min), var(--size-sidebar-max)) minmax(0, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: var(--size-index) minmax(0, 1fr);
+  gap: var(--space-fine-18);
   min-height: 0;
 }

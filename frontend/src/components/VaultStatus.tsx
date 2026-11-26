@@ -17,9 +17,10 @@ interface VaultStatusProps {
 }
 
 /**
- * The footer of the sidebar (inventario §5.1, ambiguity 20): "Portachiavi di
- * sistema" without state for the Keychain; for the file vault its state,
- * clickable to unlock while locked, with the file name in the tooltip.
+ * The footer of the index (inventario §5.1, ambiguity 20; «2a Finestra
+ * principale»): "Portachiavi di sistema" without state for the Keychain; for
+ * the file vault its state, clickable to unlock while locked, with the file
+ * name in the tooltip. The nodes of the document are counted under it.
  */
 export function VaultStatus({ vault, nodeCount, onUnlock }: VaultStatusProps) {
   const t = texts.components.vault;
@@ -29,10 +30,12 @@ export function VaultStatus({ vault, nodeCount, onUnlock }: VaultStatusProps) {
   if (vault.backend === "keychain") {
     return (
       <footer className={styles.footer}>
-        <span className={styles.ok}>
-          <LockIcon size="vault" />
+        <span className={styles.state}>
+          <span className={styles.ok}>
+            <LockIcon size="vault" />
+          </span>
+          <span>{t.keychain}</span>
         </span>
-        <span>{t.keychain}</span>
         {count}
       </footer>
     );

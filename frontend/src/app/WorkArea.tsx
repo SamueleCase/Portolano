@@ -5,17 +5,19 @@ import type { VaultBackend } from "../components/SecretBadge";
 import { tabElementId } from "../components/tabIds";
 import { Tabs } from "../components/Tabs";
 import { backgroundControl } from "../design/background/backgroundControl";
-import { DetailPanel } from "../features/details/DetailPanel";
+import { entrance } from "../design/motion/sequence";
 import { EmptyDocument } from "../features/first-run/EmptyDocument";
 import { type Session, useSessionsStore } from "../features/sessions/store";
 import type { TreeIndex } from "../features/tree/treeModel";
 import { useGoToNode } from "../features/tree/useGoToNode";
 import { texts } from "../i18n/it";
 import { DETAIL_TAB, useWorkspace, VALIDATION_TAB } from "../state/workspace";
+import { DetailCard } from "./DetailCard";
 import { useFeatures } from "./features";
 import { SessionTab } from "./SessionTab";
 import styles from "./WorkArea.module.css";
 import { useWindowActions } from "./windowActions";
+import { useWindowLayout } from "./windowLayout";
 import { useWorkTabs } from "./workTabs";
 
 const PANEL = "work-panel";
@@ -26,9 +28,12 @@ interface WorkAreaProps {
 }
 
 /**
- * The work area (inventario §5.1, §4.8): the tab bar and the tab in front,
- * which is the detail of the selection, the validation (hook point
- * `validation`) or a session; the empty state for an empty document.
+ * The work area (handoff, «2a Finestra principale», S1, S3, S13): the centre
+ * and the right column of the window. With the detail in front, the room of
+ * the map (phase 4) and the detail card; with a session or the validation in
+ * front, the two columns together. The row of the tabs shows only while
+ * there is a session or the validation (DEC-051.14). An empty document has
+ * its empty state instead.
  */
 export function WorkArea({ index, backend }: WorkAreaProps) {
   const tabs = useWorkTabs(index);
@@ -40,10 +45,12 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
   const { closeTab } = useWindowActions();
   const Validation = useFeatures().validation;
   const goToNode = useGoToNode();
+  const layout = useWindowLayout();
 
   // A tab that went away (a session closed from its own header) leaves the detail in front.
   const active = tabs.some((tab) => tab.id === activeTab) ? activeTab : DETAIL_TAB;
   const session: Session | undefined = sessions.find((candidate) => candidate.id === active);
+  const tabbed = tabs.some((tab) => tab.kind !== "detail");
 
   // The background calms down while a session is in front (inventario §3.1).
   useEffect(() => {
@@ -53,22 +60,33 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
 
   if (tabs.length === 0) {
     return (
-      <main className={styles.area}>
-        <EmptyDocument backend={backend} />
+      <main className={styles.area} data-layout={layout}>
+        <div className={styles.empty}>
+          <EmptyDocument backend={backend} />
+        </div>
       </main>
     );
   }
 
   const selected = selectedId === null ? undefined : index.entries.get(selectedId);
+  const panel = tabbed
+    ? { role: "tabpanel", "aria-labelledby": tabElementId(PANEL, active) }
+    : undefined;
   return (
-    <main className={styles.area} aria-label={texts.app.work.panel}>
-      <Tabs tabs={tabs} selectedId={active} onSelect={showTab} onClose={closeTab} panelId={PANEL} />
-      <div
-        id={PANEL}
-        role="tabpanel"
-        aria-labelledby={tabElementId(PANEL, active)}
-        className={styles.panelSlot}
-      >
+    <main className={styles.area} aria-label={texts.app.work.panel} data-layout={layout}>
+      {tabbed && (
+        // The third to come in, the first time the row shows.
+        <div {...entrance(2)}>
+          <Tabs
+            tabs={tabs}
+            selectedId={active}
+            onSelect={showTab}
+            onClose={closeTab}
+            panelId={PANEL}
+          />
+        </div>
+      )}
+      <div id={PANEL} {...panel} className={styles.panel}>
         {session ? (
           <SessionTab
             key={session.id}
@@ -76,16 +94,16 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
             entry={index.entries.get(session.nodeId)}
             summary={summaries[session.id] ?? ""}
           />
-        ) : (
-          <GlassPanel className={styles.panel}>
-            {active === VALIDATION_TAB && Validation ? (
-              <Validation onGoToNode={goToNode} />
-            ) : selected ? (
-              <DetailPanel key={selected.node.id} entry={selected} backend={backend} />
-            ) : (
-              <p className={styles.hint}>{texts.app.work.noSelection}</p>
-            )}
+        ) : active === VALIDATION_TAB && Validation ? (
+          <GlassPanel className={styles.validation}>
+            <Validation onGoToNode={goToNode} />
           </GlassPanel>
+        ) : (
+          <div className={styles.columns}>
+            {/* The room of the map (phase 4): nothing drawn in it yet. */}
+            <section aria-label={texts.components.route.label} className={styles.map} />
+            <DetailCard selected={selected} backend={backend} />
+          </div>
         )}
       </div>
     </main>

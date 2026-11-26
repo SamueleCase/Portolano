@@ -1,4 +1,6 @@
-/* The sidebar of inventario §5.1: a glass column. */
+/* The index of «2a Finestra principale»: the card of the menu (padding
+   16 × 12 × 14 of `GlassPanel`), the filters on top, the tree in the middle,
+   the vault and its tools at the bottom. */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -6,68 +8,45 @@
   overflow: hidden;
 }
 
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-2);
-}
-
-/* The search with the "+" of the new nodes on its right (DEC-050). */
-.searchRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.searchField {
-  flex: 1;
-  min-width: 0;
-}
-
-/* A square as tall as the search field. The class of the row raises the
-   specificity above the padding of the button. */
-.searchRow .addButton {
-  flex: none;
-  width: var(--size-control);
-  height: var(--size-control);
-  padding: 0;
-}
-
 .filters {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   gap: var(--space-fine-5);
+  margin-bottom: var(--space-fine-12);
 }
 
+/* The rows scroll; the few pixels around them keep the ring of the focus,
+   2 px out of a row, inside the scrolling box. */
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  margin: calc(-1 * var(--space-fine-4));
+  padding: var(--space-fine-4);
   overflow: auto;
-  padding: var(--space-1) var(--space-2) var(--space-2);
 }
 
 .tree {
   display: flex;
   flex-direction: column;
+  gap: var(--space-fine-3);
   outline: none;
 }
 
 .empty {
   margin: 0;
-  padding: var(--space-fine-28) var(--space-4);
-  color: var(--color-text-muted);
+  padding: var(--space-fine-4);
+  color: var(--color-text-secondary);
   line-height: var(--line-height-body);
-  text-align: center;
 }
 
 .skeleton {
   display: flex;
   flex-direction: column;
   gap: var(--space-fine-10);
-  padding: var(--space-fine-10) var(--space-2);
+  padding: var(--space-fine-10) var(--space-fine-12);
 }
 
 .bone,
@@ -83,51 +62,51 @@
 
 .boneNested {
   width: 70%;
-  margin-left: var(--size-indent);
+  margin-left: var(--size-index-number);
+}
+
+/* The vault and, on its right, the tools of DEC-051.10. */
+.foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-fine-4);
+  padding-top: var(--space-fine-12);
 }
 
 /* The footer of a locked file vault whose unlock dialog is not there: the
    look of `VaultStatus`, without the button. */
 .vaultFooter {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-fine-10) var(--space-fine-14);
-  border-top: var(--border-width) solid var(--color-border);
-  color: var(--color-text-muted);
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-fine-2);
+  min-width: 0;
+  padding-left: var(--space-fine-4);
   font-size: var(--font-size-label);
 }
 
 .vaultState {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-fine-8);
   border-radius: var(--radius-tiny);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
 }
 
 .vaultCount {
-  margin-left: auto;
-  font-family: var(--font-mono);
-}
-
-/* The footer of the vault and, on its right, the tools of DEC-050. The footer
-   keeps its own look; the tools take the same top border, so that the two
-   read as one line. */
-.foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
 }
 
 .tools {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--space-1);
-  padding-right: var(--space-2);
-  border-top: var(--border-width) solid var(--color-border);
+  gap: var(--space-fine-2);
 }
 
 /* The class of the tools raises the specificity above the padding of the button. */
 .tools .toolButton {
-  padding: var(--space-1);
+  padding: var(--space-fine-6);
 }

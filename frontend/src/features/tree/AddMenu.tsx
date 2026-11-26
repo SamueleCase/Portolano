@@ -10,10 +10,11 @@ import iconStyles from "../../components/icons/Icon.module.css";
 import { iconSizeClass } from "../../components/icons/iconSizes";
 import { texts } from "../../i18n/it";
 import { useWorkspace } from "../../state/workspace";
-import styles from "./Sidebar.module.css";
+import styles from "./AddMenu.module.css";
 
 /**
- * The "+" next to the search (DEC-050): a menu with the new connection (the
+ * The "+" of the bar, after the search (DEC-050.3, DEC-051.10): the round
+ * primary, drawn towards the pointer, with a menu of the new connection (the
  * protocol first, ambiguity 10), the new folder, the new credential and the
  * import. An entry whose function is not mounted is disabled with the reason
  * (DEC-035); with none of them mounted the button itself is.
@@ -58,6 +59,8 @@ export function AddMenu() {
     <>
       <GuardedButton
         ref={setAnchor}
+        variant="primary"
+        magnetic
         className={styles.addButton}
         aria-label={t.label}
         aria-haspopup="menu"

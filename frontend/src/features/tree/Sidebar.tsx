@@ -1,18 +1,18 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useWindowActions } from "../../app/windowActions";
 import { FilterChip } from "../../components/FilterChip";
 import { GlassPanel } from "../../components/GlassPanel";
 import type { VaultBackend } from "../../components/SecretBadge";
-import { TextField } from "../../components/TextField";
+import { classNames } from "../../components/classNames";
 import { visibleText } from "../../components/visibleText";
+import { entrance } from "../../design/motion/sequence";
 import { interpolate } from "../../i18n/format";
 import { texts } from "../../i18n/it";
 import { presentFailure } from "../../ipc/errors";
 import { searchQuery } from "../../ipc/queries";
 import { type TreeFilter, useWorkspace } from "../../state/workspace";
-import { AddMenu } from "./AddMenu";
 import { MoveToDialog } from "./MoveToDialog";
 import { NodeContextMenu } from "./NodeContextMenu";
 import { NodeTree } from "./NodeTree";
@@ -30,21 +30,19 @@ const FILTERS: readonly TreeFilter[] = ["all", "ssh", "rdp", "credentials", "fav
 const SEARCH_DELAY_MS = 150;
 
 /**
- * The sidebar (inventario §5.1, DEC-050): the search (name, host, tag, by the
- * backend) with the "+" of the new nodes and the import, the filters, the
- * tree with its context menu and empty states, the footer of the vault with
- * "Valida" and "Preferenze".
+ * The index (handoff, «Scheda del menu», DEC-051.10): the card of the menu
+ * with the filters, the numbered tree with its context menu and empty
+ * states, the footer of the vault with "Valida" and "Preferenze". It shows
+ * what the search of the bar (`SearchField`: name, host, tag, by the backend)
+ * finds once the typing pauses.
  */
 export function Sidebar({ backend }: { backend: VaultBackend }) {
   const t = texts.tree;
   const actions = useWindowActions();
   const tree = useTreeIndex();
   const query = useWorkspace((state) => state.query);
-  const setQuery = useWorkspace((state) => state.setQuery);
   const filter = useWorkspace((state) => state.filter);
   const setFilter = useWorkspace((state) => state.setFilter);
-  const searchRequests = useWorkspace((state) => state.searchRequests);
-  const searchField = useRef<HTMLInputElement>(null);
   const [menu, setMenu] = useState<{ id: string; position: { x: number; y: number } }>();
   const [moving, setMoving] = useState<string>();
 
@@ -68,42 +66,30 @@ export function Sidebar({ backend }: { backend: VaultBackend }) {
     [index, filter, searching, found],
   );
 
-  // ⌘F and "Cerca" of the menu.
-  useEffect(() => {
-    if (searchRequests > 0) searchField.current?.focus();
-  }, [searchRequests]);
-
   const menuEntry = menu && index?.entries.get(menu.id);
+  // The second to come in, after the bar (handoff, «Ingresso in sequenza»).
+  const motion = entrance(1);
 
   return (
-    <GlassPanel as="aside" className={styles.sidebar} aria-label={t.sidebar}>
-      <div className={styles.head}>
-        <div className={styles.searchRow}>
-          <TextField
-            ref={searchField}
-            type="search"
-            variant="search"
-            label={t.search}
-            placeholder={t.searchPlaceholder}
-            aria-keyshortcuts="Meta+F"
-            className={styles.searchField}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-          <AddMenu />
-        </div>
-        <div role="group" aria-label={t.filters.label} className={styles.filters}>
-          {FILTERS.map((option) => (
-            <FilterChip
-              key={option}
-              active={filter === option}
-              onToggle={() => setFilter(option)}
-              {...(option === "favorites" && { label: t.filters.favoritesLabel })}
-            >
-              {t.filters[option]}
-            </FilterChip>
-          ))}
-        </div>
+    <GlassPanel
+      as="aside"
+      variant="menu"
+      spotlight
+      aria-label={t.sidebar}
+      {...motion}
+      className={classNames(styles.sidebar, motion.className)}
+    >
+      <div role="group" aria-label={t.filters.label} className={styles.filters}>
+        {FILTERS.map((option) => (
+          <FilterChip
+            key={option}
+            active={filter === option}
+            onToggle={() => setFilter(option)}
+            {...(option === "favorites" && { label: t.filters.favoritesLabel })}
+          >
+            {t.filters[option]}
+          </FilterChip>
+        ))}
       </div>
       <div className={styles.body}>
         {index === undefined ? (
