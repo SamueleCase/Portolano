@@ -103,7 +103,7 @@ function OpenCreateVaultDialog({ onClose, onCreated }: CreateVaultDialogProps) {
       footer={
         <>
           <Button onClick={onClose}>{texts.dialogs.cancel}</Button>
-          <Button variant="primary" type="submit" loading={create.isPending}>
+          <Button variant="primary" type="submit" magnetic loading={create.isPending}>
             {t.create}
           </Button>
         </>

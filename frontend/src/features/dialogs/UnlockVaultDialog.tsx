@@ -3,9 +3,7 @@ import { useRef, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Dialog } from "../../components/Dialog";
-import { LockIcon } from "../../components/icons/LockIcon";
 import { TextField } from "../../components/TextField";
-import { visibleText } from "../../components/visibleText";
 import { texts } from "../../i18n/it";
 import { presentFailure } from "../../ipc/errors";
 import { useUnlockVault } from "../../ipc/mutations";
@@ -21,9 +19,11 @@ interface UnlockVaultDialogProps {
 }
 
 /**
- * The unlock dialog of the file vault (inventario §5.10): the master
- * password goes to `unlock_vault` in one command and its field empties at
- * once; a wrong one shows the error under the field.
+ * The unlock dialog of the file vault (inventario §5.10, «S5 Dialoghi»):
+ * the master password goes to `unlock_vault` in one command and its field
+ * empties at once; a wrong one shows the error under the field. The path of
+ * the vault is the subtitle; "Apri senza segreti" on the left, "Sblocca", the
+ * default action, on the right, as in every dialog.
  */
 export function UnlockVaultDialog(props: UnlockVaultDialogProps) {
   return props.open ? <OpenUnlockVaultDialog {...props} /> : null;
@@ -55,30 +55,33 @@ function OpenUnlockVaultDialog({ onClose, onUnlocked }: UnlockVaultDialogProps) 
   };
 
   return (
-    <Dialog open onClose={onClose} label={t.title} width="small" centered onSubmit={submit}>
-      <span className={styles.vaultTile} aria-hidden="true">
-        <LockIcon size="vault" />
-      </span>
-      <h2 className={styles.centeredTitle}>{t.title}</h2>
-      {vault?.path && <p className={styles.path}>{visibleText(vault.path)}</p>}
-      <div className={styles.unlockField}>
-        <TextField
-          key={generation}
-          ref={field}
-          label={t.field}
-          type="password"
-          autoComplete="current-password"
-          message={error ? { tone: "error", text: error } : undefined}
-          shake={Boolean(error)}
-        />
-      </div>
+    <Dialog
+      open
+      onClose={onClose}
+      title={t.title}
+      // The dialog makes the path visible (DEC-024), as every subtitle.
+      subtitle={vault?.path || undefined}
+      width="small"
+      onSubmit={submit}
+      footer={
+        <>
+          <Button onClick={onClose}>{t.withoutSecrets}</Button>
+          <Button variant="primary" type="submit" magnetic loading={unlock.isPending}>
+            {t.unlock}
+          </Button>
+        </>
+      }
+    >
+      <TextField
+        key={generation}
+        ref={field}
+        label={t.field}
+        type="password"
+        autoComplete="current-password"
+        message={error ? { tone: "error", text: error } : undefined}
+        shake={Boolean(error)}
+      />
       <p className={styles.hint}>{t.hint}</p>
-      <div className={styles.halves}>
-        <Button onClick={onClose}>{t.withoutSecrets}</Button>
-        <Button variant="primary" type="submit" loading={unlock.isPending}>
-          {t.unlock}
-        </Button>
-      </div>
     </Dialog>
   );
 }

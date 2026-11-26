@@ -1,0 +1,15 @@
+/* The confirmation of «S5 Dialoghi»: what the deletion does in the text of
+   the dialog, 14 px; the undo under it, 13 px in neutral-300. */
+.text {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-dialog-text);
+  line-height: var(--line-height-body);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}

@@ -406,6 +406,42 @@ export const tokens = {
   "--space-fine-4": "4px",
   "--space-fine-8": "8px",
 
+  // The pages, the dialogs and the first run of the restyle (S4, S5, S9,
+  // «2a Primo avvio»). The text of a dialog is 14 px, its hints 13 px.
+  "--font-size-dialog-text": "14px",
+  "--space-fine-24": "24px",
+  // A page in the window (S4): its title in Caprasimo 46 px (the handoff
+  // gives 44–68 px for the titles of the pages), the line beside it 14 px,
+  // the two columns of its card 44 px apart.
+  "--font-size-page-title": "46px",
+  "--line-height-page-title": "1.05",
+  "--font-size-page-hint": "14px",
+  "--space-page-columns": "44px",
+  // The empty document (S9): a title of 52 px over the map, the text 16 px,
+  // in a column of 380 px.
+  "--font-size-empty-hero": "52px",
+  "--line-height-empty-hero": "1.02",
+  "--font-size-empty-text": "16px",
+  "--width-empty-document": "380px",
+  // The first run («2a Primo avvio»): the wordmark 21 px at 64 × 56 px from
+  // the corner; the title, as a page, over a line of 17 px in a column of
+  // 340 px at the bottom left; the two choices, cards of 330 and 310 px whose
+  // titles are 22 px and texts 13.5 px. The orbits fill a square of 640 px
+  // in the window of 1280 × 800, smaller in a smaller window, centred a
+  // little right of the middle (700 of 1210 px in the table).
+  "--font-size-first-run-brand": "21px",
+  "--font-size-first-run-lead": "17px",
+  "--font-size-choice-title": "22px",
+  "--line-height-choice-title": "1.2",
+  "--font-size-choice-text": "13.5px",
+  "--space-first-run-x": "64px",
+  "--space-first-run-y": "56px",
+  "--width-first-run-intro": "340px",
+  "--width-first-run-create": "330px",
+  "--width-first-run-open": "310px",
+  "--size-first-run-scene": "min(80vh, 50vw)",
+  "--position-first-run-centre": "58%",
+
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
   "--radius-sm": "8px",

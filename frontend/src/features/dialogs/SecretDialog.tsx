@@ -129,11 +129,13 @@ function OpenSecretDialog({
       title={secretTitle(slot, replacing)}
       subtitle={nodeLabel}
       width="small"
+      // The sage frame of «Imposta la password» in «S5 Dialoghi».
+      frame="accent-2"
       onSubmit={submit}
       footer={
         <>
           <Button onClick={onClose}>{texts.dialogs.cancel}</Button>
-          <Button variant="primary" type="submit" loading={busy}>
+          <Button variant="primary" type="submit" magnetic loading={busy}>
             {mode === "stage" ? t.stage : t.save[backend]}
           </Button>
         </>

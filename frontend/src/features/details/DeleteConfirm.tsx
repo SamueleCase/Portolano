@@ -16,6 +16,7 @@ import { showToast } from "../../state/toasts";
 import { useWorkspace } from "../../state/workspace";
 import { indexTree, isWithin, readablePath } from "../tree/treeModel";
 import { useGoToNode } from "../tree/useGoToNode";
+import confirmStyles from "./DeleteConfirm.module.css";
 import { useDeleteConfirm } from "./deleteStore";
 import { deleteUsage } from "./deleteUsage";
 import styles from "./Details.module.css";
@@ -37,7 +38,9 @@ function title(preview: DeletePreview, name: string): string {
  * inheritance, the content and the secrets of a folder, "Elimina comunque"
  * when used. Enter means "Annulla", the default action. Once deleted,
  * "Annulla" of the toast puts everything back for 10 seconds (`undo_delete`);
- * then the secrets leave the vault.
+ * then the secrets leave the vault. As «S5 Dialoghi»: 350 px, what happens
+ * in the text and the undo under it, quieter. "Elimina" keeps the one red of
+ * the destructive actions (DEC-051.5), where the table draws the accent.
  */
 export function DeleteConfirm() {
   const t = texts.details.remove;
@@ -57,6 +60,8 @@ export function DeleteConfirm() {
     usage?.credentialsUsed ? t.credentialText : "",
     usage?.otherReferences ? t.referencesText : "",
   ].filter((text) => text !== "");
+  // A deletion used only by inheritance has no consequence to tell: the undo stays alone.
+  const outcome = used ? consequences.join(" ") : t.unused;
 
   const undoDeletion = (undoId: string) =>
     void undo(undoId)
@@ -103,7 +108,7 @@ export function DeleteConfirm() {
       onClose={dismiss}
       title={preview ? title(preview, name) : undefined}
       subtitle={preview ? readablePath(preview.path) : undefined}
-      width="medium"
+      width="small"
       initialFocus={cancel}
       // Enter is "Annulla" here (SPEC-UI §5.5).
       onSubmit={dismiss}
@@ -112,7 +117,12 @@ export function DeleteConfirm() {
           <Button ref={cancel} type="submit" className={styles.defaultCancel}>
             {t.cancel}
           </Button>
-          <Button variant="danger" loading={deleteNode.isPending} onClick={() => void confirm()}>
+          <Button
+            variant="danger"
+            magnetic
+            loading={deleteNode.isPending}
+            onClick={() => void confirm()}
+          >
             {used ? t.deleteAnyway : t.delete}
           </Button>
         </>
@@ -149,7 +159,7 @@ export function DeleteConfirm() {
         </Card>
       )}
       {preview && preview.node_type.type === "folder" && preview.descendants > 0 && (
-        <p className={styles.dialogText}>
+        <p className={confirmStyles.text}>
           {interpolate(t.folder, {
             elements: plural(preview.descendants, t.elements),
             secrets: plural(preview.secrets, t.secrets),
@@ -157,9 +167,10 @@ export function DeleteConfirm() {
         </p>
       )}
       {preview && (
-        <p className={styles.dialogText}>
-          {[used ? consequences.join(" ") : t.unused, t.undoHint].join(" ")}
-        </p>
+        <>
+          {outcome && <p className={confirmStyles.text}>{outcome}</p>}
+          <p className={confirmStyles.hint}>{t.undoHint}</p>
+        </>
       )}
     </Dialog>
   );

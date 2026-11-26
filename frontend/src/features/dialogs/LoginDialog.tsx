@@ -71,7 +71,7 @@ function OpenLoginDialog({
       footer={
         <>
           <Button onClick={onClose}>{texts.dialogs.cancel}</Button>
-          <Button variant="primary" type="submit">
+          <Button variant="primary" type="submit" magnetic>
             {t.connect}
           </Button>
         </>
