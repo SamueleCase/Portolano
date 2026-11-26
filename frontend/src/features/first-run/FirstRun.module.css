@@ -1,105 +1,70 @@
+/* «2a Primo avvio»: the whole window, the wordmark at the top left, the
+   title at the bottom left, the orbits of the mark a little right of the
+   middle with the two choices on them. */
 .screen {
   position: relative;
   z-index: var(--z-app);
-  display: flex;
-  min-height: 100vh;
-  padding: var(--space-5);
+  height: 100vh;
+  overflow: hidden;
 }
 
-/* The dialog of the first run (inventario §5.12), on its own: 460 px, the
-   glass and the padding of the centered dialogs. */
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-fine-14);
-  width: min(var(--width-dialog-medium), calc(100vw - var(--width-dialog-margin)));
-  margin: auto;
-  padding: var(--space-fine-26) var(--space-fine-22);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-surface);
-  background: var(--color-glass-modal);
-  box-shadow: var(--shadow-edge), var(--shadow-modal);
-  -webkit-backdrop-filter: var(--blur-modal);
-  backdrop-filter: var(--blur-modal);
-  animation: enter var(--duration-base) var(--ease-spring);
+.screen[inert] {
+  visibility: hidden;
 }
 
 .brand {
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  top: var(--space-first-run-y);
+  left: var(--space-first-run-x);
   margin: 0;
-  font-size: var(--font-size-logo-large);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-first-run-brand);
+  font-weight: var(--font-weight-heading);
+}
+
+.intro {
+  position: absolute;
+  bottom: var(--space-first-run-y);
+  left: var(--space-first-run-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-fine-12);
+  width: var(--width-first-run-intro);
+}
+
+/* The lead read whole by assistive technologies (`FirstRun`). */
+.hidden {
+  position: absolute;
+  width: var(--space-fine-1);
+  height: var(--space-fine-1);
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-page-title);
+  letter-spacing: var(--tracking-heading);
 }
 
 .lead {
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-lead);
-  line-height: var(--line-height-lead);
-  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-first-run-lead);
+  line-height: var(--line-height-default);
 }
 
-.primary,
-.secondary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-fine-14) var(--space-4);
-  border-radius: var(--radius-card);
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out);
-}
-
-.primary {
-  border: 0;
-  background: var(--color-accent);
-  color: var(--color-text-on-accent);
-}
-
-.primary:hover {
-  background: var(--color-accent-hover);
-}
-
-.secondary {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-field);
-}
-
-.secondary:hover {
-  background: var(--color-active);
-}
-
-.choiceTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-section-title);
-  font-weight: var(--font-weight-strong);
-}
-
-.choiceText {
-  font-size: var(--font-size-secondary);
-}
-
-.secondary .choiceText {
-  color: var(--color-text-secondary);
-}
-
+/* The recent documents under the line (DEC-051.13). */
 .recents {
   display: flex;
   flex-direction: column;
   gap: var(--space-fine-6);
-}
-
-.recentTitle {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-group);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-group);
-  text-transform: uppercase;
+  margin-top: var(--space-fine-6);
 }
 
 .recentList {
@@ -113,34 +78,160 @@
 
 .recent {
   width: 100%;
-  padding: var(--space-fine-6) var(--space-fine-10);
+  padding: var(--space-fine-5) var(--space-fine-12);
   overflow: hidden;
   border: 0;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-row);
   background: transparent;
   color: var(--color-text-secondary);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--font-size-secondary);
+  font-weight: var(--font-weight-strong);
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
 }
 
+/* The hover of the rows of the index: an inner ring in sage. */
 .recent:hover {
-  background: var(--color-hover);
+  box-shadow: inset 0 0 0 var(--border-width-focus) var(--color-accent-2);
   color: var(--color-text-primary);
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(var(--motion-enter-offset));
-  }
+/* The square of the orbits, centred on the mark; the cards hang on it. */
+.scene {
+  position: absolute;
+  top: 50%;
+  left: var(--position-first-run-centre);
+  width: var(--size-first-run-scene);
+  height: var(--size-first-run-scene);
+  translate: -50% -50%;
 }
 
-.screen[inert] {
-  visibility: hidden;
+.orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--color-neutral-600);
+  stroke-linecap: round;
+  stroke-width: var(--size-stroke);
+}
+
+.sageDot {
+  fill: var(--color-accent-2);
+}
+
+.accentDot {
+  fill: var(--color-accent);
+}
+
+.createLine,
+.openLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: var(--size-first-run-line);
+}
+
+.createLine {
+  stroke: var(--color-accent);
+}
+
+.openLine {
+  stroke: var(--color-accent-2);
+}
+
+.disc {
+  fill: var(--color-surface);
+}
+
+/* The mark of `Logo` in the disc, at the size of the drawing. */
+.mark {
+  --size-logo-large: var(--size-first-run-mark);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  translate: -50% -50%;
+}
+
+/* A choice: a raised card, drawn towards the pointer (`translate`). */
+.choice {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-fine-4);
+  padding: var(--space-fine-20) var(--space-fine-24);
+  border: 0;
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    translate var(--duration-magnet) var(--ease-out);
+}
+
+.choice:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-accent);
+  outline-offset: var(--space-fine-2);
+}
+
+.create {
+  width: var(--width-first-run-create);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.create:hover {
+  background: var(--color-accent-hover);
+}
+
+.open {
+  width: var(--width-first-run-open);
+  background: var(--color-surface);
+}
+
+.open:hover {
+  background: var(--color-hover);
+}
+
+.number {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-group);
+}
+
+.open .number {
+  color: var(--color-accent-2);
+}
+
+.choiceTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-choice-title);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-choice-title);
+}
+
+.choiceText {
+  font-size: var(--font-size-choice-text);
+}
+
+.open .choiceText {
+  color: var(--color-text-muted);
 }
 
 /* The frame of the main window, 18 px from the edges, for the page of the

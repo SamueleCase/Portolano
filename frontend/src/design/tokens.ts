@@ -437,10 +437,15 @@ export const tokens = {
   "--space-first-run-x": "64px",
   "--space-first-run-y": "56px",
   "--width-first-run-intro": "340px",
-  "--width-first-run-create": "330px",
-  "--width-first-run-open": "310px",
+  // In a narrow window the cards narrow too, to stay inside it.
+  "--width-first-run-create": "min(330px, 30vw)",
+  "--width-first-run-open": "min(310px, 28vw)",
   "--size-first-run-scene": "min(80vh, 50vw)",
   "--position-first-run-centre": "58%",
+  // The mark fills the disc in the middle of the orbits: 80 of its 640.
+  "--size-first-run-mark": "calc(var(--size-first-run-scene) / 8)",
+  // The lines from the mark to the choices, 3.5 px as the routes of the map.
+  "--size-first-run-line": "3.5px",
 
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
