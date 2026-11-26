@@ -6,6 +6,7 @@ import { tabElementId } from "../components/tabIds";
 import { Tabs } from "../components/Tabs";
 import { backgroundControl } from "../design/background/backgroundControl";
 import { EmptyDocument } from "../features/first-run/EmptyDocument";
+import { OrbitMap } from "../features/map/OrbitMap";
 import { type Session, useSessionsStore } from "../features/sessions/store";
 import type { TreeIndex } from "../features/tree/treeModel";
 import { useGoToNode } from "../features/tree/useGoToNode";
@@ -42,11 +43,11 @@ interface WorkAreaProps {
 
 /**
  * The work area (handoff, «2a Finestra principale», S1, S3, S13): the centre
- * and the right column of the window. With the detail in front, the room of
- * the map (phase 4) and the detail card; with a session or the validation in
+ * and the right column of the window. With the detail in front, the orbit
+ * map and the detail card; with a session or the validation in
  * front, the two columns together. The row of the tabs shows only while
  * there is a session or the validation (DEC-051.14). An empty document has
- * its empty state instead.
+ * its empty state beside the empty orbits of the map (S9).
  */
 export function WorkArea({ index, backend }: WorkAreaProps) {
   const tabs = useWorkTabs(index);
@@ -75,10 +76,14 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
   useEffect(() => () => backgroundControl.setSessionTabActive(false), []);
 
   if (tabs.length === 0) {
+    // The empty document (S9): its text on the left, the empty orbits on the right.
     return (
       <main className={styles.area} data-layout={layout}>
         <div className={styles.empty}>
-          <EmptyDocument backend={backend} />
+          <div className={styles.emptyText}>
+            <EmptyDocument backend={backend} />
+          </div>
+          <OrbitMap index={index} backend={backend} className={styles.map} />
         </div>
       </main>
     );
@@ -114,8 +119,7 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
           </GlassPanel>
         ) : (
           <div className={styles.columns}>
-            {/* The room of the map (phase 4), named after the nodes it will draw: nothing in it yet. */}
-            <section aria-label={texts.tree.label} className={styles.map} />
+            <OrbitMap index={index} backend={backend} className={styles.map} />
             <DetailCard selected={selected} backend={backend} seenRef={cardSeen} />
           </div>
         )}

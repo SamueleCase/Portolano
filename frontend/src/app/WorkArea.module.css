@@ -49,9 +49,21 @@
   padding: var(--space-fine-26) var(--space-fine-28);
 }
 
+/* The empty document (S9): its text in a column on the left, the empty
+   orbits of the map in the rest, under 1040 px the text alone. */
 .empty {
-  display: flex;
+  display: grid;
   flex: 1;
+  grid-template-columns: minmax(0, var(--size-map-empty-text)) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.area[data-layout="single"] .empty {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.emptyText {
+  display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: auto;
