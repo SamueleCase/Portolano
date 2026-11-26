@@ -37,6 +37,14 @@ interface TabsProps {
   panelId: string;
 }
 
+/**
+ * The states a session tab also writes in words, beside its dot: the dot of a
+ * failure and the dot of a connection differ only in a color that some users
+ * cannot tell apart (SPEC-UI §1.6). The dot already names it for assistive
+ * technologies.
+ */
+const SPOKEN_STATES: ReadonlySet<DotState> = new Set(["connecting", "failed"]);
+
 function kindLabel(tab: WorkTab): string {
   if (tab.kind === "validation") {
     return plural(tab.problems ?? 0, texts.components.tabs.problems);
@@ -45,8 +53,10 @@ function kindLabel(tab: WorkTab): string {
 }
 
 /**
- * The tab bar of the work area: a `tablist` where the arrows move and select,
- * Delete closes the focused tab, and "×" closes with the pointer.
+ * The row of the tabs of the work area (handoff, S1, S3, S13): pills with
+ * the dot of their state, the one in front on the surface. A `tablist` where
+ * the arrows move and select, Delete closes the focused tab, and "×" closes
+ * with the pointer.
  */
 export function Tabs({
   label = texts.components.tabs.label,
@@ -98,7 +108,11 @@ export function Tabs({
           <div
             key={tab.id}
             role="presentation"
-            className={classNames(styles.tab, selected && styles.selected)}
+            className={classNames(
+              styles.tab,
+              selected && styles.selected,
+              tab.closable && styles.closable,
+            )}
           >
             <button
               ref={(element) => {
@@ -122,6 +136,11 @@ export function Tabs({
               />{" "}
               <span className={styles.title}>{title}</span>{" "}
               <span className={styles.kind}>{kindLabel(tab)}</span>
+              {SPOKEN_STATES.has(tab.dot) && (
+                <span className={styles.kind} aria-hidden="true">
+                  {texts.components.statusDot[tab.dot].toLowerCase()}
+                </span>
+              )}
             </button>
             {tab.closable && (
               // Only for the pointer: a `tablist` may contain only tabs, and
