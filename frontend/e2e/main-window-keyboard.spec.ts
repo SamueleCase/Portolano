@@ -86,13 +86,16 @@ test.describe("the main window from the keyboard", () => {
     expect(namesIn(stops, "tree")).toHaveLength(1);
     expect(namesIn(stops, "footer")).toEqual([texts.components.vault.fileLocked]);
     expect(namesIn(stops, "tools")).toEqual([tools.validate, tools.preferences]);
+    // The orbit map is one stop, on the selected node.
+    expect(namesIn(stops, "map")).toHaveLength(1);
+    expect(namesIn(stops, "map")[0]).toMatch(/^bastion,/);
     expect(namesIn(stops, "detail")[0]).toBe(texts.app.toolbar.connect);
     expect(namesIn(stops, "actions")).toEqual(
       expect.arrayContaining([texts.details.actions.connect, texts.details.actions.edit]),
     );
   });
 
-  test("moves with Tab in the order of the window: bar, index, detail", async ({ page }) => {
+  test("moves with Tab in the order of the window: bar, index, map, detail", async ({ page }) => {
     await windowOnBastion(page);
 
     const stops = await sweep(page);
@@ -101,13 +104,14 @@ test.describe("the main window from the keyboard", () => {
     const first = stops.findIndex((stop) => stop.area === "search");
     const areas = [...stops.slice(first), ...stops.slice(0, first)].map((stop) => stop.area);
     const order = areas.filter((area, position) => area !== areas[position - 1]);
-    expect(order.slice(0, 8)).toEqual([
+    expect(order.slice(0, 9)).toEqual([
       "search",
       "add",
       "filters",
       "tree",
       "footer",
       "tools",
+      "map",
       "detail",
       "actions",
     ]);

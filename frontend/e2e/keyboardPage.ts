@@ -40,8 +40,8 @@ export interface FocusStop {
 /**
  * The areas of the main window a stop can be in, from the innermost; first
  * match wins (DEC-051.10): the search and "+" in the bar; the filters, the
- * tree, the vault and its tools in the index; the tabs; the detail card, with
- * the actions of the node inside it.
+ * tree, the vault and its tools in the index; the tabs; the orbit map; the
+ * detail card, with the actions of the node inside it.
  */
 const AREAS: [string, string][] = [
   ["dialog", "[role='dialog']"],
@@ -55,6 +55,7 @@ const AREAS: [string, string][] = [
   ["filters", "aside [role='group']"],
   ["footer", "aside footer"],
   ["actions", "header [role='group']"],
+  ["map", `[role='listbox'][aria-label='${texts.tree.label}']`],
   ["detail", `[role='region'][aria-label='${texts.components.statusDot.detail}']`],
 ];
 
