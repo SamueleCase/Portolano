@@ -91,4 +91,13 @@ describe("the magnet", () => {
 
     expect(pointer.subscribers()).toBe(0);
   });
+
+  it("goes back to rest when the level turns to «Fermo», with the pointer still", () => {
+    const { pointer, element, level } = setup();
+    pointer.moveTo({ x: 160, y: 130 });
+
+    level.setPreference(true);
+
+    expect(element.style.translate).toBe("");
+  });
 });

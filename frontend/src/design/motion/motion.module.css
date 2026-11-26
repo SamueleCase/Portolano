@@ -83,8 +83,3 @@
 .traced {
   stroke-dasharray: 1;
 }
-
-/* What the magnet moves: the `translate` it writes comes back in 250 ms. */
-.magnet {
-  transition: translate var(--duration-magnet) var(--ease-out);
-}

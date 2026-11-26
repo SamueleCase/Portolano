@@ -61,13 +61,12 @@ describe("the light of the cursor", () => {
     expect(element.style.getPropertyValue("--spot-x")).toBe("");
   });
 
-  it("goes off at the next frame when the level turns to «Fermo»", () => {
+  it("goes off when the level turns to «Fermo», with the pointer still", () => {
     const level = createMotionLevel(undefined);
     const { pointer, element } = setup(level);
     pointer.moveTo({ x: 80, y: 60 });
 
     level.setPreference(true);
-    pointer.moveTo({ x: 81, y: 60 });
 
     expect(element.style.getPropertyValue("--spot-y")).toBe("");
   });

@@ -53,6 +53,7 @@ export function createSpotlight(
       }
     },
     switchOff,
+    level,
     tracker,
   );
 }

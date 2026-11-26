@@ -72,6 +72,7 @@ export function createMagnet(
       }
     },
     release,
+    level,
     tracker,
   );
 }
