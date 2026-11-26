@@ -437,9 +437,10 @@ export const tokens = {
   "--space-first-run-x": "64px",
   "--space-first-run-y": "56px",
   "--width-first-run-intro": "340px",
-  // In a narrow window the cards narrow too, to stay inside it.
-  "--width-first-run-create": "min(330px, 30vw)",
-  "--width-first-run-open": "min(310px, 28vw)",
+  // In a narrow window the cards narrow too: at 900 px the card «Crea»
+  // stays clear of the wordmark and «Apri» inside the window.
+  "--width-first-run-create": "min(330px, 26vw)",
+  "--width-first-run-open": "min(310px, 25vw)",
   "--size-first-run-scene": "min(80vh, 50vw)",
   "--position-first-run-centre": "58%",
   // The mark fills the disc in the middle of the orbits: 80 of its 640.

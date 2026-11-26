@@ -22,6 +22,8 @@
   font-weight: var(--font-weight-heading);
 }
 
+/* It never rises past the middle of the window, under which the card «Crea»
+   never comes: in a short window the recent documents scroll instead. */
 .intro {
   position: absolute;
   bottom: var(--space-first-run-y);
@@ -30,20 +32,11 @@
   flex-direction: column;
   gap: var(--space-fine-12);
   width: var(--width-first-run-intro);
-}
-
-/* The lead read whole by assistive technologies (`FirstRun`). */
-.hidden {
-  position: absolute;
-  width: var(--space-fine-1);
-  height: var(--space-fine-1);
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  max-height: calc(50vh - var(--space-first-run-y) - var(--space-fine-16));
 }
 
 .title {
+  flex: none;
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--font-size-page-title);
@@ -53,6 +46,7 @@
 }
 
 .lead {
+  flex: none;
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-first-run-lead);
@@ -64,6 +58,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-fine-6);
+  min-height: 0;
   margin-top: var(--space-fine-6);
 }
 
@@ -71,8 +66,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-fine-2);
+  min-height: 0;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 
