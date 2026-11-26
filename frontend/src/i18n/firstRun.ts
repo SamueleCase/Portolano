@@ -1,7 +1,8 @@
 /** The texts of the first run and of the empty document (inventario §5.1, §5.12). */
 export const firstRun = {
   label: "Primo avvio",
-  lead: "Le connessioni vivono in un documento. Creane uno nuovo o apri quello che usi già.",
+  title: "Le connessioni vivono in un documento.",
+  lead: "Creane uno nuovo o apri quello che usi già.",
   create: {
     title: "Crea un nuovo documento",
     text: "Vuoto, pronto per la prima connessione o per un'importazione.",

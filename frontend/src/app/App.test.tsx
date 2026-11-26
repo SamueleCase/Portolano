@@ -123,7 +123,8 @@ describe("the window", () => {
 
     renderApp(state);
 
-    expect(await screen.findByText(texts.firstRun.lead)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: texts.firstRun.title })).toBeInTheDocument();
+    expect(screen.getByText(texts.firstRun.lead)).toBeInTheDocument();
   });
 
   it("creates a new document from the first run and shows it empty", async () => {

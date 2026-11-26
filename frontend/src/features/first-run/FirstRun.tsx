@@ -20,16 +20,6 @@ import { FirstRunScene } from "./FirstRunScene";
 import { useDocumentActions } from "./useDocumentActions";
 
 /**
- * The lead of the first run as the table sets it: its first sentence as the
- * title, the rest under it. Until the texts have the two parts, they are
- * cut from the one sentence of today, at its first full stop.
- */
-function splitLead(lead: string): [string, string] {
-  const end = lead.indexOf(". ");
-  return end < 0 ? [lead, ""] : [lead.slice(0, end + 1), lead.slice(end + 2)];
-}
-
-/**
  * The first run (inventario §5.12, «2a Primo avvio»): no document is open. A
  * new document or an existing one, both chosen with the native dialog
  * (SPEC-UI §4.6), as two cards on the orbits of the mark; the recent
@@ -44,7 +34,6 @@ export function FirstRun() {
   const recent = useQuery(recentDocumentsQuery);
   const recents = recent.data?.filter((document) => document.exists) ?? [];
   const preferences = usePreferencesRequest();
-  const [title, subtitle] = splitLead(t.lead);
   // The order of the table: the wordmark, the title, its line, then the cards (3 and 5).
   const brand = entrance(0);
   const heading = entrance(1);
@@ -80,21 +69,11 @@ export function FirstRun() {
           onOpen={() => void openChosen()}
         />
         <div className={styles.intro}>
-          {/* Read whole, as the texts have it; shown in two parts. */}
-          <h1 className={styles.hidden}>{t.lead}</h1>
-          <p
-            className={classNames(styles.title, heading.className)}
-            style={heading.style}
-            aria-hidden="true"
-          >
-            {title}
-          </p>
-          <p
-            className={classNames(styles.lead, lead.className)}
-            style={lead.style}
-            aria-hidden="true"
-          >
-            {subtitle}
+          <h1 className={classNames(styles.title, heading.className)} style={heading.style}>
+            {t.title}
+          </h1>
+          <p className={classNames(styles.lead, lead.className)} style={lead.style}>
+            {t.lead}
           </p>
           {recents.length > 0 && (
             <nav
