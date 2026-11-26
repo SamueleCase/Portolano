@@ -218,8 +218,16 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
   (`--font-size-button*`, `--size-toggle-*`, `--width-dialog-small`).
 - **Fasi 3–7**: `GroupHeader` senza `number` mostra il solo trattino: chi ridisegna una scheda passa i numeri; le
   `Card` piene dentro superfici dello stesso colore si distinguono poco, da rivedere quando si rifà la struttura.
+- **Fasi 3–4 (dalla fase 2)**: `Orbit` offre solo 60/100/150 s, le tavole usano anche 70–130 s e un anello da 14 s
+  attorno al nodo scelto: estendere l'API se serve; `DrawnLine` non disegna linee tratteggiate (il handoff le fa
+  comparire con una dissolvenza di 600 ms); `--color-spotlight*` duplicano l'accento invece di derivarlo.
 - **Stringhe da portare all'utente**: didascalie della galleria «Raggi e ombre», «Vetro del menu», «Cornice ad
-  angolo», «Etichetta numerata».
+  angolo», «Etichetta numerata», «Movimento», «Ingresso in sequenza», «Orbite», «Bottone magnetico», «Linea che si
+  disegna», «Contatore di caricamento», «Luce del cursore».
+- **Domande aperte all'utente (fase 2)**: contrasto del testo in accento al centro della luce del cursore (~3.3:1;
+  proposta: eccezione registrata); nuovo testo di `reduceMotionHint` («Ferma lo sfondo e le animazioni. Segue
+  anche l'impostazione di sistema.»); misura delle prestazioni nell'app vera con `VITE_PORTOLANO_FPS=1 npm run
+  tauri dev`.
 
 ## 8. Registro
 
