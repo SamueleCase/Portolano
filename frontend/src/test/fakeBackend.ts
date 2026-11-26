@@ -17,6 +17,7 @@ import {
   walk,
 } from "./fakeBackendModel";
 import * as nodes from "./fakeBackendNodes";
+import { LARGE_DOCUMENT_PATH, largeDocument } from "./fakeBackendLarge";
 import { sampleDocument } from "./fakeBackendSample";
 import * as vault from "./fakeBackendVault";
 import { detailsView } from "./fakeBackendDetails";
@@ -71,8 +72,12 @@ export function initialFakeState(): FakeBackendState {
  * installs the fake from `main.tsx`, where a test cannot pass a state.
  */
 export interface FakeSeed {
-  /** `none`: no document open, none recent (the first run). Default: the sample. */
-  document?: "sample" | "none";
+  /**
+   * `none`: no document open, none recent (the first run); `large`: the
+   * large document of the map by systems (`fakeBackendLarge.ts`). Default:
+   * the sample.
+   */
+  document?: "sample" | "none" | "large";
   /** What the native dialogs answer, as `FakeBackendState.dialogs`. */
   dialogs?: Partial<Omit<FakeBackendState["dialogs"], "configFiles">>;
   /** Whether the file vault starts locked; default: locked. */
@@ -120,6 +125,12 @@ export function seededFakeState(seed: FakeSeed): FakeBackendState {
   if (seed.document === "none") {
     state.document = null;
     state.recent = [];
+  }
+  if (seed.document === "large") {
+    const large = largeDocument(state, LARGE_DOCUMENT_PATH);
+    state.files[large.path] = large;
+    state.document = large;
+    state.recent = [large.path];
   }
   state.dialogs = { ...state.dialogs, ...seed.dialogs };
   if (seed.vaultLocked !== undefined) {
