@@ -80,12 +80,12 @@
   font-size: var(--font-size-small);
 }
 
-/* Far more ready to shrink than the name: it gives way first. */
+/* It takes only the room the name leaves, on the right: it gives way first. */
 .meta {
-  flex: 0 100 auto;
+  flex: 1 1 0;
   min-width: 0;
-  margin-left: auto;
   overflow: hidden;
+  text-align: right;
   color: var(--color-text-secondary);
   font-size: var(--font-size-group);
   text-overflow: ellipsis;
