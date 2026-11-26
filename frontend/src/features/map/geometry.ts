@@ -130,7 +130,7 @@ export function curve(from: Point, to: Point, centre: Point, level: boolean): st
   if (normal.x * (middle.x - centre.x) + normal.y * (middle.y - centre.y) < 0) {
     normal = { x: -normal.x, y: -normal.y };
   }
-  const bend = MAP.curveBend * length;
+  const bend = Math.min(MAP.curveBendMaxPx, MAP.curveBend * length);
   const first = { x: from.x + dx / 3 + normal.x * bend, y: from.y + dy / 3 + normal.y * bend };
   const second = {
     x: from.x + (2 * dx) / 3 + normal.x * bend,

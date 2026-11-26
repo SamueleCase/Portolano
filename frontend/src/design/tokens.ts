@@ -124,14 +124,15 @@ export const MAP = {
    * the average of Figtree 600 and Caprasimo: a label never takes more room
    * than the layout gives it (the stylesheet cuts it to that width).
    */
-  headingCharEm: 0.66,
-  bodyCharEm: 0.6,
+  headingCharEm: 0.74,
+  bodyCharEm: 0.68,
   lineEm: 1.25,
   /** The line to the detail card ends 18 px past the map, at 120/650 of its height (2a). */
   cardLinkGapPx: 18,
   cardLinkY: 120 / 650,
-  /** How much a curve between two stops bends away from the centre, over its length. */
-  curveBend: 0.28,
+  /** How much a curve between two stops bends away from the centre: over its length, at most 70 px. */
+  curveBend: 0.22,
+  curveBendMaxPx: 70,
   /** The legend, down on the left: 8 px in, 6 px up, 22 px a line, about 190 px wide. */
   legendInsetX: 8,
   legendInsetY: 6,
