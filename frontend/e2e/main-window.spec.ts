@@ -114,7 +114,9 @@ test.describe("the main window", () => {
 
     const path = windowBar(page).getByRole("navigation", { name: texts.editor.general.position });
 
-    await expect(path.getByRole("listitem")).toHaveText(["portolano.json", "/Clienti", "/ACME"]);
+    // The separator (" / ") is part of the step after it.
+    const steps = ["Clienti", "ACME"].map((name) => `${texts.paths.separator}${name}`.trim());
+    await expect(path.getByRole("listitem")).toHaveText(["portolano.json", ...steps]);
     await expect(path.getByRole("listitem").last()).toHaveAttribute("aria-current", "location");
   });
 
@@ -401,5 +403,59 @@ test.describe("the window at its widths", () => {
       }
       await shoot(page, `width-${width}`);
     });
+  }
+});
+
+/**
+ * The texts of the rows of the index that must be shown whole (the states,
+ * the counts, the numbers: all but the names, which may end in an ellipsis),
+ * with whether each one stays inside its row.
+ */
+async function indexStates(page: Page): Promise<{ text: string; inside: boolean }[]> {
+  return page.getByRole("treeitem").evaluateAll((rows) =>
+    rows.flatMap((row) => {
+      const box = row.getBoundingClientRect();
+      return [...row.querySelectorAll("span")]
+        .filter(
+          (span) =>
+            span.childElementCount === 0 &&
+            (span.textContent ?? "") !== "" &&
+            getComputedStyle(span).textOverflow !== "ellipsis",
+        )
+        .map((span) => {
+          const part = span.getBoundingClientRect();
+          return {
+            text: span.textContent ?? "",
+            inside: part.left >= box.left && part.right <= box.right + 0.5,
+          };
+        });
+    }),
+  );
+}
+
+test.describe("the states of the index", () => {
+  for (const width of [1280, 1040] as const) {
+    for (const vaultLocked of [true, false]) {
+      test(`shows every state whole at ${width} px, vault ${vaultLocked ? "locked" : "open"}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await openApp(page, { vaultLocked });
+        await documentTree(page);
+
+        const states = await indexStates(page);
+
+        const meta = texts.components.tree.meta;
+        expect(states.map((state) => state.text)).toEqual(
+          expect.arrayContaining([
+            "4",
+            meta.unsupported,
+            vaultLocked ? meta.locked : meta.present.file,
+          ]),
+        );
+        expect(states.filter((state) => !state.inside)).toEqual([]);
+        await shoot(page, `index-states-${width}-${vaultLocked ? "locked" : "open"}`);
+      });
+    }
   }
 });

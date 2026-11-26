@@ -50,12 +50,24 @@ const secretMeta: Record<SecretState, string> = {
 };
 
 /**
+ * The state of a session in the short words of its badge («connesso», «in
+ * corso», «errore», as S1 and S13 write it in the index): the long ones of
+ * the dot do not fit the narrow index. The accessible name keeps them.
+ */
+const sessionStates: Partial<Record<DotState, string>> = {
+  connecting: texts.components.statusBadge.connecting,
+  connected: texts.components.statusBadge.connected,
+  failed: texts.components.statusBadge.error,
+};
+
+/**
  * What the row writes on its right (handoff, «Riga dell'indice»: a count or a
  * state): the session first, then the state of an unsupported node or of the
  * secret of a credential, the count of a closed folder. A state is always in
- * words, never in a color alone (SPEC-UI §1.6); the host of a connection
- * stays in the accessible name of the row, which the narrow index has no
- * room to show.
+ * words, never in a color alone (SPEC-UI §1.6), and always whole: the name
+ * gives way first, and under its minimum the state goes to a second line.
+ * The host of a connection stays in the accessible name of the row, which
+ * the narrow index has no room to show.
  */
 function metaText(
   meta: TreeRowMeta | undefined,
@@ -64,7 +76,8 @@ function metaText(
   session: DotState,
 ): string | undefined {
   const t = texts.components;
-  if (session !== "idle") return t.statusDot[session].toLowerCase();
+  const shortState = sessionStates[session];
+  if (shortState !== undefined) return shortState.toLowerCase();
   if (kind === "unsupported") return t.tree.meta.unsupported;
   switch (meta?.kind) {
     case "secret":
@@ -127,16 +140,20 @@ export function TreeRow({
       <span className={styles.number} aria-hidden="true">
         {number}
       </span>
-      {dot && <span className={styles.color} style={{ background: dot }} aria-hidden="true" />}
-      <span className={styles.name}>
-        <HighlightedText text={name} match={highlight} />
-      </span>
-      {favorite && (
-        <span className={styles.star} role="img" aria-label={texts.components.tree.favorite}>
-          ★
+      <span className={styles.body}>
+        <span className={styles.label}>
+          {dot && <span className={styles.color} style={{ background: dot }} aria-hidden="true" />}
+          <span className={styles.name}>
+            <HighlightedText text={name} match={highlight} />
+          </span>
+          {favorite && (
+            <span className={styles.star} role="img" aria-label={texts.components.tree.favorite}>
+              ★
+            </span>
+          )}
         </span>
-      )}
-      {shownMeta !== undefined && <span className={styles.meta}>{shownMeta}</span>}
+        {shownMeta !== undefined && <span className={styles.meta}>{shownMeta}</span>}
+      </span>
     </div>
   );
 }

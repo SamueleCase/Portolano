@@ -33,7 +33,7 @@ export function Breadcrumbs({ documentName }: { documentName: string }) {
             >
               {position > 0 && (
                 <span className={styles.separator} aria-hidden="true" data-tauri-drag-region="">
-                  /
+                  {texts.paths.separator}
                 </span>
               )}
               <span className={styles.name} data-tauri-drag-region="">

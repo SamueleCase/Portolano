@@ -38,7 +38,8 @@ export const MOTION = {
  * The widths of the window where its body changes (DEC-051.9): under
  * `narrowBelowPx` the detail card narrows, under `singleBelowPx` the map
  * leaves and the detail takes the centre. Media queries cannot read custom
- * properties, so the window reads these with `matchMedia`.
+ * properties, so the window compares its width with these on each resize
+ * (`app/windowLayout.ts`).
  */
 export const WINDOW_LAYOUT = { narrowBelowPx: 1180, singleBelowPx: 1040 } as const;
 
@@ -272,9 +273,10 @@ export const tokens = {
   "--size-dot-large": "9px",
   "--size-marker": "8px",
   "--size-route-point": "11px",
-  // The native traffic lights as AppKit draws them (DEC-050): measures of the
-  // window chrome, not spacing, so they stay fixed whatever the spacing scale.
-  // The `trafficLightPosition` of `tauri.conf.json` is computed from them.
+  // The bar of the window before the restyle (DEC-050): no stylesheet uses
+  // these three since phase 3, they leave in phase 9. The traffic lights now
+  // sit in the first `--size-bar-start` of the bar, and `trafficLightPosition`
+  // follows from it (`app/Toolbar.module.css`).
   "--size-traffic-lights": "60px",
   "--size-traffic-lights-margin": "21px",
   "--size-window-bar": "56px",
@@ -393,6 +395,13 @@ export const tokens = {
   // and the next ones `INDEX_INDENT_PX` further in at each level.
   "--size-index-number": "18px",
   "--size-index-indent": `${INDEX_INDENT_PX}px`,
+  // The narrowest a name gets before the state of its row goes under it: a
+  // few letters of Figtree; most of a name of the first level, in Caprasimo.
+  "--size-index-name-min": "40px",
+  "--size-index-root-name-min": "96px",
+  // The vertical padding of the pill: 5 px at the row of 34 px, and in the
+  // same proportion of the row of the compact density (about 3.8 px).
+  "--size-index-row-padding": "calc(var(--size-row) * 5 / 34)",
   "--font-size-index-root": "19px",
   "--space-fine-4": "4px",
   "--space-fine-8": "8px",

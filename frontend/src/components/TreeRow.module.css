@@ -1,11 +1,12 @@
-/* The row of the index (handoff, «Riga dell'indice»): a pill 5 × 12 px, the
+/* The row of the index (handoff, «Riga dell'indice»): a pill 5 × 12 px (less
+   tall in the compact density, `--size-index-row-padding`), the
    number in a column of 18 px, the first two levels at the same place and
    each next one `--size-index-indent` further in (the third at 26 px). */
 .row {
   display: flex;
   align-items: baseline;
   gap: var(--space-fine-10);
-  padding: var(--space-fine-5) var(--space-fine-12);
+  padding: var(--size-index-row-padding) var(--space-fine-12);
   padding-left: calc(
     var(--space-fine-12) + max(0, var(--tree-depth, 0) - 1) * var(--size-index-indent)
   );
@@ -42,6 +43,27 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* The name and the state: on one line while the name keeps its minimum,
+   else the state goes under the name, whole. */
+.body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-fine-10);
+  min-width: 0;
+}
+
+/* The colour, the name and the star. It grows to push the state to the
+   right, and gives way first, down to `--size-index-name-min`. */
+.label {
+  display: flex;
+  flex: 1 1 var(--size-index-name-min);
+  align-items: baseline;
+  gap: var(--space-fine-8);
+  min-width: 0;
+}
+
 .color {
   flex: none;
   align-self: center;
@@ -50,7 +72,6 @@
   border-radius: var(--radius-round);
 }
 
-/* The name gives way last: the state on the right shrinks first (DEC-041.6). */
 .name {
   flex: 0 1 auto;
   min-width: 0;
@@ -59,6 +80,10 @@
   font-weight: var(--font-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.root .label {
+  flex-basis: var(--size-index-root-name-min);
 }
 
 /* The first level in Caprasimo, 19 px. */
@@ -80,15 +105,11 @@
   font-size: var(--font-size-small);
 }
 
-/* It takes only the room the name leaves, on the right: it gives way first. */
+/* Never cut: its natural width, on the right of the name or under it. */
 .meta {
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  text-align: right;
+  flex: none;
   color: var(--color-text-secondary);
   font-size: var(--font-size-group);
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 

@@ -93,6 +93,12 @@ describe("TreeRow", () => {
     expect(screen.getByText("connesso")).toBeInTheDocument();
   });
 
+  it("writes a failed session in the short word of its badge", () => {
+    render(<TreeRow name="db02" kind="ssh" depth={1} session="failed" />);
+
+    expect(screen.getByText("errore")).toBeInTheDocument();
+  });
+
   it("numbers a row of the root level, out of the accessibility tree", () => {
     render(<TreeRow name="Clienti" kind="folder" depth={0} number="01" expanded />);
 
