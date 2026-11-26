@@ -15,11 +15,12 @@ import styles from "./App.module.css";
 import { FeatureHost } from "./FeatureHost";
 import { featureRegistry } from "./featureRegistry";
 import { type FeatureRegistry, FeatureRegistryContext } from "./features";
+import { useLoadingShown } from "./loadingDelay";
 import { LoadingScreen } from "./LoadingScreen";
 import { MainWindow } from "./MainWindow";
 import { appSessionTransport } from "./sessionTransport";
 import { useAppearance } from "./useAppearance";
-import { useStartup } from "./useStartup";
+import { useDocumentOpening, useStartup } from "./useStartup";
 import { useWindowActionsValue, WindowActionsContext } from "./windowActions";
 import { createWindowServices, WindowServicesContext } from "./windowServices";
 
@@ -56,6 +57,25 @@ export function App({
 }
 
 /**
+ * The first run, and the loading over it while a document it opens or
+ * creates takes over `LOADING_DELAY_MS` (DEC-051.7). The first run stays
+ * mounted under the loading, hidden: its command is still running, and if
+ * it fails the first run comes back as it was.
+ */
+function FirstRunView() {
+  const opening = useDocumentOpening();
+  const shown = useLoadingShown(opening !== null);
+  return (
+    <>
+      {shown && opening && <LoadingScreen value={opening.progress} fileName={opening.fileName} />}
+      <div className={shown ? undefined : styles.uncovered} hidden={shown}>
+        <FirstRun />
+      </div>
+    </>
+  );
+}
+
+/**
  * The window over the animated background: the loading (only past
  * `LOADING_DELAY_MS`), the first run without a document, or the main window; the toasts and the functions of the hook
  * points over them, all with the actions of the window.
@@ -65,13 +85,14 @@ function Shell() {
   useAppearance();
   useSessionEndedEvents();
   const startup = useStartup();
+  const loadingShown = useLoadingShown(startup.view === "loading");
   const toasts = useToasts((state) => state.toasts);
   const dismiss = useToasts((state) => state.dismiss);
 
   return (
     <WindowActionsContext value={actions}>
       <BackgroundCanvas />
-      {startup.view === "loading" && (
+      {startup.view === "loading" && loadingShown && (
         <LoadingScreen value={startup.progress} fileName={startup.fileName} />
       )}
       {startup.view === "failed" && (
@@ -79,7 +100,7 @@ function Shell() {
           {texts.app.startFailed}: {visibleText(presentFailure(startup.error).message)}
         </p>
       )}
-      {startup.view === "firstRun" && <FirstRun />}
+      {startup.view === "firstRun" && <FirstRunView />}
       {startup.view === "document" && <MainWindow status={startup.status} />}
       <FeatureHost />
       <ToastViewport toasts={toasts} onDismiss={dismiss} />

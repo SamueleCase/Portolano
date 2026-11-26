@@ -7,3 +7,10 @@
   color: var(--color-text-secondary);
   text-align: center;
 }
+
+/* The first run, laid out as if this box were not there. Under the loading
+   of the document it opens the box is `hidden` instead, without this class,
+   which would override it. */
+.uncovered {
+  display: contents;
+}
