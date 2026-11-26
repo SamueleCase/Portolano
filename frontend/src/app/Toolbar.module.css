@@ -20,3 +20,21 @@
   border-radius: var(--radius-bar);
   background: var(--color-surface);
 }
+
+/* «S4 Preferenze»: the title of the page where the path is, as its last
+   name; «Chiudi» at the right end, wider than a button of a dialog. */
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: var(--space-fine-14);
+  overflow: hidden;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar .close {
+  flex: none;
+  padding-inline: var(--space-fine-24);
+}

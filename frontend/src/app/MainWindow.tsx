@@ -4,6 +4,8 @@ import type { AppStatus_Serialize, VaultKind } from "../bindings";
 import type { VaultBackend } from "../components/SecretBadge";
 import { backgroundControl } from "../design/background/backgroundControl";
 import { DeleteConfirm } from "../features/details/DeleteConfirm";
+import { usePreferencesRequest } from "../features/preferences/preferencesRequest";
+import { PreferencesSlot } from "../features/preferences/PreferencesSlot";
 import { useSessionsStore } from "../features/sessions/store";
 import { Sidebar } from "../features/tree/Sidebar";
 import { useTreeIndex } from "../features/tree/useTreeIndex";
@@ -50,6 +52,11 @@ function useSessionActivity(): void {
  * The main window with a document open (handoff, «2a Finestra principale»):
  * bar, banner of the document, index and work area, with the confirmation of
  * a deletion. The native menu and the shortcuts perform the same commands.
+ *
+ * The preferences are a page of the window (S4, DEC-051.12): while they are
+ * open they take the place of the index and the work area, which stay
+ * mounted under them, hidden and inert, so that a session or a selection is
+ * where it was when they close.
  */
 export function MainWindow({ status }: { status: AppStatus_Serialize }) {
   const actions = useWindowActions();
@@ -58,6 +65,7 @@ export function MainWindow({ status }: { status: AppStatus_Serialize }) {
   const run = useCommandRunner(actions, tabs);
   const setBanner = useWorkspace((state) => state.setBanner);
   const backend = vaultBackend(status.vault);
+  const preferences = usePreferencesRequest() !== undefined;
 
   useBackendEvents({
     onModifiedExternally: (fileName) => setBanner({ kind: "modified", fileName }),
@@ -72,9 +80,12 @@ export function MainWindow({ status }: { status: AppStatus_Serialize }) {
       <div className={styles.window}>
         <Toolbar documentName={status.document?.fileName ?? ""} />
         <DocumentBanner />
-        <div className={styles.body}>
-          <Sidebar backend={backend} />
-          {index ? <WorkArea index={index} backend={backend} /> : <main />}
+        <div className={styles.stage}>
+          <div className={styles.body} inert={preferences}>
+            <Sidebar backend={backend} />
+            {index ? <WorkArea index={index} backend={backend} /> : <main />}
+          </div>
+          <PreferencesSlot className={styles.page} hidden={!preferences} />
         </div>
       </div>
       <DeleteConfirm />

@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook, screen, waitFor, within } from "@testing-library/react";
+import { act, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -10,14 +10,15 @@ import { texts } from "../../i18n/it";
 import { createQueryClient } from "../../ipc/queryClient";
 import { initialFakeState, installFakeBackend } from "../../test/fakeBackend";
 import { renderWithQueries } from "../../test/render";
-import { PreferencesDialog } from "./PreferencesDialog";
+import { PreferencesPage } from "./PreferencesPage";
+import { PreferencesSlot } from "./PreferencesSlot";
 import { useConfigSettings } from "./useConfigSettings";
 
 const t = texts.preferences;
 
 function open(state = initialFakeState()) {
   installFakeBackend(state);
-  renderWithQueries(<PreferencesDialog open onClose={() => undefined} />);
+  renderWithQueries(<PreferencesPage onClose={() => undefined} />);
   return state;
 }
 
@@ -34,7 +35,7 @@ async function pathRow(label: string) {
   return { field, row: within(row) };
 }
 
-describe("PreferencesDialog", () => {
+describe("PreferencesPage", () => {
   it("sets a key of the configuration at once", async () => {
     const state = open();
 
@@ -107,6 +108,58 @@ describe("PreferencesDialog", () => {
     await waitFor(() =>
       expect(state.preferences).toMatchObject({ density: "compact", reduceMotion: true }),
     );
+  });
+});
+
+/** The page opened from a button that has the focus, as from «Preferenze» of the index. */
+function openFromButton(onClose: () => void = () => undefined) {
+  installFakeBackend();
+  const client = createQueryClient();
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  );
+  const window = (open: boolean) => (
+    <>
+      <button type="button">{t.title}</button>
+      {open && <PreferencesPage onClose={onClose} />}
+    </>
+  );
+  const view = render(window(false), { wrapper });
+  const opener = screen.getByRole("button", { name: t.title });
+  opener.focus();
+  view.rerender(window(true));
+  return { opener, close: () => view.rerender(window(false)) };
+}
+
+describe("the page of the preferences", () => {
+  it("takes the focus when it opens and gives it back when it closes", () => {
+    const { opener, close } = openFromButton();
+
+    expect(screen.getByRole("region", { name: t.title })).toHaveFocus();
+    close();
+
+    expect(opener).toHaveFocus();
+  });
+
+  it("closes with Esc", async () => {
+    const onClose = vi.fn();
+    openFromButton(onClose);
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("goes in the place the window gives it", () => {
+    installFakeBackend();
+    renderWithQueries(
+      <>
+        <PreferencesSlot className="place" />
+        <PreferencesPage onClose={() => undefined} />
+      </>,
+    );
+
+    expect(screen.getByRole("region", { name: t.title }).parentElement).toHaveClass("place");
   });
 });
 

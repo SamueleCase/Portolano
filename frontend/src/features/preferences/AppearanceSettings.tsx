@@ -12,11 +12,12 @@ import styles from "./Preferences.module.css";
 
 /**
  * Density, animated background and reduce motion (SPEC-UI §5.2), saved in
- * `ui.toml` with `ui_prefs_set`; the frame of the app applies them.
+ * `ui.toml` with `ui_prefs_set`; the frame of the app applies them. The two
+ * choices side by side, as in S4.
  */
-export function AppearanceSettings({ enabled }: { enabled: boolean }) {
+export function AppearanceSettings() {
   const t = texts.preferences.appearance;
-  const { data: preferences } = useQuery({ ...uiPreferencesQuery, enabled });
+  const { data: preferences } = useQuery(uiPreferencesQuery);
   const save = useUiPrefsSet();
   const [error, setError] = useState<string>();
   if (!preferences) return null;
@@ -30,25 +31,27 @@ export function AppearanceSettings({ enabled }: { enabled: boolean }) {
 
   return (
     <>
-      <ChoiceSetting
-        label={t.density}
-        options={[
-          { value: "normal", label: t.densities.normal },
-          { value: "compact", label: t.densities.compact },
-        ]}
-        value={preferences.density}
-        onChange={(density) => change({ density })}
-      />
-      <ChoiceSetting
-        label={t.background}
-        options={[
-          { value: "on", label: t.backgrounds.on },
-          { value: "reduced", label: t.backgrounds.reduced },
-          { value: "off", label: t.backgrounds.off },
-        ]}
-        value={preferences.background}
-        onChange={(background) => change({ background })}
-      />
+      <div className={styles.pair}>
+        <ChoiceSetting
+          label={t.density}
+          options={[
+            { value: "normal", label: t.densities.normal },
+            { value: "compact", label: t.densities.compact },
+          ]}
+          value={preferences.density}
+          onChange={(density) => change({ density })}
+        />
+        <ChoiceSetting
+          label={t.background}
+          options={[
+            { value: "on", label: t.backgrounds.on },
+            { value: "reduced", label: t.backgrounds.reduced },
+            { value: "off", label: t.backgrounds.off },
+          ]}
+          value={preferences.background}
+          onChange={(background) => change({ background })}
+        />
+      </div>
       <ToggleRow
         label={t.reduceMotion}
         description={t.reduceMotionHint}

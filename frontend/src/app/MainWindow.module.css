@@ -12,11 +12,35 @@
   overflow: hidden;
 }
 
+/* The body and the page of the preferences on the same place: the body
+   keeps its size under the page, so nothing in it is resized. */
+.stage {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+
 /* The index of 206 px and the work area, 18 px apart. */
 .body {
   display: grid;
-  flex: 1;
+  grid-area: 1 / 1;
   grid-template-columns: var(--size-index) minmax(0, 1fr);
   gap: var(--space-fine-18);
   min-height: 0;
+}
+
+.body[inert] {
+  visibility: hidden;
+}
+
+.page {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page[hidden] {
+  display: none;
 }

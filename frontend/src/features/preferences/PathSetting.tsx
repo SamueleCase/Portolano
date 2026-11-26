@@ -15,7 +15,9 @@ interface PathSettingProps {
 
 /**
  * A file of the configuration: shown as text, chosen only with the native
- * dialog of Rust (SPEC-UI §1.5, §4.6), and put back to its default.
+ * dialog of Rust (SPEC-UI §1.5, §4.6), and put back to its default. In
+ * Figtree as in S4: monospace stays for terminal, command and XML
+ * (DEC-051.2).
  */
 export function PathSetting({ settings, configKey, label, fallback, hint }: PathSettingProps) {
   const t = texts.preferences;
@@ -26,7 +28,6 @@ export function PathSetting({ settings, configKey, label, fallback, hint }: Path
       <div className={styles.pathRow}>
         <TextField
           label={label}
-          mono
           readOnly
           value={value ?? ""}
           placeholder={fallback}

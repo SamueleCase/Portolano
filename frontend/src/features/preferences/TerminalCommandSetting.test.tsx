@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { texts } from "../../i18n/it";
 import { initialFakeState, installFakeBackend } from "../../test/fakeBackend";
 import { renderWithQueries } from "../../test/render";
-import { PreferencesDialog } from "./PreferencesDialog";
+import { PreferencesPage } from "./PreferencesPage";
 
 const t = texts.preferences.terminal;
 
@@ -19,7 +19,7 @@ function openWithCommand(confirmed: boolean) {
   state.config["terminal.command"] = SAVED;
   state.dialogs.terminalCommand = confirmed;
   installFakeBackend(state);
-  renderWithQueries(<PreferencesDialog open onClose={() => undefined} />);
+  renderWithQueries(<PreferencesPage onClose={() => undefined} />);
   return state;
 }
 

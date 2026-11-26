@@ -1,7 +1,7 @@
 import type { ClosableProps } from "../../app/features";
-import { PreferencesDialog } from "./PreferencesDialog";
+import { PreferencesPage } from "./PreferencesPage";
 
-/** The preferences at the hook point `preferences` of the window, applied at once. */
+/** The preferences at the hook point `preferences` of the window: a page, applied at once. */
 export function PreferencesFeature({ onClose }: ClosableProps) {
-  return <PreferencesDialog open onClose={onClose} />;
+  return <PreferencesPage onClose={onClose} />;
 }
