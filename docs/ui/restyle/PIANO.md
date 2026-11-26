@@ -221,13 +221,10 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 - **Fasi 3–4 (dalla fase 2)**: `Orbit` offre solo 60/100/150 s, le tavole usano anche 70–130 s e un anello da 14 s
   attorno al nodo scelto: estendere l'API se serve; `DrawnLine` non disegna linee tratteggiate (il handoff le fa
   comparire con una dissolvenza di 600 ms); `--color-spotlight*` duplicano l'accento invece di derivarlo.
-- **Stringhe da portare all'utente**: didascalie della galleria «Raggi e ombre», «Vetro del menu», «Cornice ad
-  angolo», «Etichetta numerata», «Movimento», «Ingresso in sequenza», «Orbite», «Bottone magnetico», «Linea che si
-  disegna», «Contatore di caricamento», «Luce del cursore».
-- **Domande aperte all'utente (fase 2)**: contrasto del testo in accento al centro della luce del cursore (~3.3:1;
-  proposta: eccezione registrata); nuovo testo di `reduceMotionHint` («Ferma lo sfondo e le animazioni. Segue
-  anche l'impostazione di sistema.»); misura delle prestazioni nell'app vera con `VITE_PORTOLANO_FPS=1 npm run
-  tauri dev`.
+- **Stringhe approvate (DEC-051.18), da aggiungere dove servono**: legenda e «N risultato su M» → fase 4; marchio
+  «Portolano» → fase 8; testo di «Riduci movimento» (DEC-051.17) → mandato 7b; didascalie della galleria → fase 9.
+- **Luce del cursore**: contrasto al centro accettato come eccezione (DEC-051.16).
+- **Da fare con l'utente**: misura delle prestazioni nell'app vera con `VITE_PORTOLANO_FPS=1 npm run tauri dev`.
 
 ## 8. Registro
 

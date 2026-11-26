@@ -987,6 +987,16 @@ Il restyle è descritto in `design_handoff_portolano_restyle/README.md` (il **ha
     prima è «dettaglio».
 15. **Contrasto**: l'interruttore spento usa neutral-500 (`#a19786`, 3.5:1 sulla scheda) invece di neutral-600
     (2.3:1); vale sempre SPEC-UI §1.6 con il test automatico.
+16. **Luce del cursore** (2026-11-26, deroga a SPEC-UI §1.6): resta all'intensità del handoff (accento al 22% sulle
+    schede, 26% sul menu). Al centro della luce il testo piccolo in accento scende a ~3.3:1 e l'attenuato sul menu a
+    4.46:1: è un'eccezione accettata, perché il calo dura solo finché il puntatore sta lì. Con «Fermo» la luce è
+    spenta.
+17. **«Riduci movimento»**: il testo d'aiuto diventa «Ferma lo sfondo e le animazioni. Segue anche l'impostazione di
+    sistema.».
+18. **Stringhe nuove approvate**: legenda della carta «Credenziale ereditata», «Credenziale predefinita», «Utilizzi»;
+    in ricerca «N risultato su M» (singolare e plurale); il marchio «Portolano» con la maiuscola; le didascalie della
+    galleria «Raggi e ombre», «Vetro del menu», «Cornice ad angolo», «Etichetta numerata», «Movimento», «Ingresso in
+    sequenza», «Orbite», «Bottone magnetico», «Linea che si disegna», «Contatore di caricamento», «Luce del cursore».
 
 ### DEC-006 – Conflitti fra documenti già risolti dalla SPEC (nessuna domanda)
 - `CredentialMode` assente → `Inherit` (SPEC §8.3), non `none` come in `royal-format.md` §5.1.
