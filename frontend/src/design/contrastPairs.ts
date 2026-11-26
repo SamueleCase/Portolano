@@ -130,6 +130,19 @@ export const contrastPairs: readonly ContrastPair[] = [
   // selected row; the hover is a ring of sage, the fill unchanged.
   ...on("numero dell'indice", "text", "--color-accent-text", ["menu"]),
   ...on("anello dell'hover dell'indice", "control", "--color-accent-2", ["menu", "selection"]),
+  // The orbit map (handoff, «La carta a orbite») lies on the ground: its
+  // nodes in the colours of their kinds, the selected one in the accent, its
+  // lines; the name of a selected folder in accent-200 on the disc of the
+  // centre. The dotted orbits and the circles of the systems are decoration:
+  // a system is named by its text.
+  ...on("nodo SSH della carta", "control", "--color-node-ssh", ["ground"]),
+  ...on("nodo RDP della carta", "control", "--color-node-rdp", ["ground"]),
+  ...on("nodo credenziale della carta", "control", "--color-node-credential", ["ground"]),
+  ...on("nodo cartella della carta", "control", "--color-node-folder", ["ground"]),
+  ...on("nodo scelto e rotta della carta", "control", "--color-accent", ["ground"]),
+  ...on("linee salvia della carta", "control", "--color-accent-2", ["ground"]),
+  ...on("linea verso la scheda", "control", "--color-map-link", ["ground"]),
+  ...on("nome della cartella scelta al centro", "text", "--color-text-selected", ["surface"]),
 ];
 
 /** A pair under the WCAG minimum, drawn by a component not restyled yet. */

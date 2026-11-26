@@ -1,0 +1,348 @@
+/* The orbit map (handoff, «La carta a orbite»; 2a, 3b, S7–S12): the drawing
+   in SVG under, the nodes in HTML over it, both in the pixels of the box. */
+.region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-fine-14);
+  min-width: 0;
+  min-height: 0;
+}
+
+.map {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The orbits: dotted, 2.5 px in neutral-600, round ends. */
+.orbit {
+  fill: none;
+  stroke: var(--color-map-orbit);
+  stroke-width: var(--size-stroke);
+  stroke-linecap: round;
+}
+
+.orbit[data-dash="inner"] {
+  stroke-dasharray: var(--dash-map-inner);
+}
+
+.orbit[data-dash="outer"] {
+  stroke-dasharray: var(--dash-map-outer);
+}
+
+.rider {
+  fill: var(--color-accent-2);
+}
+
+.rider[data-tone="accent"] {
+  fill: var(--color-accent);
+}
+
+/* The lines: the route in accent, the credentials in sage, 3.5 px; the line
+   to the detail card in neutral-400, 2.5 px. */
+.line {
+  fill: none;
+  stroke: var(--color-accent-2);
+  stroke-width: var(--size-map-line);
+  stroke-linecap: round;
+}
+
+.line[data-kind="route"],
+.line[data-tone="accent"] {
+  stroke: var(--color-accent);
+}
+
+.line[data-kind="card"],
+.line[data-tone="neutral"] {
+  stroke: var(--color-map-link);
+  stroke-width: var(--size-stroke);
+}
+
+.line[data-dashed] {
+  stroke-dasharray: var(--dash-map-ghost);
+}
+
+/* The dots of a closed system, in the colour of their kind. */
+.dot {
+  fill: var(--color-node-ssh);
+}
+
+.dot[data-kind="rdp"] {
+  fill: var(--color-node-rdp);
+}
+
+.dot[data-kind="credential"] {
+  fill: var(--color-node-credential);
+}
+
+.dot[data-kind="folder"] {
+  fill: var(--color-node-folder);
+}
+
+.dot[data-faded="search"] {
+  opacity: var(--opacity-map-search);
+}
+
+.dot[data-faded="usage"] {
+  opacity: var(--opacity-map-usage);
+}
+
+/* Dashed circles: a node of a preview and the place of the first node in
+   accent (S9), a node not supported in the colour of the text (S11). */
+.ghost,
+.placeholder {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: var(--size-map-placeholder-stroke);
+  stroke-dasharray: var(--dash-map-ghost);
+  stroke-linecap: round;
+}
+
+.unsupported {
+  fill: var(--color-bg);
+  stroke: var(--color-text-primary);
+  stroke-width: var(--size-stroke);
+  stroke-dasharray: var(--dash-map-node);
+  stroke-linecap: round;
+}
+
+.plus {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: var(--size-map-placeholder-stroke);
+  stroke-linecap: round;
+}
+
+/* A node: a disc in the colour of its kind, or its own. Selected: full
+   accent with a halo at 45%. */
+.node,
+.centre,
+.system,
+.ghostBox {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: var(--radius-round);
+}
+
+.node,
+.centre[role="option"],
+.system {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.node {
+  --kind-color: var(--color-node-ssh);
+
+  background: var(--node-color, var(--kind-color));
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.node[data-kind="rdp"] {
+  --kind-color: var(--color-node-rdp);
+}
+
+.node[data-kind="credential"] {
+  --kind-color: var(--color-node-credential);
+}
+
+.node[data-kind="folder"] {
+  --kind-color: var(--color-node-folder);
+}
+
+/* The dashed circle of a node not supported is drawn under it. */
+.node[data-kind="unsupported"] {
+  background: transparent;
+}
+
+.node:hover {
+  box-shadow: 0 0 0 var(--border-width-focus) var(--color-accent-2);
+}
+
+.node[aria-selected="true"] {
+  background: var(--color-accent);
+}
+
+.node[data-kind="unsupported"][aria-selected="true"] {
+  background: transparent;
+}
+
+.node[aria-selected="true"]::before,
+.centre[aria-selected="true"]::before {
+  position: absolute;
+  inset: calc(var(--halo) * -1);
+  border: var(--size-stroke) solid var(--color-accent);
+  border-radius: var(--radius-round);
+  opacity: var(--opacity-map-halo);
+  content: "";
+  pointer-events: none;
+}
+
+.node[data-faded="search"],
+.system[data-faded="search"] {
+  opacity: var(--opacity-map-search);
+}
+
+.node[data-faded="usage"],
+.system[data-faded="usage"] {
+  opacity: var(--opacity-map-usage);
+}
+
+/* The label, outside its node: cut to the room the layout gave it. */
+.label {
+  position: absolute;
+  overflow: hidden;
+  font-size: var(--font-size-map-label);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-map);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label[data-side="end"] {
+  text-align: right;
+}
+
+.label[data-side="middle"] {
+  text-align: center;
+}
+
+.label[data-large] {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-map-selected);
+  font-weight: var(--font-weight-heading);
+}
+
+/* The centre: a disc on the surface, the name in Caprasimo 20 over its
+   count; the selected folder in accent-200 with its halo (S7). */
+.centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: var(--line-height-map);
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.centreName {
+  max-width: var(--size-map-label-max);
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-map-centre);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.centre[aria-selected="true"] .centreName {
+  color: var(--color-text-selected);
+}
+
+.centreCount {
+  font-size: var(--font-size-map-count);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* A system (3b): a dotted circle, its name and count at the centre; the
+   open one on the surface, its name in Caprasimo 17. */
+.system {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-fine-6);
+  line-height: var(--line-height-map);
+  text-align: center;
+  border: var(--size-stroke) dotted var(--color-map-orbit);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.system:hover {
+  border-color: var(--color-accent-2);
+}
+
+.system[data-open] {
+  background: var(--color-surface);
+}
+
+.systemName {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--font-size-map-label);
+  font-weight: var(--font-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.system[data-open] .systemName {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-map-system-open);
+  font-weight: var(--font-weight-heading);
+}
+
+.systemCount {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* The legend, down on the left: a stroke or a dot for each entry. */
+.legend {
+  position: absolute;
+  bottom: var(--space-fine-6);
+  left: var(--space-fine-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-fine-5);
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  list-style: none;
+  pointer-events: none;
+}
+
+.legendEntry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-fine-8);
+}
+
+.swatch {
+  flex: none;
+  width: var(--size-map-legend-line);
+  height: var(--size-map-legend-line-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-2);
+}
+
+.swatch[data-entry="route"] {
+  background: var(--color-accent);
+}
+
+.swatch[data-entry="ssh"],
+.swatch[data-entry="rdp"] {
+  width: var(--size-dot-large);
+  height: var(--size-dot-large);
+  border-radius: var(--radius-round);
+  background: var(--color-node-ssh);
+}
+
+.swatch[data-entry="rdp"] {
+  background: var(--color-node-rdp);
+}

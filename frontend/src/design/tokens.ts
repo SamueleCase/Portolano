@@ -132,10 +132,10 @@ export const MAP = {
   cardLinkY: 120 / 650,
   /** How much a curve between two stops bends away from the centre, over its length. */
   curveBend: 0.28,
-  /** The legend, down on the left: 8 px in, 6 px up, 17 px a line, about 190 px wide. */
+  /** The legend, down on the left: 8 px in, 6 px up, 22 px a line, about 190 px wide. */
   legendInsetX: 8,
   legendInsetY: 6,
-  legendLinePx: 17,
+  legendLinePx: 22,
   legendWidthPx: 190,
   /** Over 16 direct elements the map shows only the centre and its count (DEC-051.4). */
   maxElements: 16,
@@ -512,6 +512,9 @@ export const tokens = {
   "--size-map-legend-line": "22px",
   "--size-map-legend-line-height": "4px",
   "--size-map-empty-text": "380px",
+  // A state of the map in the gallery: about the column of a small window.
+  "--size-map-specimen-width": "480px",
+  "--size-map-specimen-height": "500px",
   "--dash-map-inner": "1 10",
   "--dash-map-outer": "1 13",
   "--dash-map-node": "3 5",
