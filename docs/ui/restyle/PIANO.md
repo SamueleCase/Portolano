@@ -236,7 +236,8 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 | **Fase 1** | **chiusa** | |
 | 2 Movimento | fatta | merge `603c5a3`; tre consegne (luce spenta con Fermo; magnete a riposo al cambio di livello, codice morto); verificatore: chiudibile, nessun rilevante; gate del PM su `restyle` verdi (993 unitari + 9 attesi falliti, 139 e2e); `perf:glass` 75 fps, nessun frame oltre 20 ms |
 | **Fase 2** | **chiusa** | misura nell'app vera dell'utente (2026-11-26, WKWebView, struttura di fase 1): media 73.6 fps, 71 frame su 2695 oltre 20 ms (2.6%), peggiore 123 ms, contati dall'avvio (caricamento compreso). Soglia di 50 fps rispettata; si ripete a fine fase 4, con carta e orbite |
-| 3 Struttura | in corso | mandato `mandati/3-struttura.md` |
-| 4, 7b, 8 | pronte | dopo la 3, in parallelo su file disgiunti (lucchetto degli e2e in `/private/tmp/claude-501/portolano-e2e.lock`). Riordino: il caricamento passa da 7b a 8, perché usa il marchio |
+| 3 Struttura | fatta | merge `1797ad3`; due consegne (stati dell'indice interi, separatore da i18n, vault su una riga con gli strumenti sotto, ingressi solo alla prima comparsa, densità compatta); verificatore: chiudibile dopo il rilevante, corretto; gate del PM su `restyle` verdi (1012 unitari + 4 attesi falliti, 151 e2e; Rust: fmt, clippy, 1374 test). `trafficLightPosition` (34, 46) |
+| **Fase 3** | **chiusa** | nomi accessibili «Carta» e «Percorso» in attesa dell'utente (oggi «Nodi del documento» e «Posizione») |
+| 4, 7b, 8 | in corso | dopo la 3, in parallelo su file disgiunti (lucchetto degli e2e in `/private/tmp/claude-501/portolano-e2e.lock`). Riordino: il caricamento passa da 7b a 8, perché usa il marchio |
 | 5, 6, 7a | ferme | dopo la 4 (usano gli stati della carta) |
 | 9 | ferma | in fondo |
