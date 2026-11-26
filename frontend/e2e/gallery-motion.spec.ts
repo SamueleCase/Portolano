@@ -22,7 +22,21 @@ function motion(page: Page) {
     // The circle does not turn: the group of the orbit around it does.
     orbit: section.getByTestId("motion-orbit").locator(".."),
     connect: section.getByRole("button", { name: texts.details.actions.connect }),
+    card: section.getByTestId("motion-card"),
   };
+}
+
+/** The centre of the light the card shows, as the light of the cursor writes it. */
+function spot(card: Locator): Promise<string> {
+  return card.evaluate((element) => element.style.getPropertyValue("--spot-x"));
+}
+
+/** Moves the pointer inside `target`, a little away from its top-left corner. */
+async function hoverInside(page: Page, target: Locator): Promise<void> {
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error("the card has no box");
+  await page.mouse.move(box.x + 40, box.y + 30, { steps: 4 });
 }
 
 /** Moves the pointer just right of `target`, within the 36 px of the magnet. */
@@ -36,7 +50,7 @@ async function hoverBeside(page: Page, target: Locator): Promise<void> {
 test.describe("the motion of the gallery", () => {
   test("is still with «Fermo»: everything in place at once", async ({ page }) => {
     await openGallery(page);
-    const { section, entrance, line, orbit, connect } = motion(page);
+    const { section, entrance, line, orbit, connect, card } = motion(page);
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
     await section.scrollIntoViewIfNeeded();
 
@@ -48,6 +62,11 @@ test.describe("the motion of the gallery", () => {
     await hoverBeside(page, connect);
     await page.waitForTimeout(100);
     expect(await style(connect, "translate")).toBe("none");
+    // The light of the cursor goes off too (handoff, «In breve»).
+    await hoverInside(page, card);
+    await page.waitForTimeout(100);
+    expect(await spot(card)).toBe("");
+    expect(await style(card, "background-image")).toBe("none");
 
     const box = await section.boundingBox();
     await fitViewport(page, (box?.height ?? 0) + 28);
@@ -55,9 +74,11 @@ test.describe("the motion of the gallery", () => {
     await section.screenshot({ path: `${SHOTS}/17-motion.png`, animations: "disabled" });
   });
 
-  test("moves with «Scenografico»: entrances, lines, orbits and magnet", async ({ page }) => {
+  test("moves with «Scenografico»: entrances, lines, orbits, magnet and light", async ({
+    page,
+  }) => {
     await openGallery(page);
-    const { section, entrance, line, orbit, connect } = motion(page);
+    const { section, entrance, line, orbit, connect, card } = motion(page);
     await section.scrollIntoViewIfNeeded();
 
     // Off, "Riduci movimento" selects «Scenografico» over the system setting,
@@ -81,5 +102,9 @@ test.describe("the motion of the gallery", () => {
 
     await hoverBeside(page, connect);
     await expect.poll(() => style(connect, "translate")).not.toBe("none");
+
+    await hoverInside(page, card);
+    await expect.poll(() => spot(card)).not.toBe("");
+    expect(await style(card, "background-image")).toContain("radial-gradient");
   });
 });

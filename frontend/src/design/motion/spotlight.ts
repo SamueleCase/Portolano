@@ -1,5 +1,6 @@
 import { type RefCallback, useCallback } from "react";
 
+import { motionLevel, type MotionLevelStore } from "./motionLevel";
 import { pointer, type PointerPosition, type PointerTracker } from "./pointer";
 import { type Box, createPointerEffect, type PointerEffect } from "./pointerEffect";
 import styles from "./spotlight.module.css";
@@ -23,14 +24,24 @@ function switchOff(element: HTMLElement): void {
 /**
  * The light of the cursor (handoff, «Scheda con luce del cursore»): it moves
  * the centre of the gradient of `spotlight.module.css` to the pointer while
- * the pointer is inside the element, and switches it off outside. It stays
- * with «Fermo»: it moves nothing on the screen, as the hover of a row.
+ * the pointer is inside the element, and switches it off outside. Off with
+ * «Fermo», as everything of the handoff that follows the cursor («In
+ * breve»: everything goes off with "Riduci movimento"); the stylesheet hides
+ * it too, so that it goes off at once when the level changes.
  */
-export function createSpotlight(tracker: PointerTracker = pointer): PointerEffect<HTMLElement> {
+export function createSpotlight(
+  level: MotionLevelStore = motionLevel,
+  tracker: PointerTracker = pointer,
+): PointerEffect<HTMLElement> {
   return createPointerEffect<HTMLElement>(
     (elements, position) => {
+      const still = level.current() === "reduced";
       const points = [...elements].map(
-        (element) => [element, spotlightPoint(element.getBoundingClientRect(), position)] as const,
+        (element) =>
+          [
+            element,
+            still ? undefined : spotlightPoint(element.getBoundingClientRect(), position),
+          ] as const,
       );
       for (const [element, point] of points) {
         if (point) {

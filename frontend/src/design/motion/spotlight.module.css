@@ -17,3 +17,14 @@
 .menu {
   --spot-color: var(--color-spotlight-menu);
 }
+
+/* «Fermo»: no light, also before the pointer moves again. */
+:global(:root[data-motion="reduced"]) .spotlight.spotlight {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-motion])) .spotlight.spotlight {
+    background-image: none;
+  }
+}
