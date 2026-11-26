@@ -217,6 +217,7 @@ describe("the loading (DEC-051.7)", () => {
 
     expect(await screen.findByRole("status", { name: texts.app.loading })).toBeInTheDocument();
     expect(screen.getByText("000%")).toBeInTheDocument();
+    expect(loading()).toHaveTextContent("scelto.json");
     expect(screen.queryByRole("button", { name: OPEN_EXISTING })).not.toBeInTheDocument();
     await open.release();
     expect(await screen.findByText("050%")).toBeInTheDocument();
@@ -225,14 +226,19 @@ describe("the loading (DEC-051.7)", () => {
     expect(loading()).not.toBeInTheDocument();
   });
 
-  it("gives the first run back when the opening fails", async () => {
+  it("gives the first run back when the opening fails, the focus where it was", async () => {
     const { open } = await firstRun("/Users/utente-di-prova/infra/sparito.json");
+    const button = screen.getByRole("button", { name: OPEN_EXISTING });
 
-    await userEvent.click(screen.getByRole("button", { name: OPEN_EXISTING }));
+    await userEvent.click(button);
     await screen.findByRole("status", { name: texts.app.loading });
+    // WebKit takes the focus off the hidden first run; jsdom leaves it there.
+    act(() => {
+      button.blur();
+    });
     await open.release();
 
-    expect(await screen.findByRole("button", { name: OPEN_EXISTING })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: OPEN_EXISTING })).toHaveFocus();
     expect(loading()).not.toBeInTheDocument();
   });
 

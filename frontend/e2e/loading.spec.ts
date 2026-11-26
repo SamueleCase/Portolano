@@ -109,26 +109,42 @@ test.describe("the loading («2a Caricamento», DEC-051.7)", () => {
     expect(await page.evaluate(() => window.__loadingSeen)).toBe(false);
   });
 
+  const openExisting = new RegExp(texts.firstRun.open.title);
+
+  /** The first run, its native dialog answering `path`, the opening held. */
+  async function firstRunChoosing(page: Page, path: string): Promise<void> {
+    await holdCommand(page, "open_document");
+    await openApp(page, { document: "none", dialogs: { document: path } });
+    await page.getByRole("button", { name: openExisting }).press("Enter");
+  }
+
   test("covers the first run while a slow opening goes on, then shows the document", async ({
     page,
   }) => {
-    const openExisting = new RegExp(texts.firstRun.open.title);
-    await holdCommand(page, "open_document");
     // The sample stays on disk without being open: the native dialog chooses it.
-    await openApp(page, {
-      document: "none",
-      dialogs: { document: "/Users/utente-di-prova/infra/portolano.json" },
-    });
+    await firstRunChoosing(page, "/Users/utente-di-prova/infra/portolano.json");
     const loading = page.getByRole("status", { name: texts.app.loading });
-
-    await page.getByRole("button", { name: openExisting }).click();
 
     await expect(loading).toBeVisible();
     await expect(page.getByText("000%")).toBeVisible();
+    await expect(loading).toContainText("portolano.json");
     await expect(page.getByRole("button", { name: openExisting })).toBeHidden();
     await shoot(page, "loading-first-run");
     await release(page, "open_document");
     await documentTree(page);
     await expect(loading).toHaveCount(0);
+  });
+
+  test("gives the first run back, the focus where it was, when the opening fails", async ({
+    page,
+  }) => {
+    await firstRunChoosing(page, "/Users/utente-di-prova/infra/sparito.json");
+    const loading = page.getByRole("status", { name: texts.app.loading });
+    await expect(loading).toBeVisible();
+
+    await release(page, "open_document");
+
+    await expect(loading).toHaveCount(0);
+    await expect(page.getByRole("button", { name: openExisting })).toBeFocused();
   });
 });

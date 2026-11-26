@@ -15,7 +15,7 @@ import styles from "./App.module.css";
 import { FeatureHost } from "./FeatureHost";
 import { featureRegistry } from "./featureRegistry";
 import { type FeatureRegistry, FeatureRegistryContext } from "./features";
-import { useLoadingShown } from "./loadingDelay";
+import { useFocusBack, useLoadingShown } from "./loadingDelay";
 import { LoadingScreen } from "./LoadingScreen";
 import { MainWindow } from "./MainWindow";
 import { appSessionTransport } from "./sessionTransport";
@@ -60,11 +60,12 @@ export function App({
  * The first run, and the loading over it while a document it opens or
  * creates takes over `LOADING_DELAY_MS` (DEC-051.7). The first run stays
  * mounted under the loading, hidden: its command is still running, and if
- * it fails the first run comes back as it was.
+ * it fails the first run comes back as it was, the focus where it was.
  */
 function FirstRunView() {
   const opening = useDocumentOpening();
   const shown = useLoadingShown(opening !== null);
+  useFocusBack(opening !== null, shown);
   return (
     <>
       {shown && opening && <LoadingScreen value={opening.progress} fileName={opening.fileName} />}

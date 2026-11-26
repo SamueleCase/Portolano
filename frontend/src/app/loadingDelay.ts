@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { LOADING_DELAY_MS } from "../design/tokens";
 
@@ -24,4 +24,24 @@ export function useLoadingShown(loading: boolean): boolean {
   }, [loading]);
 
   return loading && state.loading && state.elapsed;
+}
+
+/**
+ * Gives the focus back, once the loading screen stops covering a view, to
+ * the element of the view that had it when the loading began: hiding the
+ * view took the focus away from it. Only if the focus was left nowhere, so
+ * that what came meanwhile (a dialog, a toast) keeps it.
+ */
+export function useFocusBack(loading: boolean, covered: boolean): void {
+  const before = useRef<Element | null>(null);
+  useEffect(() => {
+    if (loading) before.current = document.activeElement;
+  }, [loading]);
+  useEffect(() => {
+    if (covered) return;
+    const element = before.current;
+    before.current = null;
+    const lost = document.activeElement === null || document.activeElement === document.body;
+    if (lost && element instanceof HTMLElement && element.isConnected) element.focus();
+  }, [covered]);
 }
