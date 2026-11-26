@@ -237,5 +237,7 @@ Decisioni aperte del handoff (1–7) e conflitti con la documentazione (A–H). 
 | 1a Token e font | fatta | merge `b18d997`; tre consegne (semafori su token nativi, coppie sotto AA tracciate con `test.fails`, galleria); verificatore: chiudibile; gate dell'autore e del PM verdi (911 unitari + 9 attesi falliti, 137 e2e) |
 | 1b Componenti base | fatta | merge `1fc7788`; tre consegne (nome accessibile dei passi, quattro minori del verificatore); verificatore: chiudibile, nessun rilevante; gate del PM su `restyle` verdi (927 unitari + 9 attesi falliti, 137 e2e) |
 | **Fase 1** | **chiusa** | |
-| 2 Movimento | in corso | mandato `mandati/2-movimento.md` |
-| 3–9 | ferme | dopo la fase 2 |
+| 2 Movimento | fatta | merge `603c5a3`; tre consegne (luce spenta con Fermo; magnete a riposo al cambio di livello, codice morto); verificatore: chiudibile, nessun rilevante; gate del PM su `restyle` verdi (993 unitari + 9 attesi falliti, 139 e2e); `perf:glass` 75 fps, nessun frame oltre 20 ms |
+| **Fase 2** | **chiusa, salvo misura** | manca la misura nell'app vera con l'utente (DEC-051.8) |
+| 3 Struttura | in corso | mandato `mandati/3-struttura.md` |
+| 4–9 | ferme | 4 dopo la 3; 5, 6, 7 dopo la 4 |
