@@ -26,6 +26,11 @@ export const MOTION = {
   orbitShortS: 60,
   orbitMediumS: 100,
   orbitLongS: 150,
+  /** The inner orbit of the map turns in 70 s (2a), the dashed ring of a node in 14 s (PIANO §7). */
+  orbitInnerS: 70,
+  orbitRingS: 14,
+  /** A dashed line does not draw itself: it fades in, in 600 ms. */
+  fadeLineMs: 600,
   /**
    * The loading counter glides to each new value in this time. Not in the
    * handoff, whose counter loops on a fake progress: the real one comes in
@@ -49,6 +54,95 @@ export const WINDOW_LAYOUT = { narrowBelowPx: 1180, singleBelowPx: 1040 } as con
  * zones of the tree as for its stylesheet.
  */
 export const INDEX_INDENT_PX = 14;
+
+/**
+ * The geometry of the orbit map (handoff, «La carta a orbite»), in the CSS
+ * pixels of the tables. The layout (`features/map/layout.ts`) scales it on
+ * the real box of the column; the texts keep their size. The stylesheet of
+ * the map gets the strokes, fonts and opacities below as custom properties.
+ */
+export const MAP = {
+  /** The simple case, «2a Finestra principale»: a box of 572 × 650, its centre at (286, 315). */
+  simple: {
+    box: { width: 572, height: 650 },
+    centre: { x: 286, y: 315 },
+    centreR: 50,
+    innerR: 125,
+    outerR: 220,
+    nodeR: 11,
+    /** The first node of the inner orbit, then evenly around (2a: −40°, every 90°). */
+    innerStartDeg: -40,
+    outerStartDeg: -110,
+  },
+  /** The case with subfolders, «3b Carta a sistemi»: a box of 632 × 652, its centre at (300, 326). */
+  systems: {
+    box: { width: 632, height: 652 },
+    centre: { x: 300, y: 326 },
+    centreR: 50,
+    orbitR: 215,
+    openD: 184,
+    closedMinD: 78,
+    closedMaxD: 98,
+    openNodeD: 14,
+    selectedNodeD: 30,
+    closedNodeD: 10,
+    /** The first system sits up on the right (3b: −35°), the others clockwise. */
+    startDeg: -35,
+    /** The nodes of the open system start on its left, those of a closed one on top. */
+    openNodesStartDeg: 180,
+    closedNodesStartDeg: -90,
+    /** Room kept around a system or a node on the orbit, in the units of the table. */
+    marginPx: 12,
+  },
+  /** The selected node: r 19 full accent, a halo of r 30; around a selected folder r 60 (S7). */
+  selectedR: 19,
+  haloR: 30,
+  centreHaloR: 60,
+  /** The node not supported (S11): a dashed circle of r 14 outside the orbits, a halo of r 27. */
+  unsupportedR: 14,
+  unsupportedHaloR: 27,
+  /** The first one 60 px in from the top right corner, the next ones 40 px under it; at most 4. */
+  unsupportedInsetPx: 60,
+  unsupportedStepPx: 40,
+  unsupportedMax: 4,
+  /** The empty document (S9): the place of the first node, r 20, on the inner orbit at −40°. */
+  placeholderR: 20,
+  /** A label starts this far past the edge of its node; past the halo for the selected one. */
+  labelGapPx: 7,
+  selectedLabelGapPx: 8,
+  /** Labels are cut with an ellipsis past this width. */
+  labelMaxPx: 160,
+  /** Font sizes of the labels and of the centre, for the room their text takes. */
+  labelFontPx: 12.5,
+  selectedFontPx: 19,
+  centreFontPx: 20,
+  systemOpenFontPx: 17,
+  systemFontPx: 12.5,
+  countFontPx: 11.5,
+  /**
+   * The width of a character over the size of the font, a little more than
+   * the average of Figtree 600 and Caprasimo: a label never takes more room
+   * than the layout gives it (the stylesheet cuts it to that width).
+   */
+  headingCharEm: 0.66,
+  bodyCharEm: 0.6,
+  lineEm: 1.25,
+  /** The line to the detail card ends 18 px past the map, at 120/650 of its height (2a). */
+  cardLinkGapPx: 18,
+  cardLinkY: 120 / 650,
+  /** How much a curve between two stops bends away from the centre, over its length. */
+  curveBend: 0.28,
+  /** The legend, down on the left: 8 px in, 6 px up, 17 px a line, about 190 px wide. */
+  legendInsetX: 8,
+  legendInsetY: 6,
+  legendLinePx: 17,
+  legendWidthPx: 190,
+  /** Over 16 direct elements the map shows only the centre and its count (DEC-051.4). */
+  maxElements: 16,
+  /** The map scales between these factors of the tables. */
+  minScale: 0.55,
+  maxScale: 2,
+} as const;
 
 /**
  * Design tokens as CSS custom properties (SPEC-UI §5.2), with the values of
@@ -406,6 +500,32 @@ export const tokens = {
   "--space-fine-4": "4px",
   "--space-fine-8": "8px",
 
+  // The orbit map («La carta a orbite», `MAP`): dotted orbits of 2.5 px in
+  // neutral-600, routes and credentials of 3.5 px, the line to the detail
+  // card in neutral-400; dashed nodes (not supported, preview) and the faded
+  // nodes of a search (28%) and of the usages of a credential (40%).
+  "--color-map-orbit": "#82796A",
+  "--color-map-link": "#C0B6A5",
+  "--size-map-line": "3.5px",
+  "--size-map-placeholder-stroke": "3px",
+  "--size-map-label-max": `${MAP.labelMaxPx}px`,
+  "--size-map-legend-line": "22px",
+  "--size-map-legend-line-height": "4px",
+  "--size-map-empty-text": "380px",
+  "--dash-map-inner": "1 10",
+  "--dash-map-outer": "1 13",
+  "--dash-map-node": "3 5",
+  "--dash-map-ghost": "5 7",
+  "--opacity-map-halo": ".45",
+  "--opacity-map-search": ".28",
+  "--opacity-map-usage": ".4",
+  "--font-size-map-centre": `${MAP.centreFontPx}px`,
+  "--font-size-map-selected": `${MAP.selectedFontPx}px`,
+  "--font-size-map-system-open": `${MAP.systemOpenFontPx}px`,
+  "--font-size-map-label": `${MAP.labelFontPx}px`,
+  "--font-size-map-count": `${MAP.countFontPx}px`,
+  "--line-height-map": `${MAP.lineEm}`,
+
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...
   "--radius-sm": "8px",
@@ -464,6 +584,9 @@ export const tokens = {
   "--duration-orbit-short": `${MOTION.orbitShortS}s`,
   "--duration-orbit-medium": `${MOTION.orbitMediumS}s`,
   "--duration-orbit-long": `${MOTION.orbitLongS}s`,
+  "--duration-orbit-inner": `${MOTION.orbitInnerS}s`,
+  "--duration-orbit-ring": `${MOTION.orbitRingS}s`,
+  "--duration-fade-line": `${MOTION.fadeLineMs}ms`,
   // Multiplies the delays of entrances and lines: 0 puts them in place at once.
   "--motion-delay-scale": "1",
   // Orbits turn; «Fermo» stops them where they are.
@@ -520,6 +643,7 @@ export const reducedMotionTokens = {
   "--duration-entrance": "0ms",
   "--motion-entrance-distance": "0px",
   "--duration-draw": "0ms",
+  "--duration-fade-line": "0ms",
   "--duration-magnet": "0ms",
   "--motion-delay-scale": "0",
   "--motion-orbit-state": "paused",

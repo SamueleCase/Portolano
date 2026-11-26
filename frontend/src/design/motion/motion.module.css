@@ -46,6 +46,19 @@
   }
 }
 
+/* A dashed line does not draw itself (its dashes are its own): it fades in,
+   600 ms after the same 450 ms + own delay as a line that draws. */
+.fade {
+  animation: fade var(--duration-fade-line) linear backwards;
+  animation-delay: calc((var(--delay-draw) + var(--draw-delay, 0ms)) * var(--motion-delay-scale));
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* An orbit: a linear turn, forever. The caller sets `transform-origin` on
    the centre of the orbit. */
 .orbit {
@@ -63,6 +76,14 @@
 
 .long {
   --orbit-duration: var(--duration-orbit-long);
+}
+
+.inner {
+  --orbit-duration: var(--duration-orbit-inner);
+}
+
+.ring {
+  --orbit-duration: var(--duration-orbit-ring);
 }
 
 .reverse {
