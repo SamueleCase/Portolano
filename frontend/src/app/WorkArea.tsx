@@ -100,8 +100,8 @@ export function WorkArea({ index, backend }: WorkAreaProps) {
           </GlassPanel>
         ) : (
           <div className={styles.columns}>
-            {/* The room of the map (phase 4): nothing drawn in it yet. */}
-            <section aria-label={texts.components.route.label} className={styles.map} />
+            {/* The room of the map (phase 4), named after the nodes it will draw: nothing in it yet. */}
+            <section aria-label={texts.tree.label} className={styles.map} />
             <DetailCard selected={selected} backend={backend} />
           </div>
         )}

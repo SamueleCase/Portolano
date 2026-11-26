@@ -371,7 +371,7 @@ test.describe("the window at its widths", () => {
       await page.setViewportSize({ width, height: 800 });
       await openApp(page);
       await row(await documentTree(page), "bastion").click();
-      const map = page.getByRole("region", { name: texts.components.route.label });
+      const map = page.getByRole("region", { name: texts.tree.label });
 
       const bar = await box(windowBar(page));
       const parts = [
