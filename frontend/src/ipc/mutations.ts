@@ -14,7 +14,7 @@ import {
 } from "../bindings";
 import { queryKeys } from "./keys";
 import { useCommandMutation, useSecretMutation } from "./mutation";
-import { unwrap } from "./result";
+import { type IpcResult, unwrap } from "./result";
 
 /**
  * The commands that change something, as TanStack Query mutations that make
@@ -35,14 +35,29 @@ const documentSwitch = [
   queryKeys.vault,
 ] as const;
 
+/**
+ * The key of opening and creating a document: the window watches it to show
+ * the loading while the first run waits for the document (DEC-051.7).
+ */
+export const documentSwitchKey = ["documentSwitch"] as const;
+
+/** A switch of document: pending until what it makes stale is fetched again. */
+function useDocumentSwitch<A>(run: (args: A) => Promise<IpcResult<unknown>>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: documentSwitchKey,
+    mutationFn: async (args: A) => unwrap(await run(args)),
+    onSuccess: () =>
+      Promise.all(documentSwitch.map((queryKey) => queryClient.invalidateQueries({ queryKey }))),
+  });
+}
+
 export const useOpenDocument = () =>
-  useCommandMutation((source: DocumentSource) => commands.openDocument(source), documentSwitch);
+  useDocumentSwitch((source: DocumentSource) => commands.openDocument(source));
 
 export const useCreateDocument = () =>
-  useCommandMutation(
-    ({ source, name }: { source: DocumentSource; name: string }) =>
-      commands.createDocument(source, name),
-    documentSwitch,
+  useDocumentSwitch(({ source, name }: { source: DocumentSource; name: string }) =>
+    commands.createDocument(source, name),
   );
 
 /** The key of "Ricarica": the editor watches it to end its notice (DEC-043.7). */
