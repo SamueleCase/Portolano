@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
 import { useWindowActions } from "../../app/windowActions";
 import { LockIcon } from "../../components/icons/LockIcon";
@@ -14,14 +15,20 @@ function fileName(path: string | null): string {
   return path?.split("/").pop() ?? "";
 }
 
+interface VaultFooterProps {
+  nodeCount: number | undefined;
+  /** The tools of the index, under the state, on the right of the count. */
+  children: ReactNode;
+}
+
 /**
- * The footer of the sidebar (ambiguity 20): the system keychain without a
+ * The footer of the index (ambiguity 20): the system keychain without a
  * state; the file vault with its state, which opens the unlock dialog while
  * locked (or the creation of the vault, if its file does not exist yet).
  * Without that dialog mounted the state is shown but not clickable, with the
  * reason in its tooltip (DEC-041.6).
  */
-export function VaultFooter({ nodeCount }: { nodeCount: number | undefined }) {
+export function VaultFooter({ nodeCount, children }: VaultFooterProps) {
   const actions = useWindowActions();
   const vault = useQuery(vaultStatusQuery).data;
   const missing = vault?.exists === false;
@@ -37,9 +44,12 @@ export function VaultFooter({ nodeCount }: { nodeCount: number | undefined }) {
             <span>{t.fileLocked}</span>
           </span>
         </Tooltip>
-        {nodeCount !== undefined && (
-          <span className={styles.vaultCount}>{plural(nodeCount, t.nodes)}</span>
-        )}
+        <span className={styles.vaultBelow}>
+          {nodeCount !== undefined && (
+            <span className={styles.vaultCount}>{plural(nodeCount, t.nodes)}</span>
+          )}
+          {children}
+        </span>
       </footer>
     );
   }
@@ -47,5 +57,9 @@ export function VaultFooter({ nodeCount }: { nodeCount: number | undefined }) {
     vault?.kind === "file"
       ? { backend: "file", locked: vault.locked, fileName: fileName(vault.path) }
       : { backend: "keychain" };
-  return <VaultStatus vault={state} nodeCount={nodeCount} onUnlock={open} />;
+  return (
+    <VaultStatus vault={state} nodeCount={nodeCount} onUnlock={open}>
+      {children}
+    </VaultStatus>
+  );
 }

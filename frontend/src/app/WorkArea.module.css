@@ -1,27 +1,58 @@
-/* The central area of inventario §5.1: the tab bar and the tab in front. */
+/* The centre and the right column of «2a Finestra principale»: the row of the
+   tabs, when there is one, 14 px above what is in front (S1). */
 .area {
   display: flex;
   flex-direction: column;
-  gap: var(--space-fine-10);
+  gap: var(--space-fine-14);
   min-width: 0;
   min-height: 0;
 }
 
-.panelSlot {
+.panel {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
 }
 
-.panel {
+/* The map and the detail card, 18 px apart; the card narrows under 1180 px,
+   and under 1040 px the map leaves the detail alone (DEC-051.9). */
+.columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) var(--size-detail-card);
+  gap: var(--space-fine-18);
+  min-height: 0;
+}
+
+.area[data-layout="narrow"] .columns {
+  grid-template-columns: minmax(0, 1fr) var(--size-detail-card-narrow);
+}
+
+.area[data-layout="single"] .columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.map {
+  min-width: 0;
+}
+
+.area[data-layout="single"] .map {
+  display: none;
+}
+
+/* The validation keeps its panel until phase 7 redraws it. */
+.validation {
   flex: 1;
   min-height: 0;
   overflow: auto;
   padding: var(--space-fine-26) var(--space-fine-28);
 }
 
-.hint {
-  margin: 0;
-  color: var(--color-text-muted);
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
 }

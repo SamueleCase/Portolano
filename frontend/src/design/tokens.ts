@@ -35,6 +35,22 @@ export const MOTION = {
 } as const;
 
 /**
+ * The widths of the window where its body changes (DEC-051.9): under
+ * `narrowBelowPx` the detail card narrows, under `singleBelowPx` the map
+ * leaves and the detail takes the centre. Media queries cannot read custom
+ * properties, so the window compares its width with these on each resize
+ * (`app/windowLayout.ts`).
+ */
+export const WINDOW_LAYOUT = { narrowBelowPx: 1180, singleBelowPx: 1040 } as const;
+
+/**
+ * The indentation of the index past its second level (handoff, «Riga
+ * dell'indice»: the third level 26 px in, the first two 12 px), for the drop
+ * zones of the tree as for its stylesheet.
+ */
+export const INDEX_INDENT_PX = 14;
+
+/**
  * Design tokens as CSS custom properties (SPEC-UI §5.2), with the values of
  * the «notte» theme of Organic (restyle handoff, «Token»; DEC-051) under the
  * semantic names of today (ambiguity 1). The ramps are Organic's; every
@@ -257,9 +273,10 @@ export const tokens = {
   "--size-dot-large": "9px",
   "--size-marker": "8px",
   "--size-route-point": "11px",
-  // The native traffic lights as AppKit draws them (DEC-050): measures of the
-  // window chrome, not spacing, so they stay fixed whatever the spacing scale.
-  // The `trafficLightPosition` of `tauri.conf.json` is computed from them.
+  // The bar of the window before the restyle (DEC-050): no stylesheet uses
+  // these three since phase 3, they leave in phase 9. The traffic lights now
+  // sit in the first `--size-bar-start` of the bar, and `trafficLightPosition`
+  // follows from it (`app/Toolbar.module.css`).
   "--size-traffic-lights": "60px",
   "--size-traffic-lights-margin": "21px",
   "--size-window-bar": "56px",
@@ -362,6 +379,32 @@ export const tokens = {
   "--size-section-dash": "26px",
   "--size-section-dash-height": "3px",
   "--width-dialog-compact": "350px",
+
+  // The structure of the main window («2a Finestra principale»): the bar, a
+  // pill 52 px tall whose first 92 px leave room for the traffic lights; the
+  // body, index 206 px, map, detail card 356 px (320 px when narrow).
+  "--size-bar": "52px",
+  "--size-bar-start": "92px",
+  "--size-bar-end": "8px",
+  "--size-bar-search": "300px",
+  "--size-icon-button": "36px",
+  "--size-index": "206px",
+  "--size-detail-card": "356px",
+  "--size-detail-card-narrow": "320px",
+  // The row of the index: its number in a column of 18 px, the third level
+  // and the next ones `INDEX_INDENT_PX` further in at each level.
+  "--size-index-number": "18px",
+  "--size-index-indent": `${INDEX_INDENT_PX}px`,
+  // The narrowest a name gets before the state of its row goes under it: a
+  // few letters of Figtree; most of a name of the first level, in Caprasimo.
+  "--size-index-name-min": "40px",
+  "--size-index-root-name-min": "96px",
+  // The vertical padding of the pill: 5 px at the row of 34 px, and in the
+  // same proportion of the row of the compact density (about 3.8 px).
+  "--size-index-row-padding": "calc(var(--size-row) * 5 / 34)",
+  "--font-size-index-root": "19px",
+  "--space-fine-4": "4px",
+  "--space-fine-8": "8px",
 
   // Radii: the scale of Organic, and its rounded frame of cards and dialogs
   // (radius-lg × 1.15, about 32 px) ...

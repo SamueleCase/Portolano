@@ -21,7 +21,7 @@ async function openWithEnter() {
   return screen.getByRole("menu", { name: t.label });
 }
 
-describe("the «+» of the sidebar", () => {
+describe("the «+» of the bar", () => {
   beforeEach(() => useWorkspace.getState().documentSwitched());
 
   it("opens with Enter on its first entry", async () => {

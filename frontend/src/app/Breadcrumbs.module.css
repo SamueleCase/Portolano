@@ -1,0 +1,46 @@
+/* The path of the bar («2a Finestra principale»): 13.5 px in neutral-300,
+   14 px after the logo; it takes the room between the logo and the search,
+   and its names shrink with an ellipsis before the bar overflows. */
+.crumbs {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: var(--space-fine-14);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-fine-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumb,
+.current {
+  display: flex;
+  align-items: center;
+  gap: var(--space-fine-8);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* The selection gives way last. */
+.current {
+  flex-shrink: 0.2;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.separator {
+  flex: none;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

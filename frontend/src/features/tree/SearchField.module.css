@@ -1,0 +1,26 @@
+/* The search of the bar («2a Finestra principale», «S8 Ricerca attiva»): a
+   field 300 px wide with the magnifier inside, on its left; it gives way
+   before the bar overflows in a narrow window. */
+.search {
+  position: relative;
+  flex: 0 1 var(--size-bar-search);
+  min-width: 0;
+  color: var(--color-text-muted);
+}
+
+.search > svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-fine-14);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* While the user writes, the magnifier takes the accent of the ring. */
+.search:focus-within > svg {
+  color: var(--color-accent);
+}
+
+.field input {
+  padding-left: calc(var(--space-fine-14) + var(--size-icon-list) + var(--space-fine-8));
+}

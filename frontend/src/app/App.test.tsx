@@ -385,17 +385,19 @@ describe("the window", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps only «Connetti» in the bar of the window", async () => {
+  it("keeps only «+» among the buttons of the bar, «Connetti» in the detail (DEC-051.10)", async () => {
     renderApp();
     await tree();
 
     const bar = screen.getByRole("banner", { name: texts.app.toolbar.label });
+    const detail = screen.getByRole("region", { name: texts.components.statusDot.detail });
 
+    expect(within(bar).getAllByRole("button")).toEqual([
+      within(bar).getByRole("button", { name: texts.tree.add.label }),
+    ]);
     expect(
-      within(bar)
-        .getAllByRole("button")
-        .map((button) => button.textContent),
-    ).toEqual([texts.app.toolbar.connect]);
+      within(detail).getByRole("button", { name: texts.app.toolbar.connect }),
+    ).toBeInTheDocument();
   });
 
   it("says that the search failed instead of finding nothing", async () => {

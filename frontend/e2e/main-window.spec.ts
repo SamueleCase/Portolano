@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import type { MenuCommand } from "../src/bindings";
 import { interpolate } from "../src/i18n/format";
@@ -8,7 +8,8 @@ import { texts } from "../src/i18n/it";
 import { expect, test } from "./fixtures";
 import {
   addButton,
-  addFromSidebar,
+  addFromBar,
+  detailCard,
   documentTree,
   emitEvent,
   openApp,
@@ -83,18 +84,55 @@ const MENU_COMMANDS: [MenuCommand["kind"], (page: Page) => Promise<void>][] = [
 ];
 
 test.describe("the main window", () => {
-  test("shows the bar, the tree and the vault of the document", async ({ page }) => {
+  test("shows the bar, the index and the vault of the document", async ({ page }) => {
     await openApp(page);
     await documentTree(page);
 
     await expect(page.getByText("portolano.json")).toBeVisible();
-    await expect(windowBar(page).getByRole("button")).toHaveText([texts.app.toolbar.connect]);
+    await expect(windowBar(page).getByRole("searchbox", { name: texts.tree.search })).toBeVisible();
+    await expect(windowBar(page).getByRole("button")).toHaveCount(1);
+    await expect(windowBar(page).getByRole("button")).toHaveAccessibleName(texts.tree.add.label);
     await expect(row(page, "Clienti")).toBeVisible();
     await expect(page.getByText(texts.components.vault.fileLocked)).toBeVisible();
     await shoot(page, "main-window");
   });
 
-  test("centers the native traffic lights on the bar, inside it, before the logo", async ({
+  test("puts «Connetti» on top of the detail card (DEC-051.10)", async ({ page }) => {
+    await openApp(page);
+    await row(await documentTree(page), "bastion").click();
+
+    const first = detailCard(page).getByRole("button").first();
+
+    await expect(first).toHaveAccessibleName(texts.app.toolbar.connect);
+    await expect(first).not.toHaveAttribute("aria-disabled", "true");
+    await shoot(page, "detail-card");
+  });
+
+  test("writes the path of the selection in the bar, the node last", async ({ page }) => {
+    await openApp(page);
+    await row(await documentTree(page), "ACME").click();
+
+    const path = windowBar(page).getByRole("navigation", { name: texts.editor.general.position });
+
+    // The separator (" / ") is part of the step after it.
+    const steps = ["Clienti", "ACME"].map((name) => `${texts.paths.separator}${name}`.trim());
+    await expect(path.getByRole("listitem")).toHaveText(["portolano.json", ...steps]);
+    await expect(path.getByRole("listitem").last()).toHaveAttribute("aria-current", "location");
+  });
+
+  test("shows the row of the tabs only with a session or the validation", async ({ page }) => {
+    await openApp(page);
+    await documentTree(page);
+    await expect(page.getByRole("tablist")).toHaveCount(0);
+
+    await sidebarTool(page, "validate").click();
+
+    await expect(page.getByRole("tab")).toHaveText([/dettaglio/, /Validazione/]);
+    await page.getByRole("tab", { name: /Validazione/ }).press("Delete");
+    await expect(page.getByRole("tablist")).toHaveCount(0);
+  });
+
+  test("centers the native traffic lights on the bar, in the room on its left", async ({
     page,
   }) => {
     const { x, y } = trafficLightPosition();
@@ -106,13 +144,14 @@ test.describe("the main window", () => {
     const top = y - TRAFFIC_LIGHT.aboveTitleBarBottom;
     const right = x + 2 * TRAFFIC_LIGHT.pitch + TRAFFIC_LIGHT.size;
     const above = top - bar.y;
-    const margins = {
-      below: bar.y + bar.height - (top + TRAFFIC_LIGHT.size),
-      left: x - bar.x,
-      beforeLogo: logo.x - right,
-    };
+    const below = bar.y + bar.height - (top + TRAFFIC_LIGHT.size);
+    const left = x - bar.x;
+    const beforeLogo = logo.x - right;
 
-    for (const margin of Object.values(margins)) expect(margin).toBeCloseTo(above, 0);
+    expect(above).toBeGreaterThan(0);
+    expect(below).toBeCloseTo(above, 0);
+    expect(left).toBeGreaterThan(0);
+    expect(beforeLogo).toBeCloseTo(left, 0);
   });
 
   test("shows a skeleton while the tree loads", async ({ page }) => {
@@ -127,8 +166,9 @@ test.describe("the main window", () => {
     await documentTree(page);
 
     const loaded = await page.evaluate(async () => {
-      // No title of today's window uses Caprasimo yet: load it as one would.
-      await document.fonts.load("400 20px Caprasimo");
+      // The window with a document draws Caprasimo and Figtree; the monospace
+      // is for the terminal and the command, not shown yet: load it as they would.
+      await document.fonts.load("400 14px 'IBM Plex Mono'");
       await document.fonts.ready;
       return [...document.fonts]
         .filter((face) => face.status === "loaded")
@@ -222,7 +262,7 @@ test.describe("the main window", () => {
   });
 });
 
-test.describe("the «+» of the sidebar", () => {
+test.describe("the «+» of the bar", () => {
   test("offers the new nodes and the import", async ({ page }) => {
     await openApp(page);
     await documentTree(page);
@@ -244,7 +284,7 @@ test.describe("the «+» of the sidebar", () => {
     await openApp(page);
     await documentTree(page);
 
-    await addFromSidebar(page, texts.tree.add.newConnection);
+    await addFromBar(page, texts.tree.add.newConnection);
     const protocols = page.getByRole("menu", { name: texts.app.toolbar.newConnectionMenu });
     await expect(protocols).toBeVisible();
     await shoot(page, "add-menu-protocol");
@@ -258,14 +298,14 @@ test.describe("the «+» of the sidebar", () => {
       await openApp(page);
       await documentTree(page);
 
-      await addFromSidebar(page, entry);
+      await addFromBar(page, entry);
 
       await opened(page);
     });
   }
 });
 
-test.describe("the tools of the footer of the sidebar", () => {
+test.describe("the tools of the footer of the index", () => {
   test("opens the validation tab with Valida", async ({ page }) => {
     await openApp(page);
     await documentTree(page);
@@ -310,5 +350,112 @@ test.describe("the native menu", () => {
 
       await opened(page);
     });
+  }
+});
+
+/** The widths of DEC-051.9: the window as it opens, the two thresholds, the minimum. */
+const WIDTHS = [1280, 1180, 1040, 900] as const;
+
+type Box = NonNullable<Awaited<ReturnType<Locator["boundingBox"]>>>;
+
+/** The box of `locator`, which must be drawn. */
+async function box(locator: Locator): Promise<Box> {
+  const found = await locator.boundingBox();
+  if (!found) throw new Error("elemento non disegnato");
+  return found;
+}
+
+test.describe("the window at its widths", () => {
+  for (const width of WIDTHS) {
+    test(`lays the bar, the index and the detail out without overlaps at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await openApp(page);
+      await row(await documentTree(page), "bastion").click();
+      const map = page.getByRole("region", { name: texts.tree.label });
+
+      const bar = await box(windowBar(page));
+      const parts = [
+        await box(windowBar(page).locator("svg").first()),
+        await box(windowBar(page).getByRole("navigation")),
+        await box(windowBar(page).getByRole("searchbox")),
+        await box(addButton(page)),
+      ];
+      const index = await box(page.getByRole("complementary", { name: texts.tree.sidebar }));
+      const card = await box(detailCard(page));
+
+      parts.forEach((part, position) => {
+        expect(part.x + part.width).toBeLessThanOrEqual(
+          (parts[position + 1]?.x ?? bar.x + bar.width) + 0.5,
+        );
+      });
+      expect(index.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(card.x).toBeGreaterThanOrEqual(index.x + index.width);
+      expect(card.x + card.width).toBeLessThanOrEqual(width);
+      if (width < 1040) {
+        await expect(map).toBeHidden();
+      } else {
+        const center = await box(map);
+        expect(center.x).toBeGreaterThanOrEqual(index.x + index.width);
+        expect(center.x + center.width).toBeLessThanOrEqual(card.x);
+        expect(card.width).toBe(width < 1180 ? 320 : 356);
+      }
+      await shoot(page, `width-${width}`);
+    });
+  }
+});
+
+/**
+ * The texts of the rows of the index that must be shown whole (the states,
+ * the counts, the numbers: all but the names, which may end in an ellipsis),
+ * with whether each one stays inside its row.
+ */
+async function indexStates(page: Page): Promise<{ text: string; inside: boolean }[]> {
+  return page.getByRole("treeitem").evaluateAll((rows) =>
+    rows.flatMap((row) => {
+      const box = row.getBoundingClientRect();
+      return [...row.querySelectorAll("span")]
+        .filter(
+          (span) =>
+            span.childElementCount === 0 &&
+            (span.textContent ?? "") !== "" &&
+            getComputedStyle(span).textOverflow !== "ellipsis",
+        )
+        .map((span) => {
+          const part = span.getBoundingClientRect();
+          return {
+            text: span.textContent ?? "",
+            inside: part.left >= box.left && part.right <= box.right + 0.5,
+          };
+        });
+    }),
+  );
+}
+
+test.describe("the states of the index", () => {
+  for (const width of [1280, 1040] as const) {
+    for (const vaultLocked of [true, false]) {
+      test(`shows every state whole at ${width} px, vault ${vaultLocked ? "locked" : "open"}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await openApp(page, { vaultLocked });
+        await documentTree(page);
+
+        const states = await indexStates(page);
+
+        const meta = texts.components.tree.meta;
+        expect(states.map((state) => state.text)).toEqual(
+          expect.arrayContaining([
+            "4",
+            meta.unsupported,
+            vaultLocked ? meta.locked : meta.present.file,
+          ]),
+        );
+        expect(states.filter((state) => !state.inside)).toEqual([]);
+        await shoot(page, `index-states-${width}-${vaultLocked ? "locked" : "open"}`);
+      });
+    }
   }
 });

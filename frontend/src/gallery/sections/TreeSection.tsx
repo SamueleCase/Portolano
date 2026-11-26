@@ -5,8 +5,9 @@ import styles from "../Gallery.module.css";
 import { GallerySection } from "../GallerySection";
 
 /**
- * Every state of a tree row (inventario §4.19). The real tree, with Headless
- * Tree, is UI-WP4's: here the rows sit in a plain `tree`.
+ * Every state of a row of the index (inventario §4.19, handoff «Riga
+ * dell'indice»). The real tree, with Headless Tree, is UI-WP4's: here the
+ * rows sit in a plain `tree`.
  */
 export function TreeSection() {
   return (
@@ -16,6 +17,7 @@ export function TreeSection() {
           name="Produzione"
           kind="folder"
           depth={0}
+          number="01"
           expanded
           meta={{ kind: "descendants", count: 6 }}
         />
@@ -53,8 +55,7 @@ export function TreeSection() {
         <TreeRow
           name="db01"
           kind="ssh"
-          depth={1}
-          icon={{ source: "builtin", name: "database" }}
+          depth={2}
           meta={{ kind: "host", host: "db01.example.com" }}
           dropTarget="before"
         />
@@ -62,10 +63,11 @@ export function TreeSection() {
           name="Staging"
           kind="folder"
           depth={0}
+          number="02"
           meta={{ kind: "descendants", count: 2 }}
           dropTarget="inside"
         />
-        <TreeRow name="Credenziali" kind="folder" depth={0} expanded />
+        <TreeRow name="Credenziali" kind="folder" depth={0} number="03" expanded />
         <TreeRow
           name="deploy"
           kind="credential"
@@ -84,11 +86,12 @@ export function TreeSection() {
           depth={1}
           meta={{ kind: "secret", state: "locked", backend: "file" }}
         />
-        <TreeRow name="vnc-legacy" kind="unsupported" depth={0} />
+        <TreeRow name="vnc-legacy" kind="unsupported" depth={0} number="04" />
         <TreeRow
           name="bastion-staging"
           kind="ssh"
           depth={0}
+          number="05"
           highlight="bast"
           meta={{ kind: "host", host: "192.0.2.30" }}
         />
@@ -96,6 +99,7 @@ export function TreeSection() {
           name={hostileName}
           kind="ssh"
           depth={0}
+          number="06"
           meta={{ kind: "host", host: "192.0.2.66\u0007" }}
         />
       </div>

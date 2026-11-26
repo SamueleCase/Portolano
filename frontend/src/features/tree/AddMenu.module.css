@@ -1,0 +1,8 @@
+/* Organic's `.btn-icon`: a round primary of 36 px. The two classes raise the
+   specificity above the padding of the button. */
+.addButton.addButton {
+  flex: none;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
+  padding: 0;
+}

@@ -16,8 +16,9 @@ import {
 import { addButton, documentTree, openApp, row, sidebarTool } from "./mainWindowPage";
 
 /**
- * The main window from the keyboard (SPEC-UI §1.6, §5.5, DEC-050): Tab
- * reaches every area with its focus visible, the tree as one stop; the menu
+ * The main window from the keyboard (SPEC-UI §1.6, §5.5, DEC-050.4,
+ * DEC-051.10): Tab reaches every area in the order of the window (bar,
+ * index, detail card) with its focus visible, the tree as one stop; the menu
  * of "+" moves with the arrows and gives the focus back on Esc; a dialog and
  * the side panel of the editor keep the focus inside and give it back to the
  * control that opened them.
@@ -72,9 +73,9 @@ test.describe("the main window from the keyboard", () => {
     const stops = await sweep(page);
 
     const { filters, add, tools } = texts.tree;
-    expect(namesIn(stops, "bar")).toEqual([texts.app.toolbar.connect]);
     expect(namesIn(stops, "search")).toHaveLength(1);
     expect(namesIn(stops, "add")).toEqual([add.label]);
+    expect(namesIn(stops, "bar")).toEqual([]);
     expect(namesIn(stops, "filters")).toEqual([
       filters.all,
       filters.ssh,
@@ -83,11 +84,33 @@ test.describe("the main window from the keyboard", () => {
       filters.favoritesLabel,
     ]);
     expect(namesIn(stops, "tree")).toHaveLength(1);
+    expect(namesIn(stops, "footer")).toEqual([texts.components.vault.fileLocked]);
+    expect(namesIn(stops, "tools")).toEqual([tools.validate, tools.preferences]);
+    expect(namesIn(stops, "detail")[0]).toBe(texts.app.toolbar.connect);
     expect(namesIn(stops, "actions")).toEqual(
       expect.arrayContaining([texts.details.actions.connect, texts.details.actions.edit]),
     );
-    expect(namesIn(stops, "footer")).toEqual([texts.components.vault.fileLocked]);
-    expect(namesIn(stops, "tools")).toEqual([tools.validate, tools.preferences]);
+  });
+
+  test("moves with Tab in the order of the window: bar, index, detail", async ({ page }) => {
+    await windowOnBastion(page);
+
+    const stops = await sweep(page);
+
+    // The sweep starts after the row of bastion: read it from the search on.
+    const first = stops.findIndex((stop) => stop.area === "search");
+    const areas = [...stops.slice(first), ...stops.slice(0, first)].map((stop) => stop.area);
+    const order = areas.filter((area, position) => area !== areas[position - 1]);
+    expect(order.slice(0, 8)).toEqual([
+      "search",
+      "add",
+      "filters",
+      "tree",
+      "footer",
+      "tools",
+      "detail",
+      "actions",
+    ]);
   });
 
   test("shows the focus at every stop of Tab", async ({ page }) => {

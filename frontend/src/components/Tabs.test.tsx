@@ -56,6 +56,14 @@ describe("Tabs", () => {
     ).toBeInTheDocument();
   });
 
+  it("writes a failed connection in words beside its dot", () => {
+    render(<WorkTabs />);
+
+    expect(screen.getByRole("tab", { name: /db02/ })).toHaveTextContent(
+      "db02 SSHconnessione non riuscita",
+    );
+  });
+
   it("selects the next tab with the right arrow", async () => {
     render(<WorkTabs />);
 

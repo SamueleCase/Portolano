@@ -47,9 +47,9 @@ function useSessionActivity(): void {
 }
 
 /**
- * The main window with a document open (inventario §5.1): bar, banner of
- * the document, sidebar and work area, with the confirmation of a deletion.
- * The native menu and the shortcuts perform the same commands.
+ * The main window with a document open (handoff, «2a Finestra principale»):
+ * bar, banner of the document, index and work area, with the confirmation of
+ * a deletion. The native menu and the shortcuts perform the same commands.
  */
 export function MainWindow({ status }: { status: AppStatus_Serialize }) {
   const actions = useWindowActions();
