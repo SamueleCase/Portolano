@@ -88,6 +88,7 @@ function Label({
       className={styles.label}
       data-side={label.anchor.side}
       data-large={label.large ? "" : undefined}
+      data-compact={label.compact ? "" : undefined}
       aria-hidden={hidden ? "true" : undefined}
       style={{
         left: `${label.box.x - origin.x}px`,
@@ -119,7 +120,9 @@ export function CentreDisc({
   // The document has its count for title (S11); a folder its name over its count.
   const text =
     centre.id === null ? (
-      <span className={styles.centreName}>{count}</span>
+      <span className={styles.centreName} data-root="">
+        {count}
+      </span>
     ) : (
       <>
         <span className={styles.centreName}>{visibleText(scene.name)}</span>

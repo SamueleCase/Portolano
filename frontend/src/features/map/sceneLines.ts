@@ -7,6 +7,8 @@ interface LinesInput {
   index: TreeIndex;
   /** The ids the map draws. */
   drawn: ReadonlySet<string>;
+  /** The dots of the closed systems: the usages end on the edge of their system. */
+  dots: ReadonlySet<string>;
   mode: MapMode;
   /** The selected node, if the map draws it. */
   selected: TreeEntry | undefined;
@@ -33,27 +35,30 @@ function anchorKey(anchor: MapAnchor): string {
  * otherwise.
  */
 export function linesOf(input: LinesInput): SceneLine[] {
-  const { index, drawn, mode, selected, centreId, links, extra } = input;
+  const { index, drawn, dots, mode, selected, centreId, links, extra } = input;
 
-  const anchor = (id: string | null): MapAnchor | undefined => {
+  // The route goes through the dot of a jump host; the usages stop at the edge
+  // of its closed system, not to cross its name (S10).
+  const anchor = (id: string | null, onDots: boolean): MapAnchor | undefined => {
     for (let current = id; current !== null;) {
-      if (drawn.has(current)) return { kind: "node", id: current };
+      if (drawn.has(current) && (onDots || !dots.has(current))) return { kind: "node", id: current };
       current = index.entries.get(current)?.parentId ?? null;
     }
     return undefined;
   };
-  const resolve = (stop: MapAnchor): MapAnchor | undefined =>
-    stop.kind === "node" ? anchor(stop.id) : stop;
+  const resolve = (stop: MapAnchor, onDots: boolean): MapAnchor | undefined =>
+    stop.kind === "node" ? anchor(stop.id, onDots) : stop;
 
   const lines: SceneLine[] = [];
   const add = (
     kind: LineKind,
     wanted: readonly (MapAnchor | undefined)[],
     extraLine?: MapExtraLine,
+    caption?: SceneLine["caption"],
   ) => {
     const stops: MapAnchor[] = [];
     for (const stop of wanted) {
-      const resolved = stop && resolve(stop);
+      const resolved = stop && resolve(stop, kind !== "usage");
       const last = stops.at(-1);
       // Two stops in the same place (two nodes inside one closed system) are one.
       if (resolved && (last === undefined || anchorKey(last) !== anchorKey(resolved))) {
@@ -63,11 +68,10 @@ export function linesOf(input: LinesInput): SceneLine[] {
     if (stops.length < 2) return;
     const key = `${extraLine?.key ?? kind}:${stops.map(anchorKey).join(">")}`;
     if (lines.some((line) => line.key === key)) return;
-    lines.push(
-      extraLine
-        ? { key, kind, stops, tone: extraLine.tone, dashed: extraLine.dashed ?? false }
-        : { key, kind, stops },
-    );
+    const line: SceneLine = extraLine
+      ? { key, kind, stops, tone: extraLine.tone, dashed: extraLine.dashed ?? false }
+      : { key, kind, stops };
+    lines.push(caption ? { ...line, caption } : line);
   };
   const node = (id: string | null): MapAnchor | undefined =>
     id === null ? undefined : { kind: "node", id };
@@ -87,14 +91,16 @@ export function linesOf(input: LinesInput): SceneLine[] {
     const usage = links.usage;
     if (selected.kind === "credential" && usage) {
       const direct = new Set(usage.direct);
+      // Each with the word of the detail: «credenziale predefinita» for a folder.
       usage.direct.forEach((user) => {
-        add("usage", [node(id), node(user)]);
+        const folder = index.entries.get(user)?.kind === "folder";
+        add("usage", [node(id), node(user)], undefined, folder ? "folderDefault" : "direct");
       });
       // An inherited use comes from the folder that refers to the credential.
       usage.inherited.forEach((user) => {
         let from: string | null = index.entries.get(user)?.parentId ?? null;
         while (from !== null && !direct.has(from)) from = index.entries.get(from)?.parentId ?? null;
-        add("usage", [node(from ?? id), node(user)]);
+        add("usage", [node(from ?? id), node(user)], undefined, "inherited");
       });
     }
     if (isConnection(selected.kind)) add("card", [node(id), { kind: "card" }]);

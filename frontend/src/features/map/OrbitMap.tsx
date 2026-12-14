@@ -100,7 +100,8 @@ export function OrbitMap({ index, backend, footer, preview, className }: OrbitMa
   const nameOf = useCallback(
     (id: string) => {
       const entry = index.entries.get(id);
-      const session = sessions.find((candidate) => candidate.nodeId === id);
+      // The last session of the node, as the index shows it.
+      const session = sessions.findLast((candidate) => candidate.nodeId === id);
       return entry ? nodeName(entry, backend, session ? sessionDot(session.state) : "idle") : id;
     },
     [index, sessions, backend],

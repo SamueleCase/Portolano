@@ -26,11 +26,21 @@ export const MOTION = {
   orbitShortS: 60,
   orbitMediumS: 100,
   orbitLongS: 150,
-  /** The inner orbit of the map turns in 70 s (2a), the dashed ring of a node in 14 s (PIANO §7). */
+  /**
+   * The inner orbit of the map turns in 70 s (2a); the dashed circle of the
+   * first node of an empty document in 16 s (S9), that of a node not
+   * supported in 18 s (S11).
+   */
   orbitInnerS: 70,
-  orbitRingS: 14,
+  orbitPlaceholderS: 16,
+  orbitUnsupportedS: 18,
   /** A dashed line does not draw itself: it fades in, in 600 ms. */
   fadeLineMs: 600,
+  /** The lines of the map: the first after 300 ms (2a), each next one 400 ms later. */
+  mapLineDelayMs: 300,
+  mapLineStepMs: 400,
+  /** The line to the place of the first node of an empty document, after 600 ms (S9). */
+  placeholderLineDelayMs: 600,
   /**
    * The loading counter glides to each new value in this time. Not in the
    * handoff, whose counter loops on a fake progress: the real one comes in
@@ -73,6 +83,9 @@ export const MAP = {
     /** The first node of the inner orbit, then evenly around (2a: −40°, every 90°). */
     innerStartDeg: -40,
     outerStartDeg: -110,
+    /** The dots that ride the orbits: r 5 on the outer one, r 4 on the inner one. */
+    outerRiderR: 5,
+    innerRiderR: 4,
   },
   /** The case with subfolders, «3b Carta a sistemi»: a box of 632 × 652, its centre at (300, 326). */
   systems: {
@@ -93,11 +106,17 @@ export const MAP = {
     closedNodesStartDeg: -90,
     /** Room kept around a system or a node on the orbit, in the units of the table. */
     marginPx: 12,
+    /** Its labels are 12 px, the selected one 18 px (3b). */
+    labelFontPx: 12,
+    selectedFontPx: 18,
   },
   /** The selected node: r 19 full accent, a halo of r 30; around a selected folder r 60 (S7). */
   selectedR: 19,
   haloR: 30,
   centreHaloR: 60,
+  /** A selected credential: r 16, a halo of r 28 (S10). */
+  selectedCredentialR: 16,
+  credentialHaloR: 28,
   /** The node not supported (S11): a dashed circle of r 14 outside the orbits, a halo of r 27. */
   unsupportedR: 14,
   unsupportedHaloR: 27,
@@ -107,15 +126,23 @@ export const MAP = {
   unsupportedMax: 4,
   /** The empty document (S9): the place of the first node, r 20, on the inner orbit at −40°. */
   placeholderR: 20,
+  /** The arms of its «+», each 0.4 of its radius. */
+  placeholderArm: 0.4,
   /** A label starts this far past the edge of its node; past the halo for the selected one. */
   labelGapPx: 7,
   selectedLabelGapPx: 8,
+  /** A label centred over or under its node lies 9 px further out (the function `label` of 3b). */
+  labelMiddleGapPx: 9,
+  /** The caption of a line (S10, «ereditata»): 6 px off its middle. */
+  lineCaptionGapPx: 6,
   /** Labels are cut with an ellipsis past this width. */
   labelMaxPx: 160,
   /** Font sizes of the labels and of the centre, for the room their text takes. */
   labelFontPx: 12.5,
   selectedFontPx: 19,
   centreFontPx: 20,
+  /** The count of the document, at the centre in place of a name (S11). */
+  rootFontPx: 17,
   systemOpenFontPx: 17,
   systemFontPx: 12.5,
   countFontPx: 11.5,
@@ -133,11 +160,22 @@ export const MAP = {
   /** How much a curve between two stops bends away from the centre: over its length, at most 70 px. */
   curveBend: 0.22,
   curveBendMaxPx: 70,
-  /** The legend, down on the left: 8 px in, 6 px up, 22 px a line, about 190 px wide. */
+  /** A line that crosses a node bends more: these factors of its bend, on either side. */
+  curveRetries: [1, 2, 3],
+  /** A line with a flat end pulls its control points this share of its width. */
+  levelPull: 0.45,
+  /** The room kept between a line and a node or a label. */
+  lineClearancePx: 4,
+  /**
+   * The legend, down on the left: 8 px in, 6 px up, 22 px a line, about 190
+   * px wide; by systems on one line (3b), its entries 14 px apart, about 70
+   * px each.
+   */
   legendInsetX: 8,
   legendInsetY: 6,
   legendLinePx: 22,
   legendWidthPx: 190,
+  legendEntryPx: 70,
   /** Over 16 direct elements the map shows only the centre and its count (DEC-051.4). */
   maxElements: 16,
   /** The map scales between these factors of the tables. */
@@ -527,6 +565,9 @@ export const tokens = {
   "--font-size-map-selected": `${MAP.selectedFontPx}px`,
   "--font-size-map-system-open": `${MAP.systemOpenFontPx}px`,
   "--font-size-map-label": `${MAP.labelFontPx}px`,
+  "--font-size-map-label-systems": `${MAP.systems.labelFontPx}px`,
+  "--font-size-map-selected-systems": `${MAP.systems.selectedFontPx}px`,
+  "--font-size-map-root": `${MAP.rootFontPx}px`,
   "--font-size-map-count": `${MAP.countFontPx}px`,
   "--line-height-map": `${MAP.lineEm}`,
 
@@ -589,7 +630,8 @@ export const tokens = {
   "--duration-orbit-medium": `${MOTION.orbitMediumS}s`,
   "--duration-orbit-long": `${MOTION.orbitLongS}s`,
   "--duration-orbit-inner": `${MOTION.orbitInnerS}s`,
-  "--duration-orbit-ring": `${MOTION.orbitRingS}s`,
+  "--duration-orbit-placeholder": `${MOTION.orbitPlaceholderS}s`,
+  "--duration-orbit-unsupported": `${MOTION.orbitUnsupportedS}s`,
   "--duration-fade-line": `${MOTION.fadeLineMs}ms`,
   // Multiplies the delays of entrances and lines: 0 puts them in place at once.
   "--motion-delay-scale": "1",

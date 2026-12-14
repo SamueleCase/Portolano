@@ -4,9 +4,10 @@ import styles from "./motion.module.css";
 
 /**
  * One turn in 60, 100 or 150 s (handoff, «Orbita»: 60–150 s); `inner`, the
- * inner orbit of the map, in 70 s; `ring`, the dashed ring of a node, in 14 s.
+ * inner orbit of the map, in 70 s; the dashed circles of the map turning on
+ * themselves, `placeholder` in 16 s (S9) and `unsupported` in 18 s (S11).
  */
-export type OrbitPeriod = "ring" | "short" | "inner" | "medium" | "long";
+export type OrbitPeriod = "placeholder" | "unsupported" | "short" | "inner" | "medium" | "long";
 
 interface OrbitProps {
   /** The centre of the turn, in the units of the SVG. */

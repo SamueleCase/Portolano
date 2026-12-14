@@ -41,51 +41,101 @@ export function coverOf(node: Pick<PlacedNode, "x" | "y" | "r" | "halo">): Circl
 }
 
 /**
+ * The places around a selected node its label can take, after the one it
+ * wishes: on either side, above, under and on the diagonals, past its halo.
+ */
+function aroundNode(node: Unlabelled, large: boolean): LabelAnchor[] {
+  const gap = (node.halo ?? node.r) + MAP.selectedLabelGapPx;
+  const slant = gap * Math.SQRT1_2;
+  const rise = (dy: number) => (dy < 0 ? "above" : dy > 0 ? "below" : "beside");
+  const places: [number, number, LabelAnchor["side"]][] = [
+    [gap, 0, "start"],
+    [-gap, 0, "end"],
+    [0, -gap, "middle"],
+    [0, gap, "middle"],
+    [slant, -slant, "start"],
+    [-slant, -slant, "end"],
+    [slant, slant, "start"],
+    [-slant, slant, "end"],
+  ];
+  return places.map(([dx, dy, side]) => ({
+    x: node.x + dx,
+    y: node.y + dy,
+    side,
+    rise: large || dy !== 0 ? rise(dy) : "beside",
+  }));
+}
+
+export interface LabelsInput {
+  nodes: readonly Unlabelled[];
+  /** The captions of the lines (S10), placed after the selected label if they find room. */
+  captions: readonly Rect[];
+  /** Texts that are always there: the centre, the legend. */
+  fixed: readonly Rect[];
+  /** The discs of the centre and of the systems, with their names and counts. */
+  discs: readonly Circle[];
+  /** The points the lines pass through. */
+  lines: readonly Circle[];
+  width: number;
+  height: number;
+  /** The sizes of the labels and of the selected one. */
+  fonts: { label: number; selected: number };
+  compact: boolean;
+}
+
+/**
  * Gives each node its label where it finds room (handoff, «Requisiti che le
  * tavole non mostrano»: no labels over each other, for any number of
- * nodes): first the selected node, then in the order of `nodes`. A label
- * goes only inside the box, over no other label, no text of the map
- * (`fixed`) and no node but its own; the others stay unnamed on the map,
- * named in the index and to the screen readers. The selected one always
- * keeps its label, over the nodes if it must.
+ * nodes). The selected node first, in the first of its places that lies in
+ * the box and over no node, disc, text or line; then the captions of the
+ * lines; then the others in the order of `nodes`, each where it wishes or
+ * nowhere: unnamed on the map, they are named in the index and to the screen
+ * readers.
  */
-export function placeLabels(
-  nodes: readonly Unlabelled[],
-  fixed: readonly Rect[],
-  discs: readonly Circle[],
-  width: number,
-  height: number,
-): PlacedNode[] {
+export function placeLabels(input: LabelsInput) {
+  const { nodes, captions, fixed, discs, lines, width, height, fonts, compact } = input;
   const taken: Rect[] = [...fixed];
   const covers = nodes.map(coverOf);
   const labels = new Map<Unlabelled, PlacedLabel>();
-  const order = [...nodes].sort((a, b) => Number(b.selected) - Number(a.selected));
 
-  for (const node of order) {
-    if (!node.wish) continue;
-    const { anchor, large } = node.wish;
-    const size = textSize(
-      node.node.name,
-      large ? MAP.selectedFontPx : MAP.labelFontPx,
-      large,
-      MAP.labelMaxPx,
-    );
-    let box = labelBox(anchor, size);
-    if (node.selected) {
-      // Inside the box, sideways if it must.
-      box = { ...box, x: Math.max(0, Math.min(width - box.width, box.x)) };
-    } else if (!rectInside(box, width, height)) continue;
+  const fits = (box: Rect, own: Circle | null, crossLines: boolean) =>
+    rectInside(box, width, height) &&
+    !taken.some((other) => rectsOverlap(box, other)) &&
+    !discs.some((disc) => rectHitsCircle(box, disc)) &&
+    !covers.some(
+      (cover) => !(own && cover.x === own.x && cover.y === own.y) && rectHitsCircle(box, cover),
+    ) &&
+    !(crossLines && lines.some((point) => rectHitsCircle(box, point)));
+
+  const place = (node: Unlabelled) => {
+    if (!node.wish) return;
+    const { large } = node.wish;
+    const size = textSize(node.node.name, large ? fonts.selected : fonts.label, large, MAP.labelMaxPx);
     const own = coverOf(node);
-    const hitsNode = covers.some(
-      (cover) => !(cover.x === own.x && cover.y === own.y) && rectHitsCircle(box, cover),
-    );
-    const hitsDisc = discs.some((disc) => rectHitsCircle(box, disc));
-    const hitsText = taken.some((other) => rectsOverlap(box, other));
-    if (hitsText || (!node.selected && (hitsNode || hitsDisc))) continue;
-    taken.push(box);
-    labels.set(node, { anchor, box, large });
-  }
-  return nodes.map((wished) => {
+    const anchors = node.selected ? [node.wish.anchor, ...aroundNode(node, large)] : [node.wish.anchor];
+    // The selected name is cut shorter rather than hidden.
+    const widths = node.selected ? [1, 0.75, 0.5] : [1];
+    for (const share of widths) {
+      for (const anchor of anchors) {
+        const box = labelBox(anchor, { width: size.width * share, height: size.height });
+        if (fits(box, own, true)) {
+          taken.push(box);
+          labels.set(node, { anchor, box, large, compact });
+          return;
+        }
+      }
+    }
+  };
+
+  nodes.filter((node) => node.selected).forEach(place);
+  const kept = captions.map((caption) => {
+    if (!fits(caption, null, false)) return false;
+    taken.push(caption);
+    return true;
+  });
+  nodes.filter((node) => !node.selected).forEach(place);
+
+  const placed = nodes.map((wished) => {
     const node: PlacedNode & { wish?: Unlabelled["wish"] } = {
       ...wished,
       label: labels.get(wished) ?? null,
@@ -93,4 +143,5 @@ export function placeLabels(
     delete node.wish;
     return node;
   });
+  return { nodes: placed, captions: kept };
 }

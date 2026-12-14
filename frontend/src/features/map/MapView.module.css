@@ -228,6 +228,26 @@
   font-weight: var(--font-weight-heading);
 }
 
+/* By systems (3b): 12 px, the selected one 18 px. */
+.label[data-compact] {
+  font-size: var(--font-size-map-label-systems);
+}
+
+.label[data-compact][data-large] {
+  font-size: var(--font-size-map-selected-systems);
+}
+
+/* The word beside a line of the usages (S10): «ereditata». */
+.caption {
+  position: absolute;
+  overflow: hidden;
+  font-size: var(--font-size-map-count);
+  line-height: var(--line-height-map);
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* The centre: a disc on the surface, the name in Caprasimo 20 over its
    count; the selected folder in accent-200 with its halo (S7). */
 .centre {
@@ -247,6 +267,11 @@
   font-size: var(--font-size-map-centre);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The document: its count for title, in Caprasimo 17 (S11). */
+.centreName[data-root] {
+  font-size: var(--font-size-map-root);
 }
 
 .centre[aria-selected="true"] .centreName {
@@ -315,6 +340,12 @@
   color: var(--color-text-muted);
   list-style: none;
   pointer-events: none;
+}
+
+/* By systems, on one line, 14 px apart (3b). */
+.legend[data-row] {
+  flex-direction: row;
+  gap: var(--space-fine-14);
 }
 
 .legendEntry {

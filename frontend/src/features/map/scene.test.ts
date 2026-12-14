@@ -52,13 +52,12 @@ describe("the scene of the map", () => {
 
     expect(scene.mode).toBe("systems");
     expect(scene.centre.name).toBe("Clienti");
+    // The users inside the closed system ACME are reached at its edge, once.
     expect(linesIn(scene, (id) => nameOf(index, id))).toEqual([
       "usage: Admin ACME > ACME",
-      "usage: Admin ACME > db01",
       "usage: Admin ACME > ts01",
-      "usage: ACME > web01",
-      "usage: ACME > dc01",
     ]);
+    expect(scene.lines.map((line) => line.caption)).toEqual(["folderDefault", "direct"]);
     expect(scene.faded?.reason).toBe("usage");
     expect([...(scene.faded?.ids ?? [])].map((id) => nameOf(index, id))).toEqual(["kiosk"]);
   });

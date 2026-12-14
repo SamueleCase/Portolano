@@ -51,7 +51,7 @@ export function labelAnchor(
   const cos = Math.cos(radians(degrees));
   const sin = Math.sin(radians(degrees));
   const side = cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle";
-  const point = at(centre, r + (side === "middle" ? 9 : 0), degrees);
+  const point = at(centre, r + (side === "middle" ? MAP.labelMiddleGapPx : 0), degrees);
   const rise = large ? (sin < 0 ? "above" : "below") : "beside";
   return { ...point, side, rise };
 }
@@ -112,34 +112,83 @@ function short(value: number): string {
   return String(Math.round(value * 10) / 10);
 }
 
-/**
- * The curve from `from` to `to`, bent away from `centre`, as the routes of
- * the tables; `level` ends (an edge, the card) leave and arrive flat.
- */
-export function curve(from: Point, to: Point, centre: Point, level: boolean): string {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  if (level) {
-    const pull = dx * 0.45;
-    return `C ${short(from.x + pull)} ${short(from.y)}, ${short(to.x - pull)} ${short(to.y)}, ${short(to.x)} ${short(to.y)}`;
-  }
-  const length = Math.hypot(dx, dy) || 1;
-  const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
-  let normal = { x: -dy / length, y: dx / length };
-  // Bend outward: away from the centre of the map.
-  if (normal.x * (middle.x - centre.x) + normal.y * (middle.y - centre.y) < 0) {
-    normal = { x: -normal.x, y: -normal.y };
-  }
-  const bend = Math.min(MAP.curveBendMaxPx, MAP.curveBend * length);
-  const first = { x: from.x + dx / 3 + normal.x * bend, y: from.y + dy / 3 + normal.y * bend };
-  const second = {
-    x: from.x + (2 * dx) / 3 + normal.x * bend,
-    y: from.y + (2 * dy) / 3 + normal.y * bend,
-  };
-  return `C ${short(first.x)} ${short(first.y)}, ${short(second.x)} ${short(second.y)}, ${short(to.x)} ${short(to.y)}`;
+/** A cubic Bézier segment. */
+export interface Segment {
+  from: Point;
+  c1: Point;
+  c2: Point;
+  to: Point;
 }
 
-/** The start of a path at `point`. */
-export function moveTo(point: Point): string {
-  return `M${short(point.x)} ${short(point.y)}`;
+/** The segment from `from` to `to` with its control points pulled `bend` along `normal`. */
+function bent(from: Point, to: Point, normal: Point, bend: number): Segment {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  return {
+    from,
+    c1: { x: from.x + dx / 3 + normal.x * bend, y: from.y + dy / 3 + normal.y * bend },
+    c2: { x: from.x + (2 * dx) / 3 + normal.x * bend, y: from.y + (2 * dy) / 3 + normal.y * bend },
+    to,
+  };
+}
+
+/** A segment that leaves and arrives flat (an edge, the detail card). */
+export function levelSegment(from: Point, to: Point): Segment {
+  const pull = (to.x - from.x) * MAP.levelPull;
+  return { from, c1: { x: from.x + pull, y: from.y }, c2: { x: to.x - pull, y: to.y }, to };
+}
+
+/**
+ * The curves from `from` to `to`, the preferred first (the routes of the
+ * tables): bent away from `centre`, then more and more on either side, for
+ * the caller to take the first that crosses nothing. With an end on the
+ * centre there is no «away»: both sides come in turn.
+ */
+export function curveCandidates(from: Point, to: Point, centre: Point): Segment[] {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy) || 1;
+  const normal = { x: -dy / length, y: dx / length };
+  const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+  const outward = normal.x * (middle.x - centre.x) + normal.y * (middle.y - centre.y);
+  const sign = outward < 0 ? -1 : 1;
+  const bend = Math.min(MAP.curveBendMaxPx, MAP.curveBend * length);
+  return MAP.curveRetries.flatMap((factor) => [
+    bent(from, to, normal, sign * bend * factor),
+    bent(from, to, normal, -sign * bend * factor),
+  ]);
+}
+
+/** The point of `segment` at `t`, 0–1. */
+export function pointOn(segment: Segment, t: number): Point {
+  const u = 1 - t;
+  const { from, c1, c2, to } = segment;
+  return {
+    x: u * u * u * from.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * to.x,
+    y: u * u * u * from.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * to.y,
+  };
+}
+
+/** Points along `segment`, ends included, about 6 px apart, to test what it crosses. */
+export function samplesOf(segment: Segment): Point[] {
+  const { from, c1, c2, to } = segment;
+  const rough =
+    Math.hypot(c1.x - from.x, c1.y - from.y) +
+    Math.hypot(c2.x - c1.x, c2.y - c1.y) +
+    Math.hypot(to.x - c2.x, to.y - c2.y);
+  const count = Math.max(8, Math.ceil(rough / 6));
+  return Array.from({ length: count + 1 }, (_, step) => pointOn(segment, step / count));
+}
+
+/** The SVG path through `segments`, end to end. */
+export function pathOf(segments: readonly Segment[]): string {
+  const first = segments[0];
+  if (!first) return "";
+  return [
+    `M${short(first.from.x)} ${short(first.from.y)}`,
+    ...segments.map(
+      ({ c1, c2, to }) =>
+        `C ${short(c1.x)} ${short(c1.y)}, ${short(c2.x)} ${short(c2.y)}, ${short(to.x)} ${short(to.y)}`,
+    ),
+  ].join(" ");
 }

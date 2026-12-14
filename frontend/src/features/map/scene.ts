@@ -166,6 +166,11 @@ export function buildScene(input: SceneInput): MapScene {
   const lines = linesOf({
     index,
     drawn,
+    dots: new Set(
+      placed.ring.flatMap((item) =>
+        item.kind === "system" && !item.system.open ? item.system.nodes.map((node) => node.id) : [],
+      ),
+    ),
     mode,
     selected: shownSelected === null ? undefined : selected,
     centreId: centre.id,

@@ -15,10 +15,10 @@ const names: Record<LegendEntry, string> = {
 
 /**
  * The legend, down on the left, with the entries the map shows now: the
- * dots of the kinds by systems (3b), a stroke for each kind of line. It
+ * dots of the kinds by systems, on one line (3b), a stroke for each kind of line. It
  * explains the drawing, which is hidden from the screen readers: so is it.
  */
-export function MapLegend({ entries }: { entries: readonly LegendEntry[] }) {
+export function MapLegend({ entries, row }: { entries: readonly LegendEntry[]; row: boolean }) {
   if (entries.length === 0) return null;
   const motion = entrance(7);
   return (
@@ -26,6 +26,7 @@ export function MapLegend({ entries }: { entries: readonly LegendEntry[] }) {
       className={classNames(styles.legend, motion.className)}
       style={motion.style}
       aria-hidden="true"
+      data-row={row ? "" : undefined}
     >
       {entries.map((entry) => (
         <li key={entry} className={styles.legendEntry}>

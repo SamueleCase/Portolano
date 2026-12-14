@@ -10,8 +10,20 @@ export interface Frame {
   place: (point: Point) => Point;
 }
 
-/** The halo of a selected node of radius `r`: r 30 around r 19. */
-const haloOf = (r: number) => (r * MAP.haloR) / MAP.selectedR;
+/**
+ * The halo of a selected node of radius `r`: r 30 around r 19, r 28 around
+ * the r 16 of a credential (S10); in the same proportion on a system.
+ */
+const haloOf = (node: MapNode, r: number) =>
+  node.kind === "credential" && r > 0
+    ? (r * MAP.credentialHaloR) / MAP.selectedCredentialR
+    : (r * MAP.haloR) / MAP.selectedR;
+
+/** The radius of a node on an orbit, in the units of the tables: larger when selected. */
+function orbitR(node: MapNode, selectedId: string | null): number {
+  if (node.id !== selectedId) return MAP.simple.nodeR;
+  return node.kind === "credential" ? MAP.selectedCredentialR : MAP.selectedR;
+}
 
 /** A node on a circle around `around` at `degrees`, its label hanging outward. */
 function onCircle(
@@ -25,7 +37,7 @@ function onCircle(
 ): Unlabelled {
   const selected = node.id === scene.selectedId;
   const point = at(around, radius, degrees);
-  const halo = selected ? haloOf(r) : null;
+  const halo = selected ? haloOf(node, r) : null;
   return {
     ...point,
     r,
@@ -48,7 +60,7 @@ export function placeSimple(scene: MapScene, frame: Frame, centre: Point) {
   const { simple } = MAP;
   const s = frame.scale;
   const nodeR = (node: MapNode) =>
-    (node.id === scene.selectedId ? MAP.selectedR : simple.nodeR) * s;
+    orbitR(node, scene.selectedId) * s;
   const inner = evenly(scene.inner.length, simple.innerStartDeg).map((degrees, position) => {
     const node = scene.inner[position] as MapNode;
     return onCircle(
@@ -79,14 +91,14 @@ export function placeSimple(scene: MapScene, frame: Frame, centre: Point) {
       dash: "outer",
       period: "medium",
       reverse: false,
-      rider: { degrees: 0, r: 5 * s, tone: "accent-2" },
+      rider: { degrees: 0, r: simple.outerRiderR * s, tone: "accent-2" },
     },
     {
       r: simple.innerR * s,
       dash: "inner",
       period: "inner",
       reverse: true,
-      rider: { degrees: 90, r: 4 * s, tone: "accent" },
+      rider: { degrees: 90, r: simple.innerRiderR * s, tone: "accent" },
     },
   ];
   return { nodes: [...inner, ...outer], orbits, systems: [] as PlacedSystem[] };
@@ -154,7 +166,7 @@ export function placeSystems(scene: MapScene, frame: Frame, centre: Point) {
     const d = diameters[position] ?? 0;
     const point = at(centre, table.orbitR * s, angle);
     if (item.kind === "node") {
-      const r = (item.node.id === scene.selectedId ? MAP.selectedR : MAP.simple.nodeR) * s;
+      const r = orbitR(item.node, scene.selectedId) * s;
       nodes.push(onCircle(item.node, centre, table.orbitR * s, angle, r, scene, 2 + position));
       return;
     }

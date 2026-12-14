@@ -6,21 +6,22 @@ import { FadingLine } from "./FadingLine";
 import { Orbit } from "./Orbit";
 
 describe("the orbits and the dashed lines of the map", () => {
-  it("turn the inner orbit in 70 s and the ring of a node in 14 s", () => {
+  it("turn the inner orbit in 70 s and the dashed circles in 16 s (S9) and 18 s (S11)", () => {
     expect(tokens["--duration-orbit-inner"]).toBe("70s");
-    expect(tokens["--duration-orbit-ring"]).toBe("14s");
+    expect(tokens["--duration-orbit-placeholder"]).toBe("16s");
+    expect(tokens["--duration-orbit-unsupported"]).toBe("18s");
   });
 
   it("give an orbit the class of its period", () => {
     const { container } = render(
       <svg>
-        <Orbit cx={10} cy={10} period="ring">
+        <Orbit cx={10} cy={10} period="unsupported">
           <circle r={4} />
         </Orbit>
       </svg>,
     );
 
-    expect(container.querySelector("g")?.getAttribute("class")).toMatch(/ring/);
+    expect(container.querySelector("g")?.getAttribute("class")).toMatch(/unsupported/);
   });
 
   it("fade a dashed line in after its own delay, at most 1500 ms", () => {

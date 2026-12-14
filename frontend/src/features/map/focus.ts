@@ -1,3 +1,4 @@
+import { MAP } from "../../design/tokens";
 import type { TreeEntry, TreeIndex } from "../tree/treeModel";
 
 /** The ids of the children of folder `id`; the root's for `null`. */
@@ -27,9 +28,10 @@ export interface MapFocus {
  *
  * - a folder is the centre itself (S7);
  * - a node is on the orbit of its folder (2a); but when that folder holds no
- *   other folder and lies among sibling folders, the map shows the folder
- *   above, as systems, with the folder of the node open (3b: `web01` in
- *   `ACME/Web`, beside `Database`, `Windows`, …);
+ *   other folder and has at least two sibling folders, the map shows the
+ *   folder above, as systems, with the folder of the node open (3b: `web01`
+ *   in `ACME/Web`, beside `Database`, `Windows`, …), unless the folder above
+ *   has more elements than the map places (DEC-051.4);
  * - nothing selected, or a node at the root: the document.
  */
 export function focusOf(index: TreeIndex, selected: TreeEntry | undefined): MapFocus {
@@ -38,8 +40,13 @@ export function focusOf(index: TreeIndex, selected: TreeEntry | undefined): MapF
   const parent = selected.parentId;
   if (parent === null) return { centre: null, open: null };
   const grandparent = index.entries.get(parent)?.parentId ?? null;
-  const siblingFolders = childIdsOf(index, grandparent).filter((id) => isFolder(index, id));
-  if (!hasSubfolders(index, parent) && siblingFolders.length >= 2) {
+  const around = childIdsOf(index, grandparent);
+  const siblingFolders = around.filter((id) => id !== parent && isFolder(index, id));
+  if (
+    !hasSubfolders(index, parent) &&
+    siblingFolders.length >= 2 &&
+    around.length <= MAP.maxElements
+  ) {
     return { centre: grandparent, open: parent };
   }
   return { centre: parent, open: null };

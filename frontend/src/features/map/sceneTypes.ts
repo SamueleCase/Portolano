@@ -89,6 +89,8 @@ export interface SceneLine {
   stops: readonly MapAnchor[];
   tone?: MapTone;
   dashed?: boolean;
+  /** The word beside a line of the usages (S10), as the detail lists them. */
+  caption?: "direct" | "folderDefault" | "inherited";
 }
 
 /** The entries of the legend, for the lines and the nodes the map shows. */

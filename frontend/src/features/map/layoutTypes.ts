@@ -8,6 +8,8 @@ export interface PlacedLabel {
   box: Rect;
   /** The large label of the selected node, in the font of the titles. */
   large: boolean;
+  /** In the view by systems: 12 px, the selected 18 px (3b). */
+  compact: boolean;
 }
 
 /** A node with its place, in the CSS pixels of the box of the map. */
@@ -45,8 +47,12 @@ export interface PlacedLine {
   d: string;
   tone: MapTone | undefined;
   dashed: boolean;
-  /** Its place among the lines, for its delay. */
+  /** Its place among the lines. */
   order: number;
+  /** Its own delay before it draws itself, after the 450 ms of every line. */
+  delay: number;
+  /** The word beside a line of the usages (S10), where it found room. */
+  caption: { text: string; box: Rect } | null;
 }
 
 /** The disc at the centre, its text and the halo of a selected folder (S7). */

@@ -87,8 +87,25 @@ export function MapView({ scene, nameOf, onSelect, label }: MapViewProps) {
               .map((placed) => (
                 <NodeDot key={placed.node.id} placed={placed} context={context} />
               ))}
+            {layout.lines.map(
+              (line) =>
+                line.caption && (
+                  <span
+                    key={line.key}
+                    className={styles.caption}
+                    aria-hidden="true"
+                    style={{
+                      left: `${line.caption.box.x}px`,
+                      top: `${line.caption.box.y}px`,
+                      width: `${line.caption.box.width}px`,
+                    }}
+                  >
+                    {line.caption.text}
+                  </span>
+                ),
+            )}
           </div>
-          <MapLegend entries={scene.legend} />
+          <MapLegend entries={scene.legend} row={scene.mode === "systems"} />
         </>
       )}
     </div>

@@ -82,8 +82,12 @@
   --orbit-duration: var(--duration-orbit-inner);
 }
 
-.ring {
-  --orbit-duration: var(--duration-orbit-ring);
+.placeholder {
+  --orbit-duration: var(--duration-orbit-placeholder);
+}
+
+.unsupported {
+  --orbit-duration: var(--duration-orbit-unsupported);
 }
 
 .reverse {
